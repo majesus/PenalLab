@@ -45,4 +45,13 @@ for r in byid['eu_panel']['rows']:
     t=tri.get((r['pais'],r['anio']),{})
     if r['pct_preventivos'] is not None:
         assert abs(r['pct_preventivos']-100*t['Pre-trial']/(t['Pre-trial']+t['Sentence passed']))<1e-9,(r['pais'],r['anio'])
+for r in byid['eu_panel']['rows']:
+    n,f,t=r['nacionales'],r['extranjeros'],r['total']
+    if n is not None and f is not None and t:
+        assert abs(r['pct_extranjeros_conocidos']-100*f/(n+f))<1e-9
+        assert abs(r['pct_ciudadania_desconocida']-100*(t-n-f)/t)<1e-9
+        assert abs(r['pct_extranjeros']-100*f/t)<1e-9
+    else:
+        assert r['pct_extranjeros_conocidos'] is None or n is not None
+assert all('p' not in (s.get('cross') or {}) for s in sets)
 print('Validación de datos superada:',len(sets),'conjuntos,',sum(len(s['rows']) for s in sets),'filas.')

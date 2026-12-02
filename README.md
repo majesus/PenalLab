@@ -29,8 +29,8 @@ No se necesita instalar servidor, R, Python ni bibliotecas para usar la aplicaci
 - **Descriptivo**: media, mediana, cuartiles, desviación típica y rangos de las celdas seleccionadas.
 - **Evolución**: pendientes y R² en una única serie, variaciones y comparación visual de hasta ocho grupos. En series mensuales, la pendiente es por mes.
 - **Correlación / regresión**: Pearson, R², pendiente e intercepto con casos completos.
-- **Sexo × categoría**: χ², V de Cramér, esperadas pequeñas. El p se presenta solo como teórico en stocks de personas; para infracciones se omite.
-- **Cruce categórico**: tablas conjuntas certificadas, transposición, recuentos, porcentajes por fila y columna, χ² y V. Exige un corte temporal y celdas disjuntas completas. No rellena ausentes como cero.
+- **Sexo × categoría**: χ², V de Cramér, V corregida (Bergsma, 2013) y frecuencias esperadas pequeñas. No se ofrece p-valor: son poblaciones administrativas completas, sin modelo de muestreo.
+- **Cruce categórico**: tablas conjuntas certificadas, transposición, recuentos, porcentajes por fila y columna, χ², V y V corregida. Exige un corte temporal y celdas disjuntas completas. No rellena ausentes como cero.
 
 ## Ejemplos académicos
 

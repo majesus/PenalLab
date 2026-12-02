@@ -1,4 +1,5 @@
 # PenalLab 1.0 (documentación histórica)
+> Nota (dic. 2026): esta página describe la edición 1.0. Desde la auditoría de diciembre de 2026 ya no se muestra p teórico para χ²; véase `README.md` y `docs/AUDITORIA_2026-12.md`.
 Consola local de análisis exploratorio de población penitenciaria. Versión 1.0, 2 de diciembre de 2026.
 
 ## Inicio rápido

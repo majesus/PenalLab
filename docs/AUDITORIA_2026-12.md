@@ -29,13 +29,21 @@ Sin acceso de red a INE, Interior, Eurostat ni Justice.gouv desde el entorno de 
 
 Motor χ²/V/p, cuantiles, desviación típica, Pearson/MCO y la regla de Cochran; exclusión de filas y columnas de marginal cero; omisión de p para las infracciones del INE (no independientes); armonización UE28→UE27 (las dos agrupaciones europeas suman Europa sin España en ambos periodos); identidades de suma en todos los conjuntos españoles; denominadores censales frente a Eurostat (idénticos donde coinciden, 2024); total de 87.712 para Inglaterra y Gales; codificación `mes_indice`; distinción entre stock y flujo, personas e infracciones, détenus y écroués, e Inglaterra y Gales frente a Reino Unido.
 
-## Dudas metodológicas que requieren decisión del autor (no modificadas)
+## Segunda ronda: resolución de las dudas (2 de diciembre de 2026, tarde)
 
-| # | Cuestión | Situación actual | Opciones |
-|---|---|---|---|
-| D1 | p teórico en stocks completos (`uk_nac_situacion`, módulo Sexo × categoría). Con datos poblacionales, no muestrales, el p carece de un modelo de muestreo claro. | Se muestra «p teórico» con advertencia. | Mantenerlo, o suprimirlo como ya se hace con las infracciones y dejar solo χ² y V descriptivos. |
-| D2 | Cociente stock extranjero / residentes: numerador `FOR` (extranjeros) y denominador `FOR_STLS` (extranjeros + apátridas). | Documentado en la etiqueta. | Mantener (el sesgo es pequeño y conservador) o restar los apátridas si Eurostat los publica por separado para cada país. |
-| D3 | Fecha de referencia: residentes a 1 de enero del año t+1 emparejados con el stock penitenciario de Eurostat del año t, cuya fecha de corte varía según el país. | Documentado. | Mantener o justificar la elección con la metadata nacional de Eurostat. |
-| D4 | `pct_extranjeros` usa como denominador el total, que incluye ciudadanía desconocida (en 82 país-año nacionales + extranjeros ≠ total). | Convención estándar. | Mantener o añadir una variante con denominador nacionales + extranjeros conocidos. |
-| D5 | V de Cramér sin corrección de sesgo (Bergsma, 2013). | Irrelevante con N grande; con tablas pequeñas sobrestima. | Mantener o añadir V corregida. |
-| D6 | Transcripciones manuales (Interior 2020, 2022–2024, Francia tablas 19–20, Fiscalía, Censo, nota del INE) e identificadores de tabla del INE (49050, 25998). | Se validaron sumas e identidades, pero no el cotejo con el PDF. | Cotejo manual de cada transcripción con su original antes de publicar. |
+| # | Decisión aplicada | Detalle y evidencia |
+|---|---|---|
+| D1 | **p suprimido en todos los módulos.** | Los conjuntos son poblaciones administrativas completas: no hay modelo de muestreo que dé sentido al p, y con N ≈ 87.000 (Inglaterra y Gales) cualquier asociación mínima sería «significativa». Se mantienen χ², V y V corregida como medidas descriptivas, con la advertencia de Cochran cuando más del 20 % de esperadas es < 5 o alguna es < 1. El código R exportado ya no imprime p. Prueba de humo: «p teórico» no aparece en pantalla en ningún módulo. |
+| D4 | **Variante de ciudadanía conocida y diagnóstico de cobertura.** | `eu_panel` incorpora `pct_extranjeros_conocidos` = extranjeros / (nacionales + extranjeros) y `pct_ciudadania_desconocida` = (total − nacionales − extranjeros) / total. En 43 país-año la ciudadanía no clasificada supera el 1 % (Bosnia y Herzegovina 2023: 34,5 %; Letonia 2012: 31,4 %; Suecia 2018: 28,1 %). Hallazgo adicional: en 9 país-año nacionales + extranjeros > total (EE 2013 y 2020, EL 2008, ES 2017, IT 2009, SK 2022, TR 2013, UKM 2014, UKN 2016), una incoherencia interna de la fuente que se conserva sin corregir. Pruebas de identidad añadidas a `validate_data.py`. |
+| D5 | **V corregida de Bergsma (2013) añadida junto a V.** | `PenalStats.chiSquare` devuelve `vCorr`. Verificada de forma independiente (Python, implementación aparte) sobre una tabla 3×3: χ² = 25,7054, V = 0,34658, Ṽ = 0,32124 en ambas implementaciones. Pruebas unitarias: valor analítico en una tabla 2×2, diferencia despreciable con N grande y Ṽ = 0 bajo independencia exacta. Se muestra en los módulos Sexo × categoría y Cruce categórico, y el código R incluye la función `vcorr`. |
+| D2 | **Mantenido y documentado.** | El numerador `FOR` (extranjeros) frente al denominador `FOR_STLS` (extranjeros y apátridas) subestima ligeramente el cociente; el sesgo es conservador y de magnitud marginal. Queda indicado en la etiqueta y en las notas del conjunto. |
+| D3 | **Mantenido; documentación de metadata por país pendiente.** | El JSON de Eurostat no incluye las fechas de corte por país (solo remite al ESMS `crim_sims`, https://ec.europa.eu/eurostat/cache/metadata/en/crim_sims.htm). Antes de usar el panel en un artículo, debe consultarse allí la fecha de referencia de cada jurisdicción y citar la metodología. |
+| D6 | **No resuelta: requiere acceso de red.** | Ni el entorno de auditoría ni el equipo del autor (desconectado en el momento de la segunda ronda) permitieron cotejar las transcripciones con los PDF. Procedimiento recomendado: para cada transcripción de `data/raw/` (Interior 2020, 2022, 2023 y 2024; Francia tablas 19 y 20; Fiscalía 2014–2025; Censo INE 2025/2026; nota INE de condenados), comprobar celda a celda frente a la fuente de `docs/inventario_fuentes.csv` y registrar fecha y revisor. |
+
+### Verificación de la segunda ronda
+
+`node tests/stats.test.js` y `python tests/validate_data.py` superadas; reconstrucción con `build_data.py` y prueba de humo en Chromium (37 conjuntos × 5 módulos, además de los cruces de `uk_nac_situacion` e `ine_delitos_nacion` y el módulo Sexo × categoría de `es_nacionalidad`) sin errores de consola.
+
+## Dudas que permanecen abiertas
+
+D3 (consulta de la metadata de Eurostat por jurisdicción) y D6 (cotejo manual de las transcripciones con los originales).

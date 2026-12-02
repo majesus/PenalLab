@@ -23,12 +23,13 @@
 - Porcentaje extranjero = 100 × extranjeros / total reclusos.
 - Porcentaje mujeres = 100 × mujeres / total pertinente.
 - Ocupación = 100 × personas efectivamente recluidas / capacidad oficial (ambas de crim_pris_cap).
+- Porcentaje extranjero, dos variantes (eu_panel): `pct_extranjeros` = 100 × extranjeros / total; `pct_extranjeros_conocidos` = 100 × extranjeros / (nacionales + extranjeros). Difieren cuando el total incluye ciudadanía no clasificada (`pct_ciudadania_desconocida` = 100 × (total − nacionales − extranjeros) / total; 43 país-año superan el 1 %, hasta el 34,5 % en Bosnia y Herzegovina 2023). En 9 país-año el cálculo es negativo (nacionales + extranjeros > total): es una incoherencia interna de la fuente y se conserva sin corregir. Úsese la variante de ciudadanía conocida como análisis de sensibilidad.
 - Porcentaje de preventivos (eu_panel) = 100 × preventivos / (preventivos + con sentencia), ambos de crim_pris_tri. Coincide con el porcentaje oficial de Eurostat (unidad PC) salvo en ES 2021–2023, donde la propia publicación difiere. El total de crim_pris_ctz no se usa como denominador porque no siempre coincide con la suma de la tabla de situación procesal.
 - Cociente descriptivo extranjero = 100.000 × stock extranjero / población residente extranjera y apátrida (FOR_STLS).
 - En comparaciones específicas españolas, se empareja código de ciudadanía de cada grupo y se usa el total residente con esa ciudadanía.
 - Población residente: migr_pop1ctz; sexo total, edad total, unidad número, fecha 1 enero siguiente al año del stock. No se hace imputación si no hay coincidencia. El universo del numerador no se limita a residentes y las fechas oficiales de referencia pueden variar.
 - R² es r² para regresión simple con intercepto cuando hay varianza positiva.
-- χ² = suma de (observada−esperada)²/esperada; V = sqrt(χ²/[N × min(filas−1,columnas−1)]). Se excluyen filas o columnas de marginal cero. El p teórico se obtiene de la cola superior de χ².
+- χ² = suma de (observada−esperada)²/esperada; V = sqrt(χ²/[N × min(filas−1,columnas−1)]). V corregida por sesgo (Bergsma, 2013): φ̃² = max(0, χ²/N − (f−1)(c−1)/(N−1)), f̃ = f − (f−1)²/(N−1), c̃ = c − (c−1)²/(N−1), Ṽ = sqrt(φ̃² / min(f̃−1, c̃−1)). Se excluyen filas o columnas de marginal cero. **No se ofrece p-valor** en ningún módulo: los datos son poblaciones administrativas completas (sin modelo de muestreo) y, en infracciones del INE, además no independientes.
 
 ## Uso analítico responsable
 
