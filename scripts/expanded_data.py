@@ -187,3 +187,20 @@ def append_expanded(raw,sets,add,jsds,euro_table,hist,nat,country_codes,pct,rate
     for code,title,dim in [('crim_just_ctz','ciudadanía',{'citizen':'ciudadania'}),('crim_just_sex','sexo',{'sex':'sexo'}),('crim_just_age','edad',{'age':'edad'})]:
         euro_table(code,'Europa · personas investigadas / procesadas / condenadas por '+title,{'leg_stat':'situacion',**dim})
         sets[-1]['notes']='Personas en diferentes etapas de la justicia penal; no son stock penitenciario. Fija la etapa (suspected, prosecuted, convicted) y jurisdicción. No sumar etapas ni totales con sus componentes. Definiciones y sistemas de justicia nacionales pueden diferir.'
+    # ESS ronda 11, España: microdatos (una fila = una persona encuestada). Único conjunto con inferencia muestral.
+    ess_dir=raw/'ess'
+    dic=json.loads((ess_dir/'ess11_es_diccionario.json').read_text(encoding='utf-8'))
+    with (ess_dir/'ess11_es.csv').open(encoding='utf-8',newline='') as f:ess_rows=list(csv.DictReader(f))
+    cats=[v for v in dic['variables'] if v['type']=='cat'];numv=[v for v in dic['variables'] if v['type']=='num']
+    def cell(v,x):
+        if x in ('NA',''):return None
+        if v['type']=='num':
+            y=float(x);return int(y) if y==int(y) else y
+        assert x in v['levels'],(v['k'],x);return x
+    ess=[{v['k']:cell(v,r[v['k']]) for v in cats+numv} for r in ess_rows]
+    assert len(ess)==dic['n']==1844
+    unit=lambda v:' ('+v['unit']+')' if v.get('unit') else ''
+    write('ess11_es','España · European Social Survey, ronda 11 (microdatos, subconjunto docente)','1.844 personas de 15 o más años de España, ESS ronda 11 (2023); una fila = una persona encuestada.','https://doi.org/10.21338/ess11-2023',ess,[v['k'] for v in cats],{v['k']:v['l']+unit(v) for v in numv},'Muestra SIN ponderar y sin variables de diseño (estrato, conglomerado, pesos dweight/pspwght/anweight): los p-valores asumen muestreo aleatorio simple y son optimistas si el diseño es por conglomerados; no estiman parámetros poblacionales. Subconjunto docente recodificado (no es el archivo oficial); recodificación no contrastada con el original. Datos adaptados de ESS Round 11, CC BY-NC-SA 4.0. Véase docs/ess11.md.',time=None)
+    sets[-1]['survey']={'weights':False,'design':False,'doi':'10.21338/ess11-2023','license':'CC BY-NC-SA 4.0'}
+    sets[-1]['labels']={v['k']:v['l'] for v in cats}
+    sets[-1]['levels']={v['k']:v['levels'] for v in cats}

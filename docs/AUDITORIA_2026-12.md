@@ -44,6 +44,19 @@ Motor χ²/V/p, cuantiles, desviación típica, Pearson/MCO y la regla de Cochra
 
 `node tests/stats.test.js` y `python tests/validate_data.py` superadas; reconstrucción con `build_data.py` y prueba de humo en Chromium (37 conjuntos × 5 módulos, además de los cruces de `uk_nac_situacion` e `ine_delitos_nacion` y el módulo Sexo × categoría de `es_nacionalidad`) sin errores de consola.
 
+## Tercera ronda: incorporación de ESS ronda 11 (2 de diciembre de 2026, noche)
+
+Se incorpora el conjunto `ess11_es` (1.844 personas) desde `majesus/mediaESS` y un módulo de inferencia, porque en una encuesta sí tiene sentido el p-valor (a diferencia de las poblaciones administrativas de los demás conjuntos). Detalle completo en `docs/ess11.md`.
+
+| # | Hallazgo o decisión | Evidencia |
+|---|---|---|
+| E0 | Motor de inferencia propio (t de Welch, ANOVA con Welch y pares de Bonferroni, χ² con p, r de Pearson con IC de Fisher). | 18 análisis sobre datos reales del ESS coinciden con SciPy 1.18 y statsmodels 0.15 con tolerancia relativa 10⁻⁸ (`tests/ess_crosscheck.py`); además, valores de referencia de SciPy en `tests/stats.test.js`. |
+| E0b | Corrección de un supuesto falso: SciPy no implementa la V de Cramér corregida de Bergsma (su `correction` es Yates). | La V corregida se contrasta con una reimplementación independiente de la fórmula original. |
+| E1 | El CSV coincide con su diccionario. | n válidos y perdidos de las 37 variables, rangos, niveles y coherencia de `edad_t` con `edad`: sin discrepancias (`validate_data.py`). |
+| E2 | **Duda:** `likrisk` declara 0–6 y 599 de 1.843 respuestas válidas (32,5 %) son 0. | No confirmado frente al original; se documenta, no se corrige. |
+| E3 | Sin pesos ni variables de diseño: los p asumen muestreo aleatorio simple. | Advertencia fija en la interfaz y en la documentación. |
+| E4 | Licencia CC BY-NC-SA 4.0 de los datos del ESS; el ESS ERIC recomienda no alojarlos externamente. | PenalLab no tiene licencia propia; decisión del autor. |
+
 ## Dudas que permanecen abiertas
 
-D3 (consulta de la metadata de Eurostat por jurisdicción) y D6 (cotejo manual de las transcripciones con los originales).
+D3 (consulta de la metadata de Eurostat por jurisdicción), D6 (cotejo manual de las transcripciones con los originales), E1 (cotejo del subconjunto ESS con el archivo oficial), E2 (escala de `likrisk`) y E4 (licencia y redistribución de los datos del ESS).

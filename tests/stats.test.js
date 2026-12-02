@@ -15,4 +15,9 @@ const big=S.chiSquare([[1000,2000],[1500,1400]]);assert.ok(Math.abs(big.v-big.vC
 // Independencia exacta: V corregida = 0 y V clásica = 0
 const ind=S.chiSquare([[10,20],[20,40]]);close(ind.chi,0);close(ind.vCorr,0);
 assert.equal(S.parseNumber('1.234','es'),1234);assert.equal(S.parseNumber('1.234.567,5','es'),1234567.5);assert.equal(S.parseNumber('12,5','es'),12.5);assert.equal(S.parseNumber('0,123','es'),0.123);assert.equal(S.parseNumber('1.5','en'),1.5);assert.ok(Number.isNaN(S.parseNumber('abc','es')));
+// Inferencia para encuestas: valores de referencia de SciPy 1.18 (ttest_ind equal_var=False, f_oneway, pearsonr)
+const w=S.welch([5.1,4.9,6.2,5.8,6.0,5.5],[4.2,4.8,5.0,4.4,4.9]);close(w.t,3.561541234208738,1e-9);close(w.df,8.693435613329534,1e-9);close(w.p,0.006453414454965289,1e-12);close(w.ci[0],0.33369897009082683,1e-9);close(w.ci[1],1.5129676965758407,1e-9);
+const an=S.anova1([[1,2,3,4],[2,3,4,5,6],[5,6,7,8,9,10]]);close(an.F,12.461538461538462,1e-9);close(an.p,0.0011784201660156252,1e-12);assert.equal(an.df1,2);assert.equal(an.df2,12);
+const pe=S.pearsonTest([1,2,3,4,5,6,7,8].map((x,i)=>[x,[2.1,3.9,6.2,7.8,10.1,12.2,13.8,16.5][i]]));close(pe.r,0.9989776683093575,1e-12);close(pe.p,2.6692080418379015e-09,1e-15);close(pe.ci[0],0.9941133052345015,1e-9);close(pe.ci[1],0.9998228106587458,1e-9);
+close(S.ptTwo(0,5),1);close(S.pfUpper(0,2,10),1);assert.equal(S.welch([1,1],[2,2]),null);assert.equal(S.anova1([[1],[2,3]]),null);
 console.log('Pruebas estadísticas superadas.');

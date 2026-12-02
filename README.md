@@ -1,6 +1,6 @@
 # PenalLab 2.0 — consola académica
 
-Edición de datos del 2 de diciembre de 2026. **37 conjuntos y 39.153 filas/celdas agregadas**, incluidas las 17 tablas de la primera edición. No son 39.153 personas ni observaciones independientes; algunos conjuntos son distintas explotaciones de una misma fuente.
+Edición de datos del 2 de diciembre de 2026. **38 conjuntos y 40.997 filas**, incluidas las 17 tablas de la primera edición. Salvo el conjunto de encuesta ESS (1.844 personas), las filas son celdas agregadas, no personas ni observaciones independientes; algunos conjuntos son distintas explotaciones de una misma fuente.
 
 ## Inicio rápido
 
@@ -22,6 +22,7 @@ No se necesita instalar servidor, R, Python ni bibliotecas para usar la aplicaci
 | Madrid | Stock por centro y ciudadanía española/extranjera, sexo de población extranjera 2007–2025 |
 | Inglaterra y Gales | Nacionalidad concreta × sexo a 30/09/2026; ciudadanía × situación procesal trimestral 2025–2026; edad, sexo y situación o delito por separado |
 | Francia | Detenidos 2015–2026; écroués por agrupación de ciudadanía 2006, 2016, 2026; serie mensual 02/2024–11/2026 |
+| European Social Survey | Ronda 11, España: 1.844 personas (microdatos, subconjunto docente sin ponderar); único conjunto con p-valores |
 | Eurostat | Panel penitenciario y tablas de personas investigadas, procesadas y condenadas por ciudadanía, sexo y edad |
 
 ## Módulos estadísticos
@@ -31,6 +32,8 @@ No se necesita instalar servidor, R, Python ni bibliotecas para usar la aplicaci
 - **Correlación / regresión**: Pearson, R², pendiente e intercepto con casos completos.
 - **Sexo × categoría**: χ², V de Cramér, V corregida (Bergsma, 2013) y frecuencias esperadas pequeñas. No se ofrece p-valor: son poblaciones administrativas completas, sin modelo de muestreo.
 - **Cruce categórico**: tablas conjuntas certificadas, transposición, recuentos, porcentajes por fila y columna, χ², V y V corregida. Exige un corte temporal y celdas disjuntas completas. No rellena ausentes como cero.
+
+- **Inferencia (encuesta)**: solo para el conjunto ESS. t de Welch, ANOVA (con F de Welch y pares de Bonferroni), χ² y r de Pearson, con p, tamaño del efecto e intervalos. Supone muestreo aleatorio simple, sin pesos ni diseño; véase [docs/ess11.md](docs/ess11.md).
 
 ## Ejemplos académicos
 
@@ -48,7 +51,7 @@ PenalLab2/
   assets/                 aplicación estática y motor estadístico
   data/raw/               fuentes originales y transcripciones
   data/raw/expanded/      fuentes añadidas en 2.0
-  data/processed/         37 CSV, catálogo JSON y JS offline
+  data/processed/         38 CSV, catálogo JSON y JS offline
   docs/                   método, procedencia, inventario y pendientes
   scripts/                preparación reproducible
   tests/                  verificaciones estadísticas y de integridad
@@ -65,6 +68,8 @@ pip install -r scripts/requirements.txt
 python scripts/build_data.py
 python tests/validate_data.py
 node tests/stats.test.js
+pip install numpy scipy pandas statsmodels   # solo para la verificación cruzada
+python tests/ess_crosscheck.py
 python scripts/source_inventory.py
 ```
 
@@ -73,5 +78,7 @@ El script `download_sources.py` corresponde a la base Eurostat/Anuario de la ver
 ## Límites imprescindibles
 
 No es posible deducir una tabla conjunta de nacionalidad concreta × delito penitenciario a partir de marginales. Las tasas oficiales Eurostat y los cocientes propios stock/residentes se mantienen separados; estos últimos **no son riesgos individuales ni tasas de delincuencia**. No se imputan los datos ausentes. No sumar observaciones de distintos cortes ni categorías con sus subtipos. No se presentan conclusiones causales ni predicciones de personas.
+
+Los datos del ESS (`data/raw/ess/`, `data/processed/ess11_es.csv` y su copia en el catálogo) se distribuyen bajo CC BY-NC-SA 4.0; véanse `docs/ess11.md` y `docs/ess11_procedencia_licencia.md`.
 
 Para artículos científicos, verifica la definición y la revisión vigente de cada fuente, especialmente INE y cambios de cobertura histórica.
