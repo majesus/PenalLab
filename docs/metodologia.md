@@ -23,6 +23,7 @@
 - Porcentaje extranjero = 100 × extranjeros / total reclusos.
 - Porcentaje mujeres = 100 × mujeres / total pertinente.
 - Ocupación = 100 × personas efectivamente recluidas / capacidad oficial (ambas de crim_pris_cap).
+- Porcentaje de preventivos (eu_panel) = 100 × preventivos / (preventivos + con sentencia), ambos de crim_pris_tri. Coincide con el porcentaje oficial de Eurostat (unidad PC) salvo en ES 2021–2023, donde la propia publicación difiere. El total de crim_pris_ctz no se usa como denominador porque no siempre coincide con la suma de la tabla de situación procesal.
 - Cociente descriptivo extranjero = 100.000 × stock extranjero / población residente extranjera y apátrida (FOR_STLS).
 - En comparaciones específicas españolas, se empareja código de ciudadanía de cada grupo y se usa el total residente con esa ciudadanía.
 - Población residente: migr_pop1ctz; sexo total, edad total, unidad número, fecha 1 enero siguiente al año del stock. No se hace imputación si no hay coincidencia. El universo del numerador no se limita a residentes y las fechas oficiales de referencia pueden variar.

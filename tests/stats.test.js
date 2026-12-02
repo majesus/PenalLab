@@ -8,4 +8,5 @@ let r=S.regress([[1,2],[2,4],[3,6],[4,null]]);assert.equal(r.n,3);close(r.slope,
 assert.equal(S.regress([[1,2],[1,3]]).r,null);
 let c=S.chiSquare([[10,20],[20,10],[0,0]]);close(c.chi,20/3);close(c.p,.009823274507519);close(c.v,1/3);assert.equal(c.df,1);assert.equal(c.n,60);
 assert.equal(S.chiSquare([[2,0],[3,0]]),null);
+assert.equal(S.parseNumber('1.234','es'),1234);assert.equal(S.parseNumber('1.234.567,5','es'),1234567.5);assert.equal(S.parseNumber('12,5','es'),12.5);assert.equal(S.parseNumber('0,123','es'),0.123);assert.equal(S.parseNumber('1.5','en'),1.5);assert.ok(Number.isNaN(S.parseNumber('abc','es')));
 console.log('Pruebas estadísticas superadas.');
