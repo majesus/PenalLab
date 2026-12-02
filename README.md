@@ -1,0 +1,73 @@
+# PenalLab 2.0 — consola académica
+
+Edición de datos del 2 de diciembre de 2026. **37 conjuntos y 39.153 filas/celdas agregadas**, incluidas las 17 tablas de la primera edición. No son 39.153 personas ni observaciones independientes; algunos conjuntos son distintas explotaciones de una misma fuente.
+
+## Inicio rápido
+
+1. Descomprime el ZIP completo.
+2. Abre `index.html` con un navegador moderno.
+3. Escoge conjunto, módulo, variables, periodo y filtros.
+4. Exporta la selección como CSV, el gráfico SVG o copia el código R.
+
+No se necesita instalar servidor, R, Python ni bibliotecas para usar la aplicación. Puedes publicar todo el contenido de la carpeta en GitHub Pages sin cambiar rutas.
+
+| Bloque | Cobertura y unidad |
+|---|---|
+| Anuario del Interior | Stock español 1990–2025; nacionalidad concreta y sexo 2020–2025; situación procesal, delito, edad, grado, CCAA en 2025 |
+| Censo / Eurostat | Comparaciones descriptivas de stock y residentes; Censo 2025/2026 de 20 principales nacionalidades |
+| INE condenas | Personas condenadas 2021–2025; infracciones inscritas 2013–2025 por delito × agrupación de nacionalidad y por sexo |
+| Fiscalía | Auditoría de discrepancias 2014–2025 respecto al Anuario |
+| Madrid | Stock por centro y ciudadanía española/extranjera, sexo de población extranjera 2007–2025 |
+| Inglaterra y Gales | Nacionalidad concreta × sexo a 30/09/2026; ciudadanía × situación procesal trimestral 2025–2026; edad, sexo y situación o delito por separado |
+| Francia | Detenidos 2015–2026; écroués por agrupación de ciudadanía 2006, 2016, 2026; serie mensual 02/2024–11/2026 |
+| Eurostat | Panel penitenciario y tablas de personas investigadas, procesadas y condenadas por ciudadanía, sexo y edad |
+
+## Módulos estadísticos
+
+- **Descriptivo**: media, mediana, cuartiles, desviación típica y rangos de las celdas seleccionadas.
+- **Evolución**: pendientes y R² en una única serie, variaciones y comparación visual de hasta ocho grupos. En series mensuales, la pendiente es por mes.
+- **Correlación / regresión**: Pearson, R², pendiente e intercepto con casos completos.
+- **Sexo × categoría**: χ², V de Cramér, esperadas pequeñas. El p se presenta solo como teórico en stocks de personas; para infracciones se omite.
+- **Cruce categórico**: tablas conjuntas certificadas, transposición, recuentos, porcentajes por fila y columna, χ² y V. Exige un corte temporal y celdas disjuntas completas. No rellena ausentes como cero.
+
+## Ejemplos académicos
+
+1. **Delitos × nacionalidad (INE):** selecciona el conjunto de 13 categorías principales, 2025 y Cruce categórico. Transpone variables y compara composiciones por fila o columna. La unidad son infracciones, no condenados ni presos.
+2. **Nacionalidad × situación procesal:** elige Inglaterra y Gales, corte 2026–09, Cruce categórico.
+3. **Nacionalidad concreta × sexo:** elige España histórico ampliado, 2025, Sexo × categoría. Selecciona solo nacionalidades de interés.
+4. **Tendencia mensual:** elige Francia serie mensual, Evolución, detenidos.
+5. **Auditoría de fuente:** en Fiscalía vs Anuario grafica diferencia total o diferencia extranjeros. No mezcles las dos fuentes como observaciones independientes.
+
+## Estructura y reproducibilidad
+
+```
+PenalLab2/
+  index.html
+  assets/                 aplicación estática y motor estadístico
+  data/raw/               fuentes originales y transcripciones
+  data/raw/expanded/      fuentes añadidas en 2.0
+  data/processed/         37 CSV, catálogo JSON y JS offline
+  docs/                   método, procedencia, inventario y pendientes
+  scripts/                preparación reproducible
+  tests/                  verificaciones estadísticas y de integridad
+```
+
+Consulta primero [ampliacion_v2.md](docs/ampliacion_v2.md) y [inventario_fuentes.csv](docs/inventario_fuentes.csv). Se conserva la documentación de la edición 1 en `docs/README_v1.md`, `docs/metodologia.md` y `docs/fuentes.json`.
+
+Para reconstruir la edición desde los originales incluidos:
+
+```bash
+pip install -r scripts/requirements.txt
+python scripts/build_data.py
+python tests/validate_data.py
+node tests/stats.test.js
+python scripts/source_inventory.py
+```
+
+El script `download_sources.py` corresponde a la base Eurostat/Anuario de la versión 1. Para recuperar las fuentes descargables añadidas, consulta el inventario de la versión 2. Las tablas transcritas ya están incluidas. Las pruebas son específicas de esta edición y pueden requerir cambios ante revisiones de los proveedores.
+
+## Límites imprescindibles
+
+No es posible deducir una tabla conjunta de nacionalidad concreta × delito penitenciario a partir de marginales. Las tasas oficiales Eurostat y los cocientes propios stock/residentes se mantienen separados; estos últimos **no son riesgos individuales ni tasas de delincuencia**. No se imputan los datos ausentes. No sumar observaciones de distintos cortes ni categorías con sus subtipos. No se presentan conclusiones causales ni predicciones de personas.
+
+Para artículos científicos, verifica la definición y la revisión vigente de cada fuente, especialmente INE y cambios de cobertura histórica.
