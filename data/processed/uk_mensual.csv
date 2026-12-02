@@ -1,0 +1,625 @@
+﻿mes_indice,sexo,edad,situacion,total
+24308,Male and female,All ages,All custody types,87465
+24309,Male and female,All ages,All custody types,86430
+24310,Male and female,All ages,All custody types,87064
+24311,Male and female,All ages,All custody types,85613
+24312,Male and female,All ages,All custody types,86913
+24313,Male and female,All ages,All custody types,87031
+24314,Male and female,All ages,All custody types,87342
+24315,Male and female,All ages,All custody types,85711
+24316,Male and female,All ages,All custody types,85921
+24317,Male and female,All ages,All custody types,85858
+24318,Male and female,All ages,All custody types,86006
+24319,Male and female,All ages,All custody types,86585
+24320,Male and female,All ages,All custody types,87712
+24308,Male and female,All ages,Remand,17700
+24309,Male and female,All ages,Remand,17346
+24310,Male and female,All ages,Remand,17254
+24311,Male and female,All ages,Remand,16628
+24312,Male and female,All ages,Remand,16711
+24313,Male and female,All ages,Remand,16507
+24314,Male and female,All ages,Remand,16025
+24315,Male and female,All ages,Remand,15362
+24316,Male and female,All ages,Remand,15300
+24317,Male and female,All ages,Remand,15386
+24318,Male and female,All ages,Remand,15365
+24319,Male and female,All ages,Remand,15836
+24320,Male and female,All ages,Remand,15921
+24308,Male and female,All ages,Sentenced,69398
+24309,Male and female,All ages,Sentenced,68703
+24310,Male and female,All ages,Sentenced,69441
+24311,Male and female,All ages,Sentenced,68599
+24312,Male and female,All ages,Sentenced,69799
+24313,Male and female,All ages,Sentenced,70095
+24314,Male and female,All ages,Sentenced,70829
+24315,Male and female,All ages,Sentenced,69894
+24316,Male and female,All ages,Sentenced,70130
+24317,Male and female,All ages,Sentenced,70003
+24318,Male and female,All ages,Sentenced,70126
+24319,Male and female,All ages,Sentenced,70280
+24320,Male and female,All ages,Sentenced,71341
+24308,Male and female,All ages,Non criminal prisoners,367
+24309,Male and female,All ages,Non criminal prisoners,381
+24310,Male and female,All ages,Non criminal prisoners,369
+24311,Male and female,All ages,Non criminal prisoners,386
+24312,Male and female,All ages,Non criminal prisoners,403
+24313,Male and female,All ages,Non criminal prisoners,429
+24314,Male and female,All ages,Non criminal prisoners,488
+24315,Male and female,All ages,Non criminal prisoners,455
+24316,Male and female,All ages,Non criminal prisoners,491
+24317,Male and female,All ages,Non criminal prisoners,469
+24318,Male and female,All ages,Non criminal prisoners,515
+24319,Male and female,All ages,Non criminal prisoners,469
+24320,Male and female,All ages,Non criminal prisoners,450
+24308,Male and female,Adults (21 and over),All custody types,84233
+24309,Male and female,Adults (21 and over),All custody types,83278
+24310,Male and female,Adults (21 and over),All custody types,83933
+24311,Male and female,Adults (21 and over),All custody types,82576
+24312,Male and female,Adults (21 and over),All custody types,83821
+24313,Male and female,Adults (21 and over),All custody types,83977
+24314,Male and female,Adults (21 and over),All custody types,84243
+24315,Male and female,Adults (21 and over),All custody types,82695
+24316,Male and female,Adults (21 and over),All custody types,82874
+24317,Male and female,Adults (21 and over),All custody types,82848
+24318,Male and female,Adults (21 and over),All custody types,82966
+24319,Male and female,Adults (21 and over),All custody types,83516
+24320,Male and female,Adults (21 and over),All custody types,84634
+24308,Male and female,Adults (21 and over),Remand,16356
+24309,Male and female,Adults (21 and over),Remand,16064
+24310,Male and female,Adults (21 and over),Remand,16009
+24311,Male and female,Adults (21 and over),Remand,15442
+24312,Male and female,Adults (21 and over),Remand,15490
+24313,Male and female,Adults (21 and over),Remand,15263
+24314,Male and female,Adults (21 and over),Remand,14764
+24315,Male and female,Adults (21 and over),Remand,14141
+24316,Male and female,Adults (21 and over),Remand,14072
+24317,Male and female,Adults (21 and over),Remand,14184
+24318,Male and female,Adults (21 and over),Remand,14139
+24319,Male and female,Adults (21 and over),Remand,14580
+24320,Male and female,Adults (21 and over),Remand,14664
+24308,Male and female,Adults (21 and over),Sentenced,67518
+24309,Male and female,Adults (21 and over),Sentenced,66842
+24310,Male and female,Adults (21 and over),Sentenced,67564
+24311,Male and female,Adults (21 and over),Sentenced,66755
+24312,Male and female,Adults (21 and over),Sentenced,67935
+24313,Male and female,Adults (21 and over),Sentenced,68295
+24314,Male and female,Adults (21 and over),Sentenced,69004
+24315,Male and female,Adults (21 and over),Sentenced,68108
+24316,Male and female,Adults (21 and over),Sentenced,68321
+24317,Male and female,Adults (21 and over),Sentenced,68205
+24318,Male and female,Adults (21 and over),Sentenced,68321
+24319,Male and female,Adults (21 and over),Sentenced,68473
+24320,Male and female,Adults (21 and over),Sentenced,69528
+24308,Male and female,Adults (21 and over),Non criminal prisoners,359
+24309,Male and female,Adults (21 and over),Non criminal prisoners,372
+24310,Male and female,Adults (21 and over),Non criminal prisoners,360
+24311,Male and female,Adults (21 and over),Non criminal prisoners,379
+24312,Male and female,Adults (21 and over),Non criminal prisoners,396
+24313,Male and female,Adults (21 and over),Non criminal prisoners,419
+24314,Male and female,Adults (21 and over),Non criminal prisoners,475
+24315,Male and female,Adults (21 and over),Non criminal prisoners,446
+24316,Male and female,Adults (21 and over),Non criminal prisoners,481
+24317,Male and female,Adults (21 and over),Non criminal prisoners,459
+24318,Male and female,Adults (21 and over),Non criminal prisoners,506
+24319,Male and female,Adults (21 and over),Non criminal prisoners,463
+24320,Male and female,Adults (21 and over),Non criminal prisoners,442
+24308,Male and female,18 to 20 year olds,All custody types,2979
+24309,Male and female,18 to 20 year olds,All custody types,2896
+24310,Male and female,18 to 20 year olds,All custody types,2872
+24311,Male and female,18 to 20 year olds,All custody types,2790
+24312,Male and female,18 to 20 year olds,All custody types,2852
+24313,Male and female,18 to 20 year olds,All custody types,2825
+24314,Male and female,18 to 20 year olds,All custody types,2866
+24315,Male and female,18 to 20 year olds,All custody types,2789
+24316,Male and female,18 to 20 year olds,All custody types,2828
+24317,Male and female,18 to 20 year olds,All custody types,2790
+24318,Male and female,18 to 20 year olds,All custody types,2803
+24319,Male and female,18 to 20 year olds,All custody types,2848
+24320,Male and female,18 to 20 year olds,All custody types,2866
+24308,Male and female,18 to 20 year olds,Remand,1224
+24309,Male and female,18 to 20 year olds,Remand,1157
+24310,Male and female,18 to 20 year olds,Remand,1120
+24311,Male and female,18 to 20 year olds,Remand,1078
+24312,Male and female,18 to 20 year olds,Remand,1116
+24313,Male and female,18 to 20 year olds,Remand,1155
+24314,Male and female,18 to 20 year olds,Remand,1167
+24315,Male and female,18 to 20 year olds,Remand,1125
+24316,Male and female,18 to 20 year olds,Remand,1128
+24317,Male and female,18 to 20 year olds,Remand,1114
+24318,Male and female,18 to 20 year olds,Remand,1132
+24319,Male and female,18 to 20 year olds,Remand,1161
+24320,Male and female,18 to 20 year olds,Remand,1164
+24308,Male and female,18 to 20 year olds,Sentenced,1747
+24309,Male and female,18 to 20 year olds,Sentenced,1730
+24310,Male and female,18 to 20 year olds,Sentenced,1743
+24311,Male and female,18 to 20 year olds,Sentenced,1705
+24312,Male and female,18 to 20 year olds,Sentenced,1729
+24313,Male and female,18 to 20 year olds,Sentenced,1660
+24314,Male and female,18 to 20 year olds,Sentenced,1686
+24315,Male and female,18 to 20 year olds,Sentenced,1655
+24316,Male and female,18 to 20 year olds,Sentenced,1690
+24317,Male and female,18 to 20 year olds,Sentenced,1666
+24318,Male and female,18 to 20 year olds,Sentenced,1662
+24319,Male and female,18 to 20 year olds,Sentenced,1681
+24320,Male and female,18 to 20 year olds,Sentenced,1695
+24308,Male and female,18 to 20 year olds,Non criminal prisoners,8
+24309,Male and female,18 to 20 year olds,Non criminal prisoners,9
+24310,Male and female,18 to 20 year olds,Non criminal prisoners,9
+24311,Male and female,18 to 20 year olds,Non criminal prisoners,7
+24312,Male and female,18 to 20 year olds,Non criminal prisoners,7
+24313,Male and female,18 to 20 year olds,Non criminal prisoners,10
+24314,Male and female,18 to 20 year olds,Non criminal prisoners,13
+24315,Male and female,18 to 20 year olds,Non criminal prisoners,9
+24316,Male and female,18 to 20 year olds,Non criminal prisoners,10
+24317,Male and female,18 to 20 year olds,Non criminal prisoners,10
+24318,Male and female,18 to 20 year olds,Non criminal prisoners,9
+24319,Male and female,18 to 20 year olds,Non criminal prisoners,6
+24320,Male and female,18 to 20 year olds,Non criminal prisoners,7
+24308,Male and female,15 to 17 year olds,All custody types,253
+24309,Male and female,15 to 17 year olds,All custody types,256
+24310,Male and female,15 to 17 year olds,All custody types,259
+24311,Male and female,15 to 17 year olds,All custody types,247
+24312,Male and female,15 to 17 year olds,All custody types,240
+24313,Male and female,15 to 17 year olds,All custody types,229
+24314,Male and female,15 to 17 year olds,All custody types,233
+24315,Male and female,15 to 17 year olds,All custody types,227
+24316,Male and female,15 to 17 year olds,All custody types,219
+24317,Male and female,15 to 17 year olds,All custody types,220
+24318,Male and female,15 to 17 year olds,All custody types,237
+24319,Male and female,15 to 17 year olds,All custody types,221
+24320,Male and female,15 to 17 year olds,All custody types,212
+24308,Male and female,15 to 17 year olds,Remand,120
+24309,Male and female,15 to 17 year olds,Remand,125
+24310,Male and female,15 to 17 year olds,Remand,125
+24311,Male and female,15 to 17 year olds,Remand,108
+24312,Male and female,15 to 17 year olds,Remand,105
+24313,Male and female,15 to 17 year olds,Remand,89
+24314,Male and female,15 to 17 year olds,Remand,94
+24315,Male and female,15 to 17 year olds,Remand,96
+24316,Male and female,15 to 17 year olds,Remand,100
+24317,Male and female,15 to 17 year olds,Remand,88
+24318,Male and female,15 to 17 year olds,Remand,94
+24319,Male and female,15 to 17 year olds,Remand,95
+24320,Male and female,15 to 17 year olds,Remand,93
+24308,Male and female,15 to 17 year olds,Sentenced,133
+24309,Male and female,15 to 17 year olds,Sentenced,131
+24310,Male and female,15 to 17 year olds,Sentenced,134
+24311,Male and female,15 to 17 year olds,Sentenced,139
+24312,Male and female,15 to 17 year olds,Sentenced,135
+24313,Male and female,15 to 17 year olds,Sentenced,140
+24314,Male and female,15 to 17 year olds,Sentenced,139
+24315,Male and female,15 to 17 year olds,Sentenced,131
+24316,Male and female,15 to 17 year olds,Sentenced,119
+24317,Male and female,15 to 17 year olds,Sentenced,132
+24318,Male and female,15 to 17 year olds,Sentenced,143
+24319,Male and female,15 to 17 year olds,Sentenced,126
+24320,Male and female,15 to 17 year olds,Sentenced,118
+24308,Male and female,15 to 17 year olds,Non criminal prisoners,0
+24309,Male and female,15 to 17 year olds,Non criminal prisoners,0
+24310,Male and female,15 to 17 year olds,Non criminal prisoners,0
+24311,Male and female,15 to 17 year olds,Non criminal prisoners,0
+24312,Male and female,15 to 17 year olds,Non criminal prisoners,0
+24313,Male and female,15 to 17 year olds,Non criminal prisoners,0
+24314,Male and female,15 to 17 year olds,Non criminal prisoners,0
+24315,Male and female,15 to 17 year olds,Non criminal prisoners,0
+24316,Male and female,15 to 17 year olds,Non criminal prisoners,0
+24317,Male and female,15 to 17 year olds,Non criminal prisoners,0
+24318,Male and female,15 to 17 year olds,Non criminal prisoners,0
+24319,Male and female,15 to 17 year olds,Non criminal prisoners,0
+24320,Male and female,15 to 17 year olds,Non criminal prisoners,1
+24308,Male,All ages,All custody types,83938
+24309,Male,All ages,All custody types,83055
+24310,Male,All ages,All custody types,83578
+24311,Male,All ages,All custody types,82282
+24312,Male,All ages,All custody types,83444
+24313,Male,All ages,All custody types,83580
+24314,Male,All ages,All custody types,83881
+24315,Male,All ages,All custody types,82413
+24316,Male,All ages,All custody types,82531
+24317,Male,All ages,All custody types,82508
+24318,Male,All ages,All custody types,82669
+24319,Male,All ages,All custody types,83224
+24320,Male,All ages,All custody types,84288
+24308,Male,All ages,Remand,16728
+24309,Male,All ages,Remand,16406
+24310,Male,All ages,Remand,16348
+24311,Male,All ages,Remand,15734
+24312,Male,All ages,Remand,15800
+24313,Male,All ages,Remand,15615
+24314,Male,All ages,Remand,15177
+24315,Male,All ages,Remand,14593
+24316,Male,All ages,Remand,14530
+24317,Male,All ages,Remand,14631
+24318,Male,All ages,Remand,14597
+24319,Male,All ages,Remand,15031
+24320,Male,All ages,Remand,15112
+24308,Male,All ages,Sentenced,66863
+24309,Male,All ages,Sentenced,66287
+24310,Male,All ages,Sentenced,66878
+24311,Male,All ages,Sentenced,66181
+24312,Male,All ages,Sentenced,67261
+24313,Male,All ages,Sentenced,67553
+24314,Male,All ages,Sentenced,68234
+24315,Male,All ages,Sentenced,67376
+24316,Male,All ages,Sentenced,67523
+24317,Male,All ages,Sentenced,67422
+24318,Male,All ages,Sentenced,67579
+24319,Male,All ages,Sentenced,67746
+24320,Male,All ages,Sentenced,68745
+24308,Male,All ages,Non criminal prisoners,347
+24309,Male,All ages,Non criminal prisoners,362
+24310,Male,All ages,Non criminal prisoners,352
+24311,Male,All ages,Non criminal prisoners,367
+24312,Male,All ages,Non criminal prisoners,383
+24313,Male,All ages,Non criminal prisoners,412
+24314,Male,All ages,Non criminal prisoners,470
+24315,Male,All ages,Non criminal prisoners,444
+24316,Male,All ages,Non criminal prisoners,478
+24317,Male,All ages,Non criminal prisoners,455
+24318,Male,All ages,Non criminal prisoners,493
+24319,Male,All ages,Non criminal prisoners,447
+24320,Male,All ages,Non criminal prisoners,431
+24308,Male,Adults (21 and over),All custody types,80782
+24309,Male,Adults (21 and over),All custody types,79974
+24310,Male,Adults (21 and over),All custody types,80512
+24311,Male,Adults (21 and over),All custody types,79313
+24312,Male,Adults (21 and over),All custody types,80425
+24313,Male,Adults (21 and over),All custody types,80598
+24314,Male,Adults (21 and over),All custody types,80852
+24315,Male,Adults (21 and over),All custody types,79469
+24316,Male,Adults (21 and over),All custody types,79554
+24317,Male,Adults (21 and over),All custody types,79562
+24318,Male,Adults (21 and over),All custody types,79691
+24319,Male,Adults (21 and over),All custody types,80211
+24320,Male,Adults (21 and over),All custody types,81268
+24308,Male,Adults (21 and over),Remand,15429
+24309,Male,Adults (21 and over),Remand,15164
+24310,Male,Adults (21 and over),Remand,15135
+24311,Male,Adults (21 and over),Remand,14583
+24312,Male,Adults (21 and over),Remand,14617
+24313,Male,Adults (21 and over),Remand,14408
+24314,Male,Adults (21 and over),Remand,13949
+24315,Male,Adults (21 and over),Remand,13406
+24316,Male,Adults (21 and over),Remand,13334
+24317,Male,Adults (21 and over),Remand,13462
+24318,Male,Adults (21 and over),Remand,13401
+24319,Male,Adults (21 and over),Remand,13799
+24320,Male,Adults (21 and over),Remand,13878
+24308,Male,Adults (21 and over),Sentenced,65013
+24309,Male,Adults (21 and over),Sentenced,64457
+24310,Male,Adults (21 and over),Sentenced,65034
+24311,Male,Adults (21 and over),Sentenced,64370
+24312,Male,Adults (21 and over),Sentenced,65432
+24313,Male,Adults (21 and over),Sentenced,65788
+24314,Male,Adults (21 and over),Sentenced,66446
+24315,Male,Adults (21 and over),Sentenced,65628
+24316,Male,Adults (21 and over),Sentenced,65751
+24317,Male,Adults (21 and over),Sentenced,65655
+24318,Male,Adults (21 and over),Sentenced,65806
+24319,Male,Adults (21 and over),Sentenced,65970
+24320,Male,Adults (21 and over),Sentenced,66966
+24308,Male,Adults (21 and over),Non criminal prisoners,340
+24309,Male,Adults (21 and over),Non criminal prisoners,353
+24310,Male,Adults (21 and over),Non criminal prisoners,343
+24311,Male,Adults (21 and over),Non criminal prisoners,360
+24312,Male,Adults (21 and over),Non criminal prisoners,376
+24313,Male,Adults (21 and over),Non criminal prisoners,402
+24314,Male,Adults (21 and over),Non criminal prisoners,457
+24315,Male,Adults (21 and over),Non criminal prisoners,435
+24316,Male,Adults (21 and over),Non criminal prisoners,469
+24317,Male,Adults (21 and over),Non criminal prisoners,445
+24318,Male,Adults (21 and over),Non criminal prisoners,484
+24319,Male,Adults (21 and over),Non criminal prisoners,442
+24320,Male,Adults (21 and over),Non criminal prisoners,424
+24308,Male,18 to 20 year olds,All custody types,2903
+24309,Male,18 to 20 year olds,All custody types,2825
+24310,Male,18 to 20 year olds,All custody types,2807
+24311,Male,18 to 20 year olds,All custody types,2722
+24312,Male,18 to 20 year olds,All custody types,2779
+24313,Male,18 to 20 year olds,All custody types,2753
+24314,Male,18 to 20 year olds,All custody types,2796
+24315,Male,18 to 20 year olds,All custody types,2717
+24316,Male,18 to 20 year olds,All custody types,2758
+24317,Male,18 to 20 year olds,All custody types,2726
+24318,Male,18 to 20 year olds,All custody types,2741
+24319,Male,18 to 20 year olds,All custody types,2792
+24320,Male,18 to 20 year olds,All custody types,2808
+24308,Male,18 to 20 year olds,Remand,1179
+24309,Male,18 to 20 year olds,Remand,1117
+24310,Male,18 to 20 year olds,Remand,1088
+24311,Male,18 to 20 year olds,Remand,1043
+24312,Male,18 to 20 year olds,Remand,1078
+24313,Male,18 to 20 year olds,Remand,1118
+24314,Male,18 to 20 year olds,Remand,1134
+24315,Male,18 to 20 year olds,Remand,1091
+24316,Male,18 to 20 year olds,Remand,1096
+24317,Male,18 to 20 year olds,Remand,1081
+24318,Male,18 to 20 year olds,Remand,1102
+24319,Male,18 to 20 year olds,Remand,1137
+24320,Male,18 to 20 year olds,Remand,1141
+24308,Male,18 to 20 year olds,Sentenced,1717
+24309,Male,18 to 20 year olds,Sentenced,1699
+24310,Male,18 to 20 year olds,Sentenced,1710
+24311,Male,18 to 20 year olds,Sentenced,1672
+24312,Male,18 to 20 year olds,Sentenced,1694
+24313,Male,18 to 20 year olds,Sentenced,1625
+24314,Male,18 to 20 year olds,Sentenced,1649
+24315,Male,18 to 20 year olds,Sentenced,1617
+24316,Male,18 to 20 year olds,Sentenced,1653
+24317,Male,18 to 20 year olds,Sentenced,1635
+24318,Male,18 to 20 year olds,Sentenced,1630
+24319,Male,18 to 20 year olds,Sentenced,1650
+24320,Male,18 to 20 year olds,Sentenced,1661
+24308,Male,18 to 20 year olds,Non criminal prisoners,7
+24309,Male,18 to 20 year olds,Non criminal prisoners,9
+24310,Male,18 to 20 year olds,Non criminal prisoners,9
+24311,Male,18 to 20 year olds,Non criminal prisoners,7
+24312,Male,18 to 20 year olds,Non criminal prisoners,7
+24313,Male,18 to 20 year olds,Non criminal prisoners,10
+24314,Male,18 to 20 year olds,Non criminal prisoners,13
+24315,Male,18 to 20 year olds,Non criminal prisoners,9
+24316,Male,18 to 20 year olds,Non criminal prisoners,9
+24317,Male,18 to 20 year olds,Non criminal prisoners,10
+24318,Male,18 to 20 year olds,Non criminal prisoners,9
+24319,Male,18 to 20 year olds,Non criminal prisoners,5
+24320,Male,18 to 20 year olds,Non criminal prisoners,6
+24308,Male,15 to 17 year olds,All custody types,253
+24309,Male,15 to 17 year olds,All custody types,256
+24310,Male,15 to 17 year olds,All custody types,259
+24311,Male,15 to 17 year olds,All custody types,247
+24312,Male,15 to 17 year olds,All custody types,240
+24313,Male,15 to 17 year olds,All custody types,229
+24314,Male,15 to 17 year olds,All custody types,233
+24315,Male,15 to 17 year olds,All custody types,227
+24316,Male,15 to 17 year olds,All custody types,219
+24317,Male,15 to 17 year olds,All custody types,220
+24318,Male,15 to 17 year olds,All custody types,237
+24319,Male,15 to 17 year olds,All custody types,221
+24320,Male,15 to 17 year olds,All custody types,212
+24308,Male,15 to 17 year olds,Remand,120
+24309,Male,15 to 17 year olds,Remand,125
+24310,Male,15 to 17 year olds,Remand,125
+24311,Male,15 to 17 year olds,Remand,108
+24312,Male,15 to 17 year olds,Remand,105
+24313,Male,15 to 17 year olds,Remand,89
+24314,Male,15 to 17 year olds,Remand,94
+24315,Male,15 to 17 year olds,Remand,96
+24316,Male,15 to 17 year olds,Remand,100
+24317,Male,15 to 17 year olds,Remand,88
+24318,Male,15 to 17 year olds,Remand,94
+24319,Male,15 to 17 year olds,Remand,95
+24320,Male,15 to 17 year olds,Remand,93
+24308,Male,15 to 17 year olds,Sentenced,133
+24309,Male,15 to 17 year olds,Sentenced,131
+24310,Male,15 to 17 year olds,Sentenced,134
+24311,Male,15 to 17 year olds,Sentenced,139
+24312,Male,15 to 17 year olds,Sentenced,135
+24313,Male,15 to 17 year olds,Sentenced,140
+24314,Male,15 to 17 year olds,Sentenced,139
+24315,Male,15 to 17 year olds,Sentenced,131
+24316,Male,15 to 17 year olds,Sentenced,119
+24317,Male,15 to 17 year olds,Sentenced,132
+24318,Male,15 to 17 year olds,Sentenced,143
+24319,Male,15 to 17 year olds,Sentenced,126
+24320,Male,15 to 17 year olds,Sentenced,118
+24308,Male,15 to 17 year olds,Non criminal prisoners,0
+24309,Male,15 to 17 year olds,Non criminal prisoners,0
+24310,Male,15 to 17 year olds,Non criminal prisoners,0
+24311,Male,15 to 17 year olds,Non criminal prisoners,0
+24312,Male,15 to 17 year olds,Non criminal prisoners,0
+24313,Male,15 to 17 year olds,Non criminal prisoners,0
+24314,Male,15 to 17 year olds,Non criminal prisoners,0
+24315,Male,15 to 17 year olds,Non criminal prisoners,0
+24316,Male,15 to 17 year olds,Non criminal prisoners,0
+24317,Male,15 to 17 year olds,Non criminal prisoners,0
+24318,Male,15 to 17 year olds,Non criminal prisoners,0
+24319,Male,15 to 17 year olds,Non criminal prisoners,0
+24320,Male,15 to 17 year olds,Non criminal prisoners,1
+24308,Female,All ages,All custody types,3527
+24309,Female,All ages,All custody types,3375
+24310,Female,All ages,All custody types,3486
+24311,Female,All ages,All custody types,3331
+24312,Female,All ages,All custody types,3469
+24313,Female,All ages,All custody types,3451
+24314,Female,All ages,All custody types,3461
+24315,Female,All ages,All custody types,3298
+24316,Female,All ages,All custody types,3390
+24317,Female,All ages,All custody types,3350
+24318,Female,All ages,All custody types,3337
+24319,Female,All ages,All custody types,3361
+24320,Female,All ages,All custody types,3424
+24308,Female,All ages,Remand,972
+24309,Female,All ages,Remand,940
+24310,Female,All ages,Remand,906
+24311,Female,All ages,Remand,894
+24312,Female,All ages,Remand,911
+24313,Female,All ages,Remand,892
+24314,Female,All ages,Remand,848
+24315,Female,All ages,Remand,769
+24316,Female,All ages,Remand,770
+24317,Female,All ages,Remand,755
+24318,Female,All ages,Remand,768
+24319,Female,All ages,Remand,805
+24320,Female,All ages,Remand,809
+24308,Female,All ages,Sentenced,2535
+24309,Female,All ages,Sentenced,2416
+24310,Female,All ages,Sentenced,2563
+24311,Female,All ages,Sentenced,2418
+24312,Female,All ages,Sentenced,2538
+24313,Female,All ages,Sentenced,2542
+24314,Female,All ages,Sentenced,2595
+24315,Female,All ages,Sentenced,2518
+24316,Female,All ages,Sentenced,2607
+24317,Female,All ages,Sentenced,2581
+24318,Female,All ages,Sentenced,2547
+24319,Female,All ages,Sentenced,2534
+24320,Female,All ages,Sentenced,2596
+24308,Female,All ages,Non criminal prisoners,20
+24309,Female,All ages,Non criminal prisoners,19
+24310,Female,All ages,Non criminal prisoners,17
+24311,Female,All ages,Non criminal prisoners,19
+24312,Female,All ages,Non criminal prisoners,20
+24313,Female,All ages,Non criminal prisoners,17
+24314,Female,All ages,Non criminal prisoners,18
+24315,Female,All ages,Non criminal prisoners,11
+24316,Female,All ages,Non criminal prisoners,13
+24317,Female,All ages,Non criminal prisoners,14
+24318,Female,All ages,Non criminal prisoners,22
+24319,Female,All ages,Non criminal prisoners,22
+24320,Female,All ages,Non criminal prisoners,19
+24308,Female,Adults (21 and over),All custody types,3451
+24309,Female,Adults (21 and over),All custody types,3304
+24310,Female,Adults (21 and over),All custody types,3421
+24311,Female,Adults (21 and over),All custody types,3263
+24312,Female,Adults (21 and over),All custody types,3396
+24313,Female,Adults (21 and over),All custody types,3379
+24314,Female,Adults (21 and over),All custody types,3391
+24315,Female,Adults (21 and over),All custody types,3226
+24316,Female,Adults (21 and over),All custody types,3320
+24317,Female,Adults (21 and over),All custody types,3286
+24318,Female,Adults (21 and over),All custody types,3275
+24319,Female,Adults (21 and over),All custody types,3305
+24320,Female,Adults (21 and over),All custody types,3366
+24308,Female,Adults (21 and over),Remand,927
+24309,Female,Adults (21 and over),Remand,900
+24310,Female,Adults (21 and over),Remand,874
+24311,Female,Adults (21 and over),Remand,859
+24312,Female,Adults (21 and over),Remand,873
+24313,Female,Adults (21 and over),Remand,855
+24314,Female,Adults (21 and over),Remand,815
+24315,Female,Adults (21 and over),Remand,735
+24316,Female,Adults (21 and over),Remand,738
+24317,Female,Adults (21 and over),Remand,722
+24318,Female,Adults (21 and over),Remand,738
+24319,Female,Adults (21 and over),Remand,781
+24320,Female,Adults (21 and over),Remand,786
+24308,Female,Adults (21 and over),Sentenced,2505
+24309,Female,Adults (21 and over),Sentenced,2385
+24310,Female,Adults (21 and over),Sentenced,2530
+24311,Female,Adults (21 and over),Sentenced,2385
+24312,Female,Adults (21 and over),Sentenced,2503
+24313,Female,Adults (21 and over),Sentenced,2507
+24314,Female,Adults (21 and over),Sentenced,2558
+24315,Female,Adults (21 and over),Sentenced,2480
+24316,Female,Adults (21 and over),Sentenced,2570
+24317,Female,Adults (21 and over),Sentenced,2550
+24318,Female,Adults (21 and over),Sentenced,2515
+24319,Female,Adults (21 and over),Sentenced,2503
+24320,Female,Adults (21 and over),Sentenced,2562
+24308,Female,Adults (21 and over),Non criminal prisoners,19
+24309,Female,Adults (21 and over),Non criminal prisoners,19
+24310,Female,Adults (21 and over),Non criminal prisoners,17
+24311,Female,Adults (21 and over),Non criminal prisoners,19
+24312,Female,Adults (21 and over),Non criminal prisoners,20
+24313,Female,Adults (21 and over),Non criminal prisoners,17
+24314,Female,Adults (21 and over),Non criminal prisoners,18
+24315,Female,Adults (21 and over),Non criminal prisoners,11
+24316,Female,Adults (21 and over),Non criminal prisoners,12
+24317,Female,Adults (21 and over),Non criminal prisoners,14
+24318,Female,Adults (21 and over),Non criminal prisoners,22
+24319,Female,Adults (21 and over),Non criminal prisoners,21
+24320,Female,Adults (21 and over),Non criminal prisoners,18
+24308,Female,18 to 20 year olds,All custody types,76
+24309,Female,18 to 20 year olds,All custody types,71
+24310,Female,18 to 20 year olds,All custody types,65
+24311,Female,18 to 20 year olds,All custody types,68
+24312,Female,18 to 20 year olds,All custody types,73
+24313,Female,18 to 20 year olds,All custody types,72
+24314,Female,18 to 20 year olds,All custody types,70
+24315,Female,18 to 20 year olds,All custody types,72
+24316,Female,18 to 20 year olds,All custody types,70
+24317,Female,18 to 20 year olds,All custody types,64
+24318,Female,18 to 20 year olds,All custody types,62
+24319,Female,18 to 20 year olds,All custody types,56
+24320,Female,18 to 20 year olds,All custody types,58
+24308,Female,18 to 20 year olds,Remand,45
+24309,Female,18 to 20 year olds,Remand,40
+24310,Female,18 to 20 year olds,Remand,32
+24311,Female,18 to 20 year olds,Remand,35
+24312,Female,18 to 20 year olds,Remand,38
+24313,Female,18 to 20 year olds,Remand,37
+24314,Female,18 to 20 year olds,Remand,33
+24315,Female,18 to 20 year olds,Remand,34
+24316,Female,18 to 20 year olds,Remand,32
+24317,Female,18 to 20 year olds,Remand,33
+24318,Female,18 to 20 year olds,Remand,30
+24319,Female,18 to 20 year olds,Remand,24
+24320,Female,18 to 20 year olds,Remand,23
+24308,Female,18 to 20 year olds,Sentenced,30
+24309,Female,18 to 20 year olds,Sentenced,31
+24310,Female,18 to 20 year olds,Sentenced,33
+24311,Female,18 to 20 year olds,Sentenced,33
+24312,Female,18 to 20 year olds,Sentenced,35
+24313,Female,18 to 20 year olds,Sentenced,35
+24314,Female,18 to 20 year olds,Sentenced,37
+24315,Female,18 to 20 year olds,Sentenced,38
+24316,Female,18 to 20 year olds,Sentenced,37
+24317,Female,18 to 20 year olds,Sentenced,31
+24318,Female,18 to 20 year olds,Sentenced,32
+24319,Female,18 to 20 year olds,Sentenced,31
+24320,Female,18 to 20 year olds,Sentenced,34
+24308,Female,18 to 20 year olds,Non criminal prisoners,1
+24309,Female,18 to 20 year olds,Non criminal prisoners,0
+24310,Female,18 to 20 year olds,Non criminal prisoners,0
+24311,Female,18 to 20 year olds,Non criminal prisoners,0
+24312,Female,18 to 20 year olds,Non criminal prisoners,0
+24313,Female,18 to 20 year olds,Non criminal prisoners,0
+24314,Female,18 to 20 year olds,Non criminal prisoners,0
+24315,Female,18 to 20 year olds,Non criminal prisoners,0
+24316,Female,18 to 20 year olds,Non criminal prisoners,1
+24317,Female,18 to 20 year olds,Non criminal prisoners,0
+24318,Female,18 to 20 year olds,Non criminal prisoners,0
+24319,Female,18 to 20 year olds,Non criminal prisoners,1
+24320,Female,18 to 20 year olds,Non criminal prisoners,1
+24308,Female,15 to 17 year olds,All custody types,0
+24309,Female,15 to 17 year olds,All custody types,0
+24310,Female,15 to 17 year olds,All custody types,0
+24311,Female,15 to 17 year olds,All custody types,0
+24312,Female,15 to 17 year olds,All custody types,0
+24313,Female,15 to 17 year olds,All custody types,0
+24314,Female,15 to 17 year olds,All custody types,0
+24315,Female,15 to 17 year olds,All custody types,0
+24316,Female,15 to 17 year olds,All custody types,0
+24317,Female,15 to 17 year olds,All custody types,0
+24318,Female,15 to 17 year olds,All custody types,0
+24319,Female,15 to 17 year olds,All custody types,0
+24320,Female,15 to 17 year olds,All custody types,0
+24308,Female,15 to 17 year olds,Remand,0
+24309,Female,15 to 17 year olds,Remand,0
+24310,Female,15 to 17 year olds,Remand,0
+24311,Female,15 to 17 year olds,Remand,0
+24312,Female,15 to 17 year olds,Remand,0
+24313,Female,15 to 17 year olds,Remand,0
+24314,Female,15 to 17 year olds,Remand,0
+24315,Female,15 to 17 year olds,Remand,0
+24316,Female,15 to 17 year olds,Remand,0
+24317,Female,15 to 17 year olds,Remand,0
+24318,Female,15 to 17 year olds,Remand,0
+24319,Female,15 to 17 year olds,Remand,0
+24320,Female,15 to 17 year olds,Remand,0
+24308,Female,15 to 17 year olds,Sentenced,0
+24309,Female,15 to 17 year olds,Sentenced,0
+24310,Female,15 to 17 year olds,Sentenced,0
+24311,Female,15 to 17 year olds,Sentenced,0
+24312,Female,15 to 17 year olds,Sentenced,0
+24313,Female,15 to 17 year olds,Sentenced,0
+24314,Female,15 to 17 year olds,Sentenced,0
+24315,Female,15 to 17 year olds,Sentenced,0
+24316,Female,15 to 17 year olds,Sentenced,0
+24317,Female,15 to 17 year olds,Sentenced,0
+24318,Female,15 to 17 year olds,Sentenced,0
+24319,Female,15 to 17 year olds,Sentenced,0
+24320,Female,15 to 17 year olds,Sentenced,0
+24308,Female,15 to 17 year olds,Non criminal prisoners,0
+24309,Female,15 to 17 year olds,Non criminal prisoners,0
+24310,Female,15 to 17 year olds,Non criminal prisoners,0
+24311,Female,15 to 17 year olds,Non criminal prisoners,0
+24312,Female,15 to 17 year olds,Non criminal prisoners,0
+24313,Female,15 to 17 year olds,Non criminal prisoners,0
+24314,Female,15 to 17 year olds,Non criminal prisoners,0
+24315,Female,15 to 17 year olds,Non criminal prisoners,0
+24316,Female,15 to 17 year olds,Non criminal prisoners,0
+24317,Female,15 to 17 year olds,Non criminal prisoners,0
+24318,Female,15 to 17 year olds,Non criminal prisoners,0
+24319,Female,15 to 17 year olds,Non criminal prisoners,0
+24320,Female,15 to 17 year olds,Non criminal prisoners,0

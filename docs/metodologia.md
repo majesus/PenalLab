@@ -1,0 +1,38 @@
+# Metodología y diccionario
+
+**Fecha de recuperación:** 2 de diciembre de 2026. Los datos se conservan en su forma original cuando la descarga tuvo éxito; las tres tablas transcritas se conservan en CSV y están identificadas en fuentes.json.
+
+## Unidades de observación
+
+- `eu_panel.csv`: jurisdicción informante × año de referencia penitenciario (2008–2024). Las tablas se unen por códigos oficiales, no por nombres.
+- `crim_pris_ctz.csv`: jurisdicción × año × ciudadanía (nacional, extranjera, total). Unidad NR.
+- `crim_pris_age.csv`: jurisdicción × año × edad × sexo. Unidad NR, totales y categorías publicadas.
+- `crim_pris_tri.csv`: jurisdicción × año × situación procesal. Unidad NR.
+- `crim_pris_off.csv`: jurisdicción × año × categoría ICCS × sexo. Incluye solo los cuatro delitos seleccionados por Eurostat. No es el total de delitos.
+- `crim_pris_cap.csv`: jurisdicción × año × indicador. Unidad NR.
+- `es_serie.csv`: un año, corte 31 diciembre. Tablas 4-1-2 y 4-1-11.
+- `es_nacionalidad.csv`: nacionalidad publicada × año (2024 o 2025), incluye la categoría residual Otra. Se excluye el subtotal UE y el total general.
+- `es_residentes.csv`: nacionalidad × año con corte demográfico disponible, excluye Otra; en el snapshot solamente 2024 con residentes a 1/1/2025. Los denominadores individuales suprimidos quedan en blanco.
+- `es_procesal.csv`, `es_grado.csv`, `es_edad_penados.csv`, `es_edad_preventivos.csv`, `es_delitos.csv`: administración competente × categoría al 31/12/2025. España (total) contiene las otras administraciones. En las tablas 4-1-4, 4-1-5 y 4-1-8, Cataluña incluye penados con preventivas.
+- `es_ccaa.csv`: comunidad autónoma × sexo en 2025 (columnas), localización penitenciaria, no domicilio.
+- `fr_detenidos.csv`: año de corte a 1 enero, tabla 19, detenidos físicamente. El año 2015 es una reconstrucción retrospectiva. Extranjeros incluye apátridas y nacionalidad mal definida.
+- `fr_ecroues.csv`: grupo × año de corte a 1 enero, tabla 20 de personas bajo écrou (incluye no detenidos físicamente). Se excluyen subtotales geográficos que duplicarían categorías. Se omiten los ceros de Europa en 2006 dado el problema de cobertura, no se imputan.
+
+## Fórmulas
+
+- Porcentaje extranjero = 100 × extranjeros / total reclusos.
+- Porcentaje mujeres = 100 × mujeres / total pertinente.
+- Ocupación = 100 × personas efectivamente recluidas / capacidad oficial (ambas de crim_pris_cap).
+- Cociente descriptivo extranjero = 100.000 × stock extranjero / población residente extranjera y apátrida (FOR_STLS).
+- En comparaciones específicas españolas, se empareja código de ciudadanía de cada grupo y se usa el total residente con esa ciudadanía.
+- Población residente: migr_pop1ctz; sexo total, edad total, unidad número, fecha 1 enero siguiente al año del stock. No se hace imputación si no hay coincidencia. El universo del numerador no se limita a residentes y las fechas oficiales de referencia pueden variar.
+- R² es r² para regresión simple con intercepto cuando hay varianza positiva.
+- χ² = suma de (observada−esperada)²/esperada; V = sqrt(χ²/[N × min(filas−1,columnas−1)]). Se excluyen filas o columnas de marginal cero. El p teórico se obtiene de la cola superior de χ².
+
+## Uso analítico responsable
+
+Las observaciones son celdas, no encuestados. No deben sumarse stocks en distintos años, totales con sus componentes ni universos diferentes. Las tablas de delito y nacionalidad publicadas por separado no permiten inferir el cruce individual. Los cocientes de stock y residentes no miden la probabilidad individual de delinquir o ser encarcelado; diferencias de edad, composición demográfica, duración de las penas, aplicación legal y no residencia hacen que no sean comparaciones causales. La aplicación no produce predicciones individuales.
+
+Eurostat puede reportar marcas de calidad, rupturas o ausencias. Los JSON originales conservan la metadata y marcas. El panel derivado no imputa valores ni sustituye las definiciones oficiales. Para publicación científica, revisar la metadata de cada tabla y el método de recogida de cada jurisdicción. Las tablas armonizadas son comparables en principio, no idénticas en todas sus definiciones.
+
+Guía oficial Eurostat: https://ec.europa.eu/eurostat/documents/3859598/18846431/KS-GQ-24-010-EN-N.pdf/

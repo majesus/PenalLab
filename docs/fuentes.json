@@ -1,0 +1,19 @@
+{
+  "recuperacion": "2026-12-02",
+  "fuentes": [
+    {"archivos": ["crim_pris_ctz.json","crim_pris_age.json","crim_pris_tri.json","crim_pris_off.json","crim_pris_cap.json"], "institucion":"Eurostat", "tipo":"JSON-stat descargado", "url":"https://ec.europa.eu/eurostat/web/crime/database"},
+    {"archivos":["migr_pop1ctz.json","migr_pop1ctz_es.json"],"tipo":"JSON-stat descargado","institucion":"Eurostat","url":"https://ec.europa.eu/eurostat/databrowser/view/migr_pop1ctz/default/table"},
+    {"archivo":"espana_2025.xlsx","tipo":"XLSX original descargado","institucion":"Ministerio del Interior","url":"https://www.interior.gob.es/opencms/pdf/archivos-y-documentacion/documentacion-y-publicaciones/anuarios-y-estadisticas/anuarios-estadisticos-anteriores/anuario-estadistico-de-2025/Tablas_apartado_4_1.xlsx"},
+    {"archivo":"espana_nacionalidad_2024.csv","tipo":"transcripción de tabla 4-1-14, incluye todas las filas no duplicadas","institucion":"Ministerio del Interior","url":"https://www.interior.gob.es/opencms/pdf/archivos-y-documentacion/documentacion-y-publicaciones/anuarios-y-estadisticas/ultimo-anuario-estadistico/Anuario-Estadistico-2024_web.pdf#page=399"},
+    {"archivo":"francia_detenidos_tabla19.csv","tipo":"transcripción de tabla 19, PDF oficial","institucion":"Ministère de la Justice","url":"https://www.justice.gouv.fr/sites/default/files/2026-03/series_statistiques_ppsmj.pdf#page=29"},
+    {"archivo":"francia_ecroues_tabla20.csv","tipo":"transcripción de tabla 20, PDF oficial, subtotales excluidos y cobertura europea 2006 omitida","institucion":"Ministère de la Justice","url":"https://www.justice.gouv.fr/sites/default/files/2026-03/series_statistiques_ppsmj.pdf#page=30","xlsx_completo":"https://www.justice.gouv.fr/sites/default/files/2026-03/series_statistiques_ppsmj.xlsx"}
+  ],
+  "complementarias_no_integradas": [
+    "https://transparencia.gob.es/",
+    "https://www.fiscal.es/",
+    "https://www.ine.es/",
+    "https://www.prisonstudies.org/",
+    "https://www.gov.uk/government/collections/offender-management-statistics-quarterly",
+    "https://datos.gob.es/"
+  ]
+}

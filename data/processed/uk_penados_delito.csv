@@ -1,0 +1,841 @@
+﻿mes_indice,sexo,edad,delito,total
+24308,Male and female,All ages,All offences,69374
+24311,Male and female,All ages,All offences,68584
+24314,Male and female,All ages,All offences,70805
+24317,Male and female,All ages,All offences,69974
+24320,Male and female,All ages,All offences,71309
+24308,Male and female,All ages,Violence against the person,23821
+24311,Male and female,All ages,Violence against the person,23544
+24314,Male and female,All ages,Violence against the person,24090
+24317,Male and female,All ages,Violence against the person,24012
+24320,Male and female,All ages,Violence against the person,24747
+24308,Male and female,All ages,Sexual offences,15439
+24311,Male and female,All ages,Sexual offences,15577
+24314,Male and female,All ages,Sexual offences,15866
+24317,Male and female,All ages,Sexual offences,15897
+24320,Male and female,All ages,Sexual offences,15877
+24308,Male and female,All ages,Robbery,5298
+24311,Male and female,All ages,Robbery,5101
+24314,Male and female,All ages,Robbery,5094
+24317,Male and female,All ages,Robbery,4840
+24320,Male and female,All ages,Robbery,4682
+24308,Male and female,All ages,Theft offences,6054
+24311,Male and female,All ages,Theft offences,5851
+24314,Male and female,All ages,Theft offences,6328
+24317,Male and female,All ages,Theft offences,6348
+24320,Male and female,All ages,Theft offences,6701
+24308,Male and female,All ages,Criminal damage and arson,860
+24311,Male and female,All ages,Criminal damage and arson,850
+24314,Male and female,All ages,Criminal damage and arson,905
+24317,Male and female,All ages,Criminal damage and arson,886
+24320,Male and female,All ages,Criminal damage and arson,890
+24308,Male and female,All ages,Drug offences,8830
+24311,Male and female,All ages,Drug offences,8737
+24314,Male and female,All ages,Drug offences,9008
+24317,Male and female,All ages,Drug offences,8501
+24320,Male and female,All ages,Drug offences,8123
+24308,Male and female,All ages,Possession of weapons,2386
+24311,Male and female,All ages,Possession of weapons,2354
+24314,Male and female,All ages,Possession of weapons,2452
+24317,Male and female,All ages,Possession of weapons,2449
+24320,Male and female,All ages,Possession of weapons,2940
+24308,Male and female,All ages,Public order offences,2502
+24311,Male and female,All ages,Public order offences,2494
+24314,Male and female,All ages,Public order offences,2782
+24317,Male and female,All ages,Public order offences,2847
+24320,Male and female,All ages,Public order offences,2825
+24308,Male and female,All ages,Miscellaneous crimes against society,2333
+24311,Male and female,All ages,Miscellaneous crimes against society,2320
+24314,Male and female,All ages,Miscellaneous crimes against society,2473
+24317,Male and female,All ages,Miscellaneous crimes against society,2516
+24320,Male and female,All ages,Miscellaneous crimes against society,2936
+24308,Male and female,All ages,Fraud offences,462
+24311,Male and female,All ages,Fraud offences,469
+24314,Male and female,All ages,Fraud offences,460
+24317,Male and female,All ages,Fraud offences,451
+24320,Male and female,All ages,Fraud offences,461
+24308,Male and female,All ages,Summary non-motoring,868
+24311,Male and female,All ages,Summary non-motoring,885
+24314,Male and female,All ages,Summary non-motoring,912
+24317,Male and female,All ages,Summary non-motoring,893
+24320,Male and female,All ages,Summary non-motoring,785
+24308,Male and female,All ages,Summary motoring,262
+24311,Male and female,All ages,Summary motoring,256
+24314,Male and female,All ages,Summary motoring,295
+24317,Male and female,All ages,Summary motoring,222
+24320,Male and female,All ages,Summary motoring,207
+24308,Male and female,All ages,Offence not recorded,259
+24311,Male and female,All ages,Offence not recorded,146
+24314,Male and female,All ages,Offence not recorded,140
+24317,Male and female,All ages,Offence not recorded,112
+24320,Male and female,All ages,Offence not recorded,135
+24308,Male and female,Adults (21 and over),All offences,67494
+24311,Male and female,Adults (21 and over),All offences,66740
+24314,Male and female,Adults (21 and over),All offences,68980
+24317,Male and female,Adults (21 and over),All offences,68176
+24320,Male and female,Adults (21 and over),All offences,69496
+24308,Male and female,Adults (21 and over),Violence against the person,23066
+24311,Male and female,Adults (21 and over),Violence against the person,22792
+24314,Male and female,Adults (21 and over),Violence against the person,23345
+24317,Male and female,Adults (21 and over),Violence against the person,23306
+24320,Male and female,Adults (21 and over),Violence against the person,24007
+24308,Male and female,Adults (21 and over),Sexual offences,15303
+24311,Male and female,Adults (21 and over),Sexual offences,15430
+24314,Male and female,Adults (21 and over),Sexual offences,15702
+24317,Male and female,Adults (21 and over),Sexual offences,15731
+24320,Male and female,Adults (21 and over),Sexual offences,15706
+24308,Male and female,Adults (21 and over),Robbery,5101
+24311,Male and female,Adults (21 and over),Robbery,4896
+24314,Male and female,Adults (21 and over),Robbery,4896
+24317,Male and female,Adults (21 and over),Robbery,4650
+24320,Male and female,Adults (21 and over),Robbery,4533
+24308,Male and female,Adults (21 and over),Theft offences,5889
+24311,Male and female,Adults (21 and over),Theft offences,5700
+24314,Male and female,Adults (21 and over),Theft offences,6168
+24317,Male and female,Adults (21 and over),Theft offences,6181
+24320,Male and female,Adults (21 and over),Theft offences,6553
+24308,Male and female,Adults (21 and over),Criminal damage and arson,842
+24311,Male and female,Adults (21 and over),Criminal damage and arson,829
+24314,Male and female,Adults (21 and over),Criminal damage and arson,883
+24317,Male and female,Adults (21 and over),Criminal damage and arson,866
+24320,Male and female,Adults (21 and over),Criminal damage and arson,869
+24308,Male and female,Adults (21 and over),Drug offences,8521
+24311,Male and female,Adults (21 and over),Drug offences,8447
+24314,Male and female,Adults (21 and over),Drug offences,8763
+24317,Male and female,Adults (21 and over),Drug offences,8253
+24320,Male and female,Adults (21 and over),Drug offences,7886
+24308,Male and female,Adults (21 and over),Possession of weapons,2252
+24311,Male and female,Adults (21 and over),Possession of weapons,2229
+24314,Male and female,Adults (21 and over),Possession of weapons,2325
+24317,Male and female,Adults (21 and over),Possession of weapons,2305
+24320,Male and female,Adults (21 and over),Possession of weapons,2747
+24308,Male and female,Adults (21 and over),Public order offences,2432
+24311,Male and female,Adults (21 and over),Public order offences,2435
+24314,Male and female,Adults (21 and over),Public order offences,2724
+24317,Male and female,Adults (21 and over),Public order offences,2795
+24320,Male and female,Adults (21 and over),Public order offences,2774
+24308,Male and female,Adults (21 and over),Miscellaneous crimes against society,2277
+24311,Male and female,Adults (21 and over),Miscellaneous crimes against society,2259
+24314,Male and female,Adults (21 and over),Miscellaneous crimes against society,2407
+24317,Male and female,Adults (21 and over),Miscellaneous crimes against society,2450
+24320,Male and female,Adults (21 and over),Miscellaneous crimes against society,2859
+24308,Male and female,Adults (21 and over),Fraud offences,461
+24311,Male and female,Adults (21 and over),Fraud offences,468
+24314,Male and female,Adults (21 and over),Fraud offences,459
+24317,Male and female,Adults (21 and over),Fraud offences,449
+24320,Male and female,Adults (21 and over),Fraud offences,459
+24308,Male and female,Adults (21 and over),Summary non-motoring,845
+24311,Male and female,Adults (21 and over),Summary non-motoring,866
+24314,Male and female,Adults (21 and over),Summary non-motoring,889
+24317,Male and female,Adults (21 and over),Summary non-motoring,868
+24320,Male and female,Adults (21 and over),Summary non-motoring,767
+24308,Male and female,Adults (21 and over),Summary motoring,258
+24311,Male and female,Adults (21 and over),Summary motoring,251
+24314,Male and female,Adults (21 and over),Summary motoring,285
+24317,Male and female,Adults (21 and over),Summary motoring,214
+24320,Male and female,Adults (21 and over),Summary motoring,204
+24308,Male and female,Adults (21 and over),Offence not recorded,247
+24311,Male and female,Adults (21 and over),Offence not recorded,138
+24314,Male and female,Adults (21 and over),Offence not recorded,134
+24317,Male and female,Adults (21 and over),Offence not recorded,108
+24320,Male and female,Adults (21 and over),Offence not recorded,132
+24308,Male and female,18 to 20 year olds,All offences,1747
+24311,Male and female,18 to 20 year olds,All offences,1705
+24314,Male and female,18 to 20 year olds,All offences,1686
+24317,Male and female,18 to 20 year olds,All offences,1666
+24320,Male and female,18 to 20 year olds,All offences,1695
+24308,Male and female,18 to 20 year olds,Violence against the person,685
+24311,Male and female,18 to 20 year olds,Violence against the person,676
+24314,Male and female,18 to 20 year olds,Violence against the person,678
+24317,Male and female,18 to 20 year olds,Violence against the person,642
+24320,Male and female,18 to 20 year olds,Violence against the person,676
+24308,Male and female,18 to 20 year olds,Sexual offences,126
+24311,Male and female,18 to 20 year olds,Sexual offences,138
+24314,Male and female,18 to 20 year olds,Sexual offences,155
+24317,Male and female,18 to 20 year olds,Sexual offences,156
+24320,Male and female,18 to 20 year olds,Sexual offences,162
+24308,Male and female,18 to 20 year olds,Robbery,187
+24311,Male and female,18 to 20 year olds,Robbery,187
+24314,Male and female,18 to 20 year olds,Robbery,173
+24317,Male and female,18 to 20 year olds,Robbery,169
+24320,Male and female,18 to 20 year olds,Robbery,138
+24308,Male and female,18 to 20 year olds,Theft offences,155
+24311,Male and female,18 to 20 year olds,Theft offences,136
+24314,Male and female,18 to 20 year olds,Theft offences,144
+24317,Male and female,18 to 20 year olds,Theft offences,156
+24320,Male and female,18 to 20 year olds,Theft offences,137
+24308,Male and female,18 to 20 year olds,Criminal damage and arson,17
+24311,Male and female,18 to 20 year olds,Criminal damage and arson,21
+24314,Male and female,18 to 20 year olds,Criminal damage and arson,22
+24317,Male and female,18 to 20 year olds,Criminal damage and arson,20
+24320,Male and female,18 to 20 year olds,Criminal damage and arson,21
+24308,Male and female,18 to 20 year olds,Drug offences,307
+24311,Male and female,18 to 20 year olds,Drug offences,288
+24314,Male and female,18 to 20 year olds,Drug offences,244
+24317,Male and female,18 to 20 year olds,Drug offences,246
+24320,Male and female,18 to 20 year olds,Drug offences,236
+24308,Male and female,18 to 20 year olds,Possession of weapons,115
+24311,Male and female,18 to 20 year olds,Possession of weapons,117
+24314,Male and female,18 to 20 year olds,Possession of weapons,116
+24317,Male and female,18 to 20 year olds,Possession of weapons,130
+24320,Male and female,18 to 20 year olds,Possession of weapons,178
+24308,Male and female,18 to 20 year olds,Public order offences,68
+24311,Male and female,18 to 20 year olds,Public order offences,56
+24314,Male and female,18 to 20 year olds,Public order offences,54
+24317,Male and female,18 to 20 year olds,Public order offences,47
+24320,Male and female,18 to 20 year olds,Public order offences,47
+24308,Male and female,18 to 20 year olds,Miscellaneous crimes against society,54
+24311,Male and female,18 to 20 year olds,Miscellaneous crimes against society,58
+24314,Male and female,18 to 20 year olds,Miscellaneous crimes against society,63
+24317,Male and female,18 to 20 year olds,Miscellaneous crimes against society,65
+24320,Male and female,18 to 20 year olds,Miscellaneous crimes against society,75
+24308,Male and female,18 to 20 year olds,Fraud offences,1
+24311,Male and female,18 to 20 year olds,Fraud offences,1
+24314,Male and female,18 to 20 year olds,Fraud offences,1
+24317,Male and female,18 to 20 year olds,Fraud offences,2
+24320,Male and female,18 to 20 year olds,Fraud offences,2
+24308,Male and female,18 to 20 year olds,Summary non-motoring,20
+24311,Male and female,18 to 20 year olds,Summary non-motoring,17
+24314,Male and female,18 to 20 year olds,Summary non-motoring,22
+24317,Male and female,18 to 20 year olds,Summary non-motoring,23
+24320,Male and female,18 to 20 year olds,Summary non-motoring,18
+24308,Male and female,18 to 20 year olds,Summary motoring,4
+24311,Male and female,18 to 20 year olds,Summary motoring,5
+24314,Male and female,18 to 20 year olds,Summary motoring,10
+24317,Male and female,18 to 20 year olds,Summary motoring,8
+24320,Male and female,18 to 20 year olds,Summary motoring,3
+24308,Male and female,18 to 20 year olds,Offence not recorded,8
+24311,Male and female,18 to 20 year olds,Offence not recorded,5
+24314,Male and female,18 to 20 year olds,Offence not recorded,4
+24317,Male and female,18 to 20 year olds,Offence not recorded,2
+24320,Male and female,18 to 20 year olds,Offence not recorded,2
+24308,Male and female,15 to 17 year olds,All offences,133
+24311,Male and female,15 to 17 year olds,All offences,139
+24314,Male and female,15 to 17 year olds,All offences,139
+24317,Male and female,15 to 17 year olds,All offences,132
+24320,Male and female,15 to 17 year olds,All offences,118
+24308,Male and female,15 to 17 year olds,Violence against the person,70
+24311,Male and female,15 to 17 year olds,Violence against the person,76
+24314,Male and female,15 to 17 year olds,Violence against the person,67
+24317,Male and female,15 to 17 year olds,Violence against the person,64
+24320,Male and female,15 to 17 year olds,Violence against the person,64
+24308,Male and female,15 to 17 year olds,Sexual offences,10
+24311,Male and female,15 to 17 year olds,Sexual offences,9
+24314,Male and female,15 to 17 year olds,Sexual offences,9
+24317,Male and female,15 to 17 year olds,Sexual offences,10
+24320,Male and female,15 to 17 year olds,Sexual offences,9
+24308,Male and female,15 to 17 year olds,Robbery,10
+24311,Male and female,15 to 17 year olds,Robbery,18
+24314,Male and female,15 to 17 year olds,Robbery,25
+24317,Male and female,15 to 17 year olds,Robbery,21
+24320,Male and female,15 to 17 year olds,Robbery,11
+24308,Male and female,15 to 17 year olds,Theft offences,10
+24311,Male and female,15 to 17 year olds,Theft offences,15
+24314,Male and female,15 to 17 year olds,Theft offences,16
+24317,Male and female,15 to 17 year olds,Theft offences,11
+24320,Male and female,15 to 17 year olds,Theft offences,11
+24308,Male and female,15 to 17 year olds,Criminal damage and arson,1
+24311,Male and female,15 to 17 year olds,Criminal damage and arson,0
+24314,Male and female,15 to 17 year olds,Criminal damage and arson,0
+24317,Male and female,15 to 17 year olds,Criminal damage and arson,0
+24320,Male and female,15 to 17 year olds,Criminal damage and arson,0
+24308,Male and female,15 to 17 year olds,Drug offences,2
+24311,Male and female,15 to 17 year olds,Drug offences,2
+24314,Male and female,15 to 17 year olds,Drug offences,1
+24317,Male and female,15 to 17 year olds,Drug offences,2
+24320,Male and female,15 to 17 year olds,Drug offences,1
+24308,Male and female,15 to 17 year olds,Possession of weapons,19
+24311,Male and female,15 to 17 year olds,Possession of weapons,8
+24314,Male and female,15 to 17 year olds,Possession of weapons,11
+24317,Male and female,15 to 17 year olds,Possession of weapons,14
+24320,Male and female,15 to 17 year olds,Possession of weapons,15
+24308,Male and female,15 to 17 year olds,Public order offences,2
+24311,Male and female,15 to 17 year olds,Public order offences,3
+24314,Male and female,15 to 17 year olds,Public order offences,4
+24317,Male and female,15 to 17 year olds,Public order offences,5
+24320,Male and female,15 to 17 year olds,Public order offences,4
+24308,Male and female,15 to 17 year olds,Miscellaneous crimes against society,2
+24311,Male and female,15 to 17 year olds,Miscellaneous crimes against society,3
+24314,Male and female,15 to 17 year olds,Miscellaneous crimes against society,3
+24317,Male and female,15 to 17 year olds,Miscellaneous crimes against society,1
+24320,Male and female,15 to 17 year olds,Miscellaneous crimes against society,2
+24308,Male and female,15 to 17 year olds,Fraud offences,0
+24311,Male and female,15 to 17 year olds,Fraud offences,0
+24314,Male and female,15 to 17 year olds,Fraud offences,0
+24317,Male and female,15 to 17 year olds,Fraud offences,0
+24320,Male and female,15 to 17 year olds,Fraud offences,0
+24308,Male and female,15 to 17 year olds,Summary non-motoring,3
+24311,Male and female,15 to 17 year olds,Summary non-motoring,2
+24314,Male and female,15 to 17 year olds,Summary non-motoring,1
+24317,Male and female,15 to 17 year olds,Summary non-motoring,2
+24320,Male and female,15 to 17 year olds,Summary non-motoring,0
+24308,Male and female,15 to 17 year olds,Summary motoring,0
+24311,Male and female,15 to 17 year olds,Summary motoring,0
+24314,Male and female,15 to 17 year olds,Summary motoring,0
+24317,Male and female,15 to 17 year olds,Summary motoring,0
+24320,Male and female,15 to 17 year olds,Summary motoring,0
+24308,Male and female,15 to 17 year olds,Offence not recorded,4
+24311,Male and female,15 to 17 year olds,Offence not recorded,3
+24314,Male and female,15 to 17 year olds,Offence not recorded,2
+24317,Male and female,15 to 17 year olds,Offence not recorded,2
+24320,Male and female,15 to 17 year olds,Offence not recorded,1
+24308,Male,All ages,All offences,66840
+24311,Male,All ages,All offences,66167
+24314,Male,All ages,All offences,68212
+24317,Male,All ages,All offences,67394
+24320,Male,All ages,All offences,68715
+24308,Male,All ages,Violence against the person,22766
+24311,Male,All ages,Violence against the person,22526
+24314,Male,All ages,Violence against the person,23027
+24317,Male,All ages,Violence against the person,22964
+24320,Male,All ages,Violence against the person,23666
+24308,Male,All ages,Sexual offences,15304
+24311,Male,All ages,Sexual offences,15434
+24314,Male,All ages,Sexual offences,15722
+24317,Male,All ages,Sexual offences,15761
+24320,Male,All ages,Sexual offences,15751
+24308,Male,All ages,Robbery,5098
+24311,Male,All ages,Robbery,4906
+24314,Male,All ages,Robbery,4877
+24317,Male,All ages,Robbery,4633
+24320,Male,All ages,Robbery,4481
+24308,Male,All ages,Theft offences,5685
+24311,Male,All ages,Theft offences,5510
+24314,Male,All ages,Theft offences,5924
+24317,Male,All ages,Theft offences,5921
+24320,Male,All ages,Theft offences,6250
+24308,Male,All ages,Criminal damage and arson,812
+24311,Male,All ages,Criminal damage and arson,799
+24314,Male,All ages,Criminal damage and arson,847
+24317,Male,All ages,Criminal damage and arson,833
+24320,Male,All ages,Criminal damage and arson,828
+24308,Male,All ages,Drug offences,8563
+24311,Male,All ages,Drug offences,8486
+24314,Male,All ages,Drug offences,8748
+24317,Male,All ages,Drug offences,8238
+24320,Male,All ages,Drug offences,7878
+24308,Male,All ages,Possession of weapons,2321
+24311,Male,All ages,Possession of weapons,2281
+24314,Male,All ages,Possession of weapons,2378
+24317,Male,All ages,Possession of weapons,2374
+24320,Male,All ages,Possession of weapons,2853
+24308,Male,All ages,Public order offences,2414
+24311,Male,All ages,Public order offences,2406
+24314,Male,All ages,Public order offences,2678
+24317,Male,All ages,Public order offences,2730
+24320,Male,All ages,Public order offences,2731
+24308,Male,All ages,Miscellaneous crimes against society,2241
+24311,Male,All ages,Miscellaneous crimes against society,2239
+24314,Male,All ages,Miscellaneous crimes against society,2368
+24317,Male,All ages,Miscellaneous crimes against society,2413
+24320,Male,All ages,Miscellaneous crimes against society,2818
+24308,Male,All ages,Fraud offences,399
+24311,Male,All ages,Fraud offences,410
+24314,Male,All ages,Fraud offences,397
+24317,Male,All ages,Fraud offences,385
+24320,Male,All ages,Fraud offences,393
+24308,Male,All ages,Summary non-motoring,752
+24311,Male,All ages,Summary non-motoring,795
+24314,Male,All ages,Summary non-motoring,832
+24317,Male,All ages,Summary non-motoring,833
+24320,Male,All ages,Summary non-motoring,737
+24308,Male,All ages,Summary motoring,259
+24311,Male,All ages,Summary motoring,252
+24314,Male,All ages,Summary motoring,290
+24317,Male,All ages,Summary motoring,215
+24320,Male,All ages,Summary motoring,204
+24308,Male,All ages,Offence not recorded,226
+24311,Male,All ages,Offence not recorded,123
+24314,Male,All ages,Offence not recorded,124
+24317,Male,All ages,Offence not recorded,94
+24320,Male,All ages,Offence not recorded,125
+24308,Male,Adults (21 and over),All offences,64990
+24311,Male,Adults (21 and over),All offences,64356
+24314,Male,Adults (21 and over),All offences,66424
+24317,Male,Adults (21 and over),All offences,65627
+24320,Male,Adults (21 and over),All offences,66936
+24308,Male,Adults (21 and over),Violence against the person,22023
+24311,Male,Adults (21 and over),Violence against the person,21785
+24314,Male,Adults (21 and over),Violence against the person,22299
+24317,Male,Adults (21 and over),Violence against the person,22274
+24320,Male,Adults (21 and over),Violence against the person,22946
+24308,Male,Adults (21 and over),Sexual offences,15168
+24311,Male,Adults (21 and over),Sexual offences,15287
+24314,Male,Adults (21 and over),Sexual offences,15558
+24317,Male,Adults (21 and over),Sexual offences,15595
+24320,Male,Adults (21 and over),Sexual offences,15580
+24308,Male,Adults (21 and over),Robbery,4904
+24311,Male,Adults (21 and over),Robbery,4705
+24314,Male,Adults (21 and over),Robbery,4680
+24317,Male,Adults (21 and over),Robbery,4445
+24320,Male,Adults (21 and over),Robbery,4334
+24308,Male,Adults (21 and over),Theft offences,5523
+24311,Male,Adults (21 and over),Theft offences,5362
+24314,Male,Adults (21 and over),Theft offences,5768
+24317,Male,Adults (21 and over),Theft offences,5756
+24320,Male,Adults (21 and over),Theft offences,6103
+24308,Male,Adults (21 and over),Criminal damage and arson,796
+24311,Male,Adults (21 and over),Criminal damage and arson,781
+24314,Male,Adults (21 and over),Criminal damage and arson,828
+24317,Male,Adults (21 and over),Criminal damage and arson,813
+24320,Male,Adults (21 and over),Criminal damage and arson,807
+24308,Male,Adults (21 and over),Drug offences,8258
+24311,Male,Adults (21 and over),Drug offences,8198
+24314,Male,Adults (21 and over),Drug offences,8506
+24317,Male,Adults (21 and over),Drug offences,7993
+24320,Male,Adults (21 and over),Drug offences,7641
+24308,Male,Adults (21 and over),Possession of weapons,2188
+24311,Male,Adults (21 and over),Possession of weapons,2163
+24314,Male,Adults (21 and over),Possession of weapons,2256
+24317,Male,Adults (21 and over),Possession of weapons,2235
+24320,Male,Adults (21 and over),Possession of weapons,2666
+24308,Male,Adults (21 and over),Public order offences,2346
+24311,Male,Adults (21 and over),Public order offences,2348
+24314,Male,Adults (21 and over),Public order offences,2621
+24317,Male,Adults (21 and over),Public order offences,2678
+24320,Male,Adults (21 and over),Public order offences,2680
+24308,Male,Adults (21 and over),Miscellaneous crimes against society,2186
+24311,Male,Adults (21 and over),Miscellaneous crimes against society,2178
+24314,Male,Adults (21 and over),Miscellaneous crimes against society,2304
+24317,Male,Adults (21 and over),Miscellaneous crimes against society,2348
+24320,Male,Adults (21 and over),Miscellaneous crimes against society,2743
+24308,Male,Adults (21 and over),Fraud offences,398
+24311,Male,Adults (21 and over),Fraud offences,409
+24314,Male,Adults (21 and over),Fraud offences,396
+24317,Male,Adults (21 and over),Fraud offences,383
+24320,Male,Adults (21 and over),Fraud offences,391
+24308,Male,Adults (21 and over),Summary non-motoring,731
+24311,Male,Adults (21 and over),Summary non-motoring,778
+24314,Male,Adults (21 and over),Summary non-motoring,810
+24317,Male,Adults (21 and over),Summary non-motoring,810
+24320,Male,Adults (21 and over),Summary non-motoring,722
+24308,Male,Adults (21 and over),Summary motoring,255
+24311,Male,Adults (21 and over),Summary motoring,247
+24314,Male,Adults (21 and over),Summary motoring,280
+24317,Male,Adults (21 and over),Summary motoring,207
+24320,Male,Adults (21 and over),Summary motoring,201
+24308,Male,Adults (21 and over),Offence not recorded,214
+24311,Male,Adults (21 and over),Offence not recorded,115
+24314,Male,Adults (21 and over),Offence not recorded,118
+24317,Male,Adults (21 and over),Offence not recorded,90
+24320,Male,Adults (21 and over),Offence not recorded,122
+24308,Male,18 to 20 year olds,All offences,1717
+24311,Male,18 to 20 year olds,All offences,1672
+24314,Male,18 to 20 year olds,All offences,1649
+24317,Male,18 to 20 year olds,All offences,1635
+24320,Male,18 to 20 year olds,All offences,1661
+24308,Male,18 to 20 year olds,Violence against the person,673
+24311,Male,18 to 20 year olds,Violence against the person,665
+24314,Male,18 to 20 year olds,Violence against the person,661
+24317,Male,18 to 20 year olds,Violence against the person,626
+24320,Male,18 to 20 year olds,Violence against the person,656
+24308,Male,18 to 20 year olds,Sexual offences,126
+24311,Male,18 to 20 year olds,Sexual offences,138
+24314,Male,18 to 20 year olds,Sexual offences,155
+24317,Male,18 to 20 year olds,Sexual offences,156
+24320,Male,18 to 20 year olds,Sexual offences,162
+24308,Male,18 to 20 year olds,Robbery,184
+24311,Male,18 to 20 year olds,Robbery,183
+24314,Male,18 to 20 year olds,Robbery,172
+24317,Male,18 to 20 year olds,Robbery,167
+24320,Male,18 to 20 year olds,Robbery,136
+24308,Male,18 to 20 year olds,Theft offences,152
+24311,Male,18 to 20 year olds,Theft offences,133
+24314,Male,18 to 20 year olds,Theft offences,140
+24317,Male,18 to 20 year olds,Theft offences,154
+24320,Male,18 to 20 year olds,Theft offences,136
+24308,Male,18 to 20 year olds,Criminal damage and arson,15
+24311,Male,18 to 20 year olds,Criminal damage and arson,18
+24314,Male,18 to 20 year olds,Criminal damage and arson,19
+24317,Male,18 to 20 year olds,Criminal damage and arson,20
+24320,Male,18 to 20 year olds,Criminal damage and arson,21
+24308,Male,18 to 20 year olds,Drug offences,303
+24311,Male,18 to 20 year olds,Drug offences,286
+24314,Male,18 to 20 year olds,Drug offences,241
+24317,Male,18 to 20 year olds,Drug offences,243
+24320,Male,18 to 20 year olds,Drug offences,236
+24308,Male,18 to 20 year olds,Possession of weapons,114
+24311,Male,18 to 20 year olds,Possession of weapons,110
+24314,Male,18 to 20 year olds,Possession of weapons,111
+24317,Male,18 to 20 year olds,Possession of weapons,125
+24320,Male,18 to 20 year olds,Possession of weapons,172
+24308,Male,18 to 20 year olds,Public order offences,66
+24311,Male,18 to 20 year olds,Public order offences,55
+24314,Male,18 to 20 year olds,Public order offences,53
+24317,Male,18 to 20 year olds,Public order offences,47
+24320,Male,18 to 20 year olds,Public order offences,47
+24308,Male,18 to 20 year olds,Miscellaneous crimes against society,53
+24311,Male,18 to 20 year olds,Miscellaneous crimes against society,58
+24314,Male,18 to 20 year olds,Miscellaneous crimes against society,61
+24317,Male,18 to 20 year olds,Miscellaneous crimes against society,64
+24320,Male,18 to 20 year olds,Miscellaneous crimes against society,73
+24308,Male,18 to 20 year olds,Fraud offences,1
+24311,Male,18 to 20 year olds,Fraud offences,1
+24314,Male,18 to 20 year olds,Fraud offences,1
+24317,Male,18 to 20 year olds,Fraud offences,2
+24320,Male,18 to 20 year olds,Fraud offences,2
+24308,Male,18 to 20 year olds,Summary non-motoring,18
+24311,Male,18 to 20 year olds,Summary non-motoring,15
+24314,Male,18 to 20 year olds,Summary non-motoring,21
+24317,Male,18 to 20 year olds,Summary non-motoring,21
+24320,Male,18 to 20 year olds,Summary non-motoring,15
+24308,Male,18 to 20 year olds,Summary motoring,4
+24311,Male,18 to 20 year olds,Summary motoring,5
+24314,Male,18 to 20 year olds,Summary motoring,10
+24317,Male,18 to 20 year olds,Summary motoring,8
+24320,Male,18 to 20 year olds,Summary motoring,3
+24308,Male,18 to 20 year olds,Offence not recorded,8
+24311,Male,18 to 20 year olds,Offence not recorded,5
+24314,Male,18 to 20 year olds,Offence not recorded,4
+24317,Male,18 to 20 year olds,Offence not recorded,2
+24320,Male,18 to 20 year olds,Offence not recorded,2
+24308,Male,15 to 17 year olds,All offences,133
+24311,Male,15 to 17 year olds,All offences,139
+24314,Male,15 to 17 year olds,All offences,139
+24317,Male,15 to 17 year olds,All offences,132
+24320,Male,15 to 17 year olds,All offences,118
+24308,Male,15 to 17 year olds,Violence against the person,70
+24311,Male,15 to 17 year olds,Violence against the person,76
+24314,Male,15 to 17 year olds,Violence against the person,67
+24317,Male,15 to 17 year olds,Violence against the person,64
+24320,Male,15 to 17 year olds,Violence against the person,64
+24308,Male,15 to 17 year olds,Sexual offences,10
+24311,Male,15 to 17 year olds,Sexual offences,9
+24314,Male,15 to 17 year olds,Sexual offences,9
+24317,Male,15 to 17 year olds,Sexual offences,10
+24320,Male,15 to 17 year olds,Sexual offences,9
+24308,Male,15 to 17 year olds,Robbery,10
+24311,Male,15 to 17 year olds,Robbery,18
+24314,Male,15 to 17 year olds,Robbery,25
+24317,Male,15 to 17 year olds,Robbery,21
+24320,Male,15 to 17 year olds,Robbery,11
+24308,Male,15 to 17 year olds,Theft offences,10
+24311,Male,15 to 17 year olds,Theft offences,15
+24314,Male,15 to 17 year olds,Theft offences,16
+24317,Male,15 to 17 year olds,Theft offences,11
+24320,Male,15 to 17 year olds,Theft offences,11
+24308,Male,15 to 17 year olds,Criminal damage and arson,1
+24311,Male,15 to 17 year olds,Criminal damage and arson,0
+24314,Male,15 to 17 year olds,Criminal damage and arson,0
+24317,Male,15 to 17 year olds,Criminal damage and arson,0
+24320,Male,15 to 17 year olds,Criminal damage and arson,0
+24308,Male,15 to 17 year olds,Drug offences,2
+24311,Male,15 to 17 year olds,Drug offences,2
+24314,Male,15 to 17 year olds,Drug offences,1
+24317,Male,15 to 17 year olds,Drug offences,2
+24320,Male,15 to 17 year olds,Drug offences,1
+24308,Male,15 to 17 year olds,Possession of weapons,19
+24311,Male,15 to 17 year olds,Possession of weapons,8
+24314,Male,15 to 17 year olds,Possession of weapons,11
+24317,Male,15 to 17 year olds,Possession of weapons,14
+24320,Male,15 to 17 year olds,Possession of weapons,15
+24308,Male,15 to 17 year olds,Public order offences,2
+24311,Male,15 to 17 year olds,Public order offences,3
+24314,Male,15 to 17 year olds,Public order offences,4
+24317,Male,15 to 17 year olds,Public order offences,5
+24320,Male,15 to 17 year olds,Public order offences,4
+24308,Male,15 to 17 year olds,Miscellaneous crimes against society,2
+24311,Male,15 to 17 year olds,Miscellaneous crimes against society,3
+24314,Male,15 to 17 year olds,Miscellaneous crimes against society,3
+24317,Male,15 to 17 year olds,Miscellaneous crimes against society,1
+24320,Male,15 to 17 year olds,Miscellaneous crimes against society,2
+24308,Male,15 to 17 year olds,Fraud offences,0
+24311,Male,15 to 17 year olds,Fraud offences,0
+24314,Male,15 to 17 year olds,Fraud offences,0
+24317,Male,15 to 17 year olds,Fraud offences,0
+24320,Male,15 to 17 year olds,Fraud offences,0
+24308,Male,15 to 17 year olds,Summary non-motoring,3
+24311,Male,15 to 17 year olds,Summary non-motoring,2
+24314,Male,15 to 17 year olds,Summary non-motoring,1
+24317,Male,15 to 17 year olds,Summary non-motoring,2
+24320,Male,15 to 17 year olds,Summary non-motoring,0
+24308,Male,15 to 17 year olds,Summary motoring,0
+24311,Male,15 to 17 year olds,Summary motoring,0
+24314,Male,15 to 17 year olds,Summary motoring,0
+24317,Male,15 to 17 year olds,Summary motoring,0
+24320,Male,15 to 17 year olds,Summary motoring,0
+24308,Male,15 to 17 year olds,Offence not recorded,4
+24311,Male,15 to 17 year olds,Offence not recorded,3
+24314,Male,15 to 17 year olds,Offence not recorded,2
+24317,Male,15 to 17 year olds,Offence not recorded,2
+24320,Male,15 to 17 year olds,Offence not recorded,1
+24308,Female,All ages,All offences,2534
+24311,Female,All ages,All offences,2417
+24314,Female,All ages,All offences,2593
+24317,Female,All ages,All offences,2580
+24320,Female,All ages,All offences,2594
+24308,Female,All ages,Violence against the person,1055
+24311,Female,All ages,Violence against the person,1018
+24314,Female,All ages,Violence against the person,1063
+24317,Female,All ages,Violence against the person,1048
+24320,Female,All ages,Violence against the person,1081
+24308,Female,All ages,Sexual offences,135
+24311,Female,All ages,Sexual offences,143
+24314,Female,All ages,Sexual offences,144
+24317,Female,All ages,Sexual offences,136
+24320,Female,All ages,Sexual offences,126
+24308,Female,All ages,Robbery,200
+24311,Female,All ages,Robbery,195
+24314,Female,All ages,Robbery,217
+24317,Female,All ages,Robbery,207
+24320,Female,All ages,Robbery,201
+24308,Female,All ages,Theft offences,369
+24311,Female,All ages,Theft offences,341
+24314,Female,All ages,Theft offences,404
+24317,Female,All ages,Theft offences,427
+24320,Female,All ages,Theft offences,451
+24308,Female,All ages,Criminal damage and arson,48
+24311,Female,All ages,Criminal damage and arson,51
+24314,Female,All ages,Criminal damage and arson,58
+24317,Female,All ages,Criminal damage and arson,53
+24320,Female,All ages,Criminal damage and arson,62
+24308,Female,All ages,Drug offences,267
+24311,Female,All ages,Drug offences,251
+24314,Female,All ages,Drug offences,260
+24317,Female,All ages,Drug offences,263
+24320,Female,All ages,Drug offences,245
+24308,Female,All ages,Possession of weapons,65
+24311,Female,All ages,Possession of weapons,73
+24314,Female,All ages,Possession of weapons,74
+24317,Female,All ages,Possession of weapons,75
+24320,Female,All ages,Possession of weapons,87
+24308,Female,All ages,Public order offences,88
+24311,Female,All ages,Public order offences,88
+24314,Female,All ages,Public order offences,104
+24317,Female,All ages,Public order offences,117
+24320,Female,All ages,Public order offences,94
+24308,Female,All ages,Miscellaneous crimes against society,92
+24311,Female,All ages,Miscellaneous crimes against society,81
+24314,Female,All ages,Miscellaneous crimes against society,105
+24317,Female,All ages,Miscellaneous crimes against society,103
+24320,Female,All ages,Miscellaneous crimes against society,118
+24308,Female,All ages,Fraud offences,63
+24311,Female,All ages,Fraud offences,59
+24314,Female,All ages,Fraud offences,63
+24317,Female,All ages,Fraud offences,66
+24320,Female,All ages,Fraud offences,68
+24308,Female,All ages,Summary non-motoring,116
+24311,Female,All ages,Summary non-motoring,90
+24314,Female,All ages,Summary non-motoring,80
+24317,Female,All ages,Summary non-motoring,60
+24320,Female,All ages,Summary non-motoring,48
+24308,Female,All ages,Summary motoring,3
+24311,Female,All ages,Summary motoring,4
+24314,Female,All ages,Summary motoring,5
+24317,Female,All ages,Summary motoring,7
+24320,Female,All ages,Summary motoring,3
+24308,Female,All ages,Offence not recorded,33
+24311,Female,All ages,Offence not recorded,23
+24314,Female,All ages,Offence not recorded,16
+24317,Female,All ages,Offence not recorded,18
+24320,Female,All ages,Offence not recorded,10
+24308,Female,Adults (21 and over),All offences,2504
+24311,Female,Adults (21 and over),All offences,2384
+24314,Female,Adults (21 and over),All offences,2556
+24317,Female,Adults (21 and over),All offences,2549
+24320,Female,Adults (21 and over),All offences,2560
+24308,Female,Adults (21 and over),Violence against the person,1043
+24311,Female,Adults (21 and over),Violence against the person,1007
+24314,Female,Adults (21 and over),Violence against the person,1046
+24317,Female,Adults (21 and over),Violence against the person,1032
+24320,Female,Adults (21 and over),Violence against the person,1061
+24308,Female,Adults (21 and over),Sexual offences,135
+24311,Female,Adults (21 and over),Sexual offences,143
+24314,Female,Adults (21 and over),Sexual offences,144
+24317,Female,Adults (21 and over),Sexual offences,136
+24320,Female,Adults (21 and over),Sexual offences,126
+24308,Female,Adults (21 and over),Robbery,197
+24311,Female,Adults (21 and over),Robbery,191
+24314,Female,Adults (21 and over),Robbery,216
+24317,Female,Adults (21 and over),Robbery,205
+24320,Female,Adults (21 and over),Robbery,199
+24308,Female,Adults (21 and over),Theft offences,366
+24311,Female,Adults (21 and over),Theft offences,338
+24314,Female,Adults (21 and over),Theft offences,400
+24317,Female,Adults (21 and over),Theft offences,425
+24320,Female,Adults (21 and over),Theft offences,450
+24308,Female,Adults (21 and over),Criminal damage and arson,46
+24311,Female,Adults (21 and over),Criminal damage and arson,48
+24314,Female,Adults (21 and over),Criminal damage and arson,55
+24317,Female,Adults (21 and over),Criminal damage and arson,53
+24320,Female,Adults (21 and over),Criminal damage and arson,62
+24308,Female,Adults (21 and over),Drug offences,263
+24311,Female,Adults (21 and over),Drug offences,249
+24314,Female,Adults (21 and over),Drug offences,257
+24317,Female,Adults (21 and over),Drug offences,260
+24320,Female,Adults (21 and over),Drug offences,245
+24308,Female,Adults (21 and over),Possession of weapons,64
+24311,Female,Adults (21 and over),Possession of weapons,66
+24314,Female,Adults (21 and over),Possession of weapons,69
+24317,Female,Adults (21 and over),Possession of weapons,70
+24320,Female,Adults (21 and over),Possession of weapons,81
+24308,Female,Adults (21 and over),Public order offences,86
+24311,Female,Adults (21 and over),Public order offences,87
+24314,Female,Adults (21 and over),Public order offences,103
+24317,Female,Adults (21 and over),Public order offences,117
+24320,Female,Adults (21 and over),Public order offences,94
+24308,Female,Adults (21 and over),Miscellaneous crimes against society,91
+24311,Female,Adults (21 and over),Miscellaneous crimes against society,81
+24314,Female,Adults (21 and over),Miscellaneous crimes against society,103
+24317,Female,Adults (21 and over),Miscellaneous crimes against society,102
+24320,Female,Adults (21 and over),Miscellaneous crimes against society,116
+24308,Female,Adults (21 and over),Fraud offences,63
+24311,Female,Adults (21 and over),Fraud offences,59
+24314,Female,Adults (21 and over),Fraud offences,63
+24317,Female,Adults (21 and over),Fraud offences,66
+24320,Female,Adults (21 and over),Fraud offences,68
+24308,Female,Adults (21 and over),Summary non-motoring,114
+24311,Female,Adults (21 and over),Summary non-motoring,88
+24314,Female,Adults (21 and over),Summary non-motoring,79
+24317,Female,Adults (21 and over),Summary non-motoring,58
+24320,Female,Adults (21 and over),Summary non-motoring,45
+24308,Female,Adults (21 and over),Summary motoring,3
+24311,Female,Adults (21 and over),Summary motoring,4
+24314,Female,Adults (21 and over),Summary motoring,5
+24317,Female,Adults (21 and over),Summary motoring,7
+24320,Female,Adults (21 and over),Summary motoring,3
+24308,Female,Adults (21 and over),Offence not recorded,33
+24311,Female,Adults (21 and over),Offence not recorded,23
+24314,Female,Adults (21 and over),Offence not recorded,16
+24317,Female,Adults (21 and over),Offence not recorded,18
+24320,Female,Adults (21 and over),Offence not recorded,10
+24308,Female,18 to 20 year olds,All offences,30
+24311,Female,18 to 20 year olds,All offences,33
+24314,Female,18 to 20 year olds,All offences,37
+24317,Female,18 to 20 year olds,All offences,31
+24320,Female,18 to 20 year olds,All offences,34
+24308,Female,18 to 20 year olds,Violence against the person,12
+24311,Female,18 to 20 year olds,Violence against the person,11
+24314,Female,18 to 20 year olds,Violence against the person,17
+24317,Female,18 to 20 year olds,Violence against the person,16
+24320,Female,18 to 20 year olds,Violence against the person,20
+24308,Female,18 to 20 year olds,Sexual offences,0
+24311,Female,18 to 20 year olds,Sexual offences,0
+24314,Female,18 to 20 year olds,Sexual offences,0
+24317,Female,18 to 20 year olds,Sexual offences,0
+24320,Female,18 to 20 year olds,Sexual offences,0
+24308,Female,18 to 20 year olds,Robbery,3
+24311,Female,18 to 20 year olds,Robbery,4
+24314,Female,18 to 20 year olds,Robbery,1
+24317,Female,18 to 20 year olds,Robbery,2
+24320,Female,18 to 20 year olds,Robbery,2
+24308,Female,18 to 20 year olds,Theft offences,3
+24311,Female,18 to 20 year olds,Theft offences,3
+24314,Female,18 to 20 year olds,Theft offences,4
+24317,Female,18 to 20 year olds,Theft offences,2
+24320,Female,18 to 20 year olds,Theft offences,1
+24308,Female,18 to 20 year olds,Criminal damage and arson,2
+24311,Female,18 to 20 year olds,Criminal damage and arson,3
+24314,Female,18 to 20 year olds,Criminal damage and arson,3
+24317,Female,18 to 20 year olds,Criminal damage and arson,0
+24320,Female,18 to 20 year olds,Criminal damage and arson,0
+24308,Female,18 to 20 year olds,Drug offences,4
+24311,Female,18 to 20 year olds,Drug offences,2
+24314,Female,18 to 20 year olds,Drug offences,3
+24317,Female,18 to 20 year olds,Drug offences,3
+24320,Female,18 to 20 year olds,Drug offences,0
+24308,Female,18 to 20 year olds,Possession of weapons,1
+24311,Female,18 to 20 year olds,Possession of weapons,7
+24314,Female,18 to 20 year olds,Possession of weapons,5
+24317,Female,18 to 20 year olds,Possession of weapons,5
+24320,Female,18 to 20 year olds,Possession of weapons,6
+24308,Female,18 to 20 year olds,Public order offences,2
+24311,Female,18 to 20 year olds,Public order offences,1
+24314,Female,18 to 20 year olds,Public order offences,1
+24317,Female,18 to 20 year olds,Public order offences,0
+24320,Female,18 to 20 year olds,Public order offences,0
+24308,Female,18 to 20 year olds,Miscellaneous crimes against society,1
+24311,Female,18 to 20 year olds,Miscellaneous crimes against society,0
+24314,Female,18 to 20 year olds,Miscellaneous crimes against society,2
+24317,Female,18 to 20 year olds,Miscellaneous crimes against society,1
+24320,Female,18 to 20 year olds,Miscellaneous crimes against society,2
+24308,Female,18 to 20 year olds,Fraud offences,0
+24311,Female,18 to 20 year olds,Fraud offences,0
+24314,Female,18 to 20 year olds,Fraud offences,0
+24317,Female,18 to 20 year olds,Fraud offences,0
+24320,Female,18 to 20 year olds,Fraud offences,0
+24308,Female,18 to 20 year olds,Summary non-motoring,2
+24311,Female,18 to 20 year olds,Summary non-motoring,2
+24314,Female,18 to 20 year olds,Summary non-motoring,1
+24317,Female,18 to 20 year olds,Summary non-motoring,2
+24320,Female,18 to 20 year olds,Summary non-motoring,3
+24308,Female,18 to 20 year olds,Summary motoring,0
+24311,Female,18 to 20 year olds,Summary motoring,0
+24314,Female,18 to 20 year olds,Summary motoring,0
+24317,Female,18 to 20 year olds,Summary motoring,0
+24320,Female,18 to 20 year olds,Summary motoring,0
+24308,Female,18 to 20 year olds,Offence not recorded,0
+24311,Female,18 to 20 year olds,Offence not recorded,0
+24314,Female,18 to 20 year olds,Offence not recorded,0
+24317,Female,18 to 20 year olds,Offence not recorded,0
+24320,Female,18 to 20 year olds,Offence not recorded,0
+24308,Female,15 to 17 year olds,All offences,0
+24311,Female,15 to 17 year olds,All offences,0
+24314,Female,15 to 17 year olds,All offences,0
+24317,Female,15 to 17 year olds,All offences,0
+24320,Female,15 to 17 year olds,All offences,0
+24308,Female,15 to 17 year olds,Violence against the person,0
+24311,Female,15 to 17 year olds,Violence against the person,0
+24314,Female,15 to 17 year olds,Violence against the person,0
+24317,Female,15 to 17 year olds,Violence against the person,0
+24320,Female,15 to 17 year olds,Violence against the person,0
+24308,Female,15 to 17 year olds,Sexual offences,0
+24311,Female,15 to 17 year olds,Sexual offences,0
+24314,Female,15 to 17 year olds,Sexual offences,0
+24317,Female,15 to 17 year olds,Sexual offences,0
+24320,Female,15 to 17 year olds,Sexual offences,0
+24308,Female,15 to 17 year olds,Robbery,0
+24311,Female,15 to 17 year olds,Robbery,0
+24314,Female,15 to 17 year olds,Robbery,0
+24317,Female,15 to 17 year olds,Robbery,0
+24320,Female,15 to 17 year olds,Robbery,0
+24308,Female,15 to 17 year olds,Theft offences,0
+24311,Female,15 to 17 year olds,Theft offences,0
+24314,Female,15 to 17 year olds,Theft offences,0
+24317,Female,15 to 17 year olds,Theft offences,0
+24320,Female,15 to 17 year olds,Theft offences,0
+24308,Female,15 to 17 year olds,Criminal damage and arson,0
+24311,Female,15 to 17 year olds,Criminal damage and arson,0
+24314,Female,15 to 17 year olds,Criminal damage and arson,0
+24317,Female,15 to 17 year olds,Criminal damage and arson,0
+24320,Female,15 to 17 year olds,Criminal damage and arson,0
+24308,Female,15 to 17 year olds,Drug offences,0
+24311,Female,15 to 17 year olds,Drug offences,0
+24314,Female,15 to 17 year olds,Drug offences,0
+24317,Female,15 to 17 year olds,Drug offences,0
+24320,Female,15 to 17 year olds,Drug offences,0
+24308,Female,15 to 17 year olds,Possession of weapons,0
+24311,Female,15 to 17 year olds,Possession of weapons,0
+24314,Female,15 to 17 year olds,Possession of weapons,0
+24317,Female,15 to 17 year olds,Possession of weapons,0
+24320,Female,15 to 17 year olds,Possession of weapons,0
+24308,Female,15 to 17 year olds,Public order offences,0
+24311,Female,15 to 17 year olds,Public order offences,0
+24314,Female,15 to 17 year olds,Public order offences,0
+24317,Female,15 to 17 year olds,Public order offences,0
+24320,Female,15 to 17 year olds,Public order offences,0
+24308,Female,15 to 17 year olds,Miscellaneous crimes against society,0
+24311,Female,15 to 17 year olds,Miscellaneous crimes against society,0
+24314,Female,15 to 17 year olds,Miscellaneous crimes against society,0
+24317,Female,15 to 17 year olds,Miscellaneous crimes against society,0
+24320,Female,15 to 17 year olds,Miscellaneous crimes against society,0
+24308,Female,15 to 17 year olds,Fraud offences,0
+24311,Female,15 to 17 year olds,Fraud offences,0
+24314,Female,15 to 17 year olds,Fraud offences,0
+24317,Female,15 to 17 year olds,Fraud offences,0
+24320,Female,15 to 17 year olds,Fraud offences,0
+24308,Female,15 to 17 year olds,Summary non-motoring,0
+24311,Female,15 to 17 year olds,Summary non-motoring,0
+24314,Female,15 to 17 year olds,Summary non-motoring,0
+24317,Female,15 to 17 year olds,Summary non-motoring,0
+24320,Female,15 to 17 year olds,Summary non-motoring,0
+24308,Female,15 to 17 year olds,Summary motoring,0
+24311,Female,15 to 17 year olds,Summary motoring,0
+24314,Female,15 to 17 year olds,Summary motoring,0
+24317,Female,15 to 17 year olds,Summary motoring,0
+24320,Female,15 to 17 year olds,Summary motoring,0
+24308,Female,15 to 17 year olds,Offence not recorded,0
+24311,Female,15 to 17 year olds,Offence not recorded,0
+24314,Female,15 to 17 year olds,Offence not recorded,0
+24317,Female,15 to 17 year olds,Offence not recorded,0
+24320,Female,15 to 17 year olds,Offence not recorded,0

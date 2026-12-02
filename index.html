@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Laboratorio de análisis estadístico de población penitenciaria con datos oficiales.">
+<title>PenalLab · Consola de investigación</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="mast"><div class="brand">PL.</div><div><div class="brandtext">ESTADÍSTICA SOCIAL / INVESTIGACIÓN</div><div class="muted small">PenalLab · laboratorio de datos penitenciarios</div></div><div class="status"><i></i> EDICIÓN 2026 · DATOS OFICIALES</div></header>
+  <div class="intro"><div class="eyebrow">01 / LABORATORIO ESTADÍSTICO</div><h1>Población penitenciaria<span>.</span></h1><p>Explora las diferencias y la evolución de la población privada de libertad. Selecciona fuentes, variables y periodos; compara cifras, calcula asociaciones y reproduce los resultados en R.</p></div>
+  <nav class="tabs" aria-label="Módulo de análisis">
+    <button class="active" data-mode="descriptivo">01 · Descriptivo</button><button data-mode="temporal">02 · Evolución</button><button data-mode="asociacion">03 · Correlación / regresión</button><button data-mode="contraste">04 · Sexo × categoría</button><button data-mode="cruce">05 · Cruce categórico</button><button data-mode="fuentes">06 · Fuentes y método</button>
+  </nav>
+  <section class="datasetbar">
+    <label class="datasetlabel"><span class="overline">CONJUNTO DE DATOS</span><select id="dataset"></select></label>
+    <div class="datainfo"><span id="datasetDesc"></span><a id="sourceLink" target="_blank" rel="noopener">Fuente oficial ↗</a></div>
+    <div class="actions"><label class="btn" for="importFile">Importar CSV</label><input id="importFile" type="file" accept=".csv,.tsv,.txt" hidden><button class="btn primary" id="export">Exportar selección ↓</button></div>
+  </section>
+  <main id="lab" class="layout">
+    <aside class="panel controls">
+      <div class="panelhead"><span class="overline">01 / CONFIGURACIÓN</span><button class="link" id="reset">Restablecer</button></div>
+      <div id="yearControl"><label>Periodo</label><div class="yearpair"><select id="yearFrom" aria-label="Año inicial"></select><span>–</span><select id="yearTo" aria-label="Año final"></select></div></div>
+      <div id="dimensions"></div>
+      <label id="metricLabel">Variable dependiente (Y)<select id="metric"></select></label>
+      <label id="xLabel">Variable explicativa (X)<select id="xmetric"></select></label>
+      <label id="groupLabel">Desglosar por<select id="group"></select></label>
+      <label id="sortLabel">Orden visual<select id="sort"><option value="desc">Mayor a menor</option><option value="asc">Menor a mayor</option><option value="original">Orden original</option></select></label>
+      <div id="crossControls" hidden><label>Filas de la tabla<select id="crossRows"></select></label><label>Mostrar en gráfico<select id="crossScale"><option value="count">Frecuencias absolutas</option><option value="row">Porcentaje por fila</option><option value="col">Porcentaje por columna</option></select></label></div>
+      <div class="note" id="filterNote"></div>
+      <button class="btn outline" id="showMethod">Guía de interpretación ↗</button>
+    </aside>
+    <section class="center">
+      <div class="kpis" id="kpis"></div>
+      <figure class="panel chartcard">
+        <div class="panelhead"><div><div class="overline">02 / VISUALIZACIÓN</div><h2 id="chartTitle">Distribución</h2></div><button class="link" id="svgExport">SVG ↓</button></div>
+        <div id="plot" role="img" aria-label="Gráfico estadístico"></div>
+        <div class="chartfoot" id="chartNote"></div>
+      </figure>
+      <details class="panel rpanel" open><summary>03 / Código equivalente en R</summary><p class="muted small">Descarga el CSV de selección y conserva el nombre <code>seleccion.csv</code>.</p><div class="row"><button id="copyR" class="btn">Copiar código</button><span id="copyResult" class="muted small"></span></div><pre id="rcode"></pre></details>
+      <section class="panel tablepanel"><div class="panelhead"><span class="overline">04 / DATOS DE LA SELECCIÓN</span><span id="tableCount" class="muted small"></span></div><input id="search" type="search" placeholder="Buscar en la tabla…" aria-label="Buscar en la tabla"><div class="tablewrap"><table id="dataTable"></table></div><div class="pagination"><button class="btn" id="prev">←</button><span id="pages"></span><button class="btn" id="next">→</button></div></section>
+    </section>
+    <aside class="panel results" aria-live="polite">
+      <div class="overline">05 / RESULTADOS</div><h2 id="resultTitle">Análisis descriptivo</h2>
+      <div id="results"></div>
+      <div class="interpretation"><h3>Lectura metodológica</h3><div id="interpretation"></div></div>
+      <details><summary>Advertencias de comparabilidad</summary><p id="notes" class="small"></p></details>
+    </aside>
+  </main>
+  <section id="sources" class="panel sources" hidden></section>
+  <footer><span>PenalLab / v2.0</span><span>Cálculos en el navegador · sin envío de datos · apto para GitHub Pages</span><span>Datos agregados, no microdatos.</span></footer>
+</div>
+<dialog id="method"><div class="panelhead"><h2>Cómo interpretar los resultados</h2><button class="btn" id="closeMethod">Cerrar ×</button></div><div id="methodText"></div></dialog>
+<script src="data/processed/catalog.js"></script><script src="assets/stats.js"></script><script src="assets/app.js"></script>
+</body>
+</html>
