@@ -9,6 +9,8 @@ Edición de datos del 2 de diciembre de 2026. **37 conjuntos y 39.153 filas/celd
 3. Escoge conjunto, módulo, variables, periodo y filtros.
 4. Exporta la selección como CSV, el gráfico SVG o copia el código R.
 
+Al importar un CSV propio separado por `;` se aplica la convención es-ES (INE, Excel en español, `write.csv2`): punto de millares y coma decimal, de modo que `1.234` se lee como 1234. Con separador `,` o tabulador, el punto es decimal.
+
 No se necesita instalar servidor, R, Python ni bibliotecas para usar la aplicación. Puedes publicar todo el contenido de la carpeta en GitHub Pages sin cambiar rutas.
 
 | Bloque | Cobertura y unidad |
@@ -51,6 +53,8 @@ PenalLab2/
   scripts/                preparación reproducible
   tests/                  verificaciones estadísticas y de integridad
 ```
+
+El informe de la auditoría metodológica de diciembre de 2026 está en [AUDITORIA_2026-12.md](docs/AUDITORIA_2026-12.md).
 
 Consulta primero [ampliacion_v2.md](docs/ampliacion_v2.md) y [inventario_fuentes.csv](docs/inventario_fuentes.csv). Se conserva la documentación de la edición 1 en `docs/README_v1.md`, `docs/metodologia.md` y `docs/fuentes.json`.
 

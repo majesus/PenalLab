@@ -39,4 +39,10 @@ assert sum(r['total'] for r in byid['uk_nac_situacion']['rows'] if r['mes_indice
 assert byid['fr_mensual']['rows'][-1]['detenidos']==91511
 assert byid['fr_mensual']['rows'][-1]['bajo_ecrou']==109247
 assert [r['anio'] for r in byid['es_auditoria_fiscalia']['rows'] if r['diferencia_total'] or r['diferencia_extranjeros']]==[2018,2020,2025]
+tri={}
+for r in byid['crim_pris_tri']['rows']:tri.setdefault((r['pais'],r['anio']),{})[r['situacion']]=r['valor']
+for r in byid['eu_panel']['rows']:
+    t=tri.get((r['pais'],r['anio']),{})
+    if r['pct_preventivos'] is not None:
+        assert abs(r['pct_preventivos']-100*t['Pre-trial']/(t['Pre-trial']+t['Sentence passed']))<1e-9,(r['pais'],r['anio'])
 print('Validación de datos superada:',len(sets),'conjuntos,',sum(len(s['rows']) for s in sets),'filas.')
