@@ -165,19 +165,19 @@ function asistente(){
   const years=new Set(valid.map(v=>v.anio)),paises=new Set(valid.map(v=>v.pais));
   $('asSuggest').textContent=(valid.length>1?'Tasa relativa y razón de odds de Mantel-Haenszel (estratificadas por país-año), con χ² de Cochran-Mantel-Haenszel y prueba de Breslow-Day de homogeneidad. ':'χ² de independencia, tasa relativa y razón de odds en una sola tabla 2 × 2. ')+'Razón: la pregunta compara dos proporciones (extranjeros y nacionales que están en prisión, sobre su población residente) y el país-año actúa como control; el χ² simple confundiría diferencias entre países.'+(mod!=='none'?' El moderador se evalúa con la prueba Q de heterogeneidad entre niveles.':'');
   if(!valid.length)return fail('No hay país-año con residentes de ambas ciudadanías en la selección ('+noRes+' sin población residente, '+incoh+' con más presos que residentes).');
-  const lbl=v=>mod==='anio'?String(v.anio):mod==='pais'?String(pretty('pais',v.pais)):String(pretty('pais',v.pais))+' '+v.anio;
+  const lbl=v=>mod==='anio'?String(v.anio):mod==='pais'?String(pretty('pais',v.pais)):years.size===1?String(pretty('pais',v.pais)):paises.size===1?String(v.anio):String(pretty('pais',v.pais))+' '+v.anio;
   const mhAll=S.mantelHaenszel(valid.map(v=>v.t));
   const one=v=>{const m=S.mantelHaenszel([v.t]);return m&&S.finite(m.rr)&&m.rr>0&&m.rrCI?m:null};
   let items=[],omit=0;
   if(mod==='none'){for(const v of valid){const m=one(v);if(!m){omit++;continue}items.push({label:lbl(v),m:m.rr,lo:m.rrCI[0],hi:m.rrCI[1],n:v.t[0]+v.t[2],tip:lbl(v)+': tasa relativa '+pc(m.rr)+' (IC 95 % '+pc(m.rrCI[0])+' a '+pc(m.rrCI[1])+')'})}}
   else{const g=new Map();for(const v of valid){const k=mod==='anio'?v.anio:v.pais;if(!g.has(k))g.set(k,[]);g.get(k).push(v)}
-    for(const [k,vs] of g){const m=S.mantelHaenszel(vs.map(v=>v.t));if(!m||!S.finite(m.rr)||!(m.rr>0)||!m.rrCI){omit++;continue}items.push({label:mod==='anio'?String(k):String(pretty('pais',k)),key:k,m:m.rr,lo:m.rrCI[0],hi:m.rrCI[1],n:vs.length,tip:(mod==='anio'?k:pretty('pais',k))+': tasa relativa '+pc(m.rr)+' (IC 95 % '+pc(m.rrCI[0])+' a '+pc(m.rrCI[1])+'), '+vs.length+' estrato(s)'})}}
+    for(const [k,vs] of g){const m=S.mantelHaenszel(vs.map(v=>v.t));if(!m||!S.finite(m.rr)||!(m.rr>0)||!m.rrCI){omit++;continue}items.push({label:mod==='anio'?String(k):String(pretty('pais',k)),key:k,m:m.rr,lo:m.rrCI[0],hi:m.rrCI[1],n:vs.length>1?vs.length:undefined,tip:(mod==='anio'?k:pretty('pais',k))+': tasa relativa '+pc(m.rr)+' (IC 95 % '+pc(m.rrCI[0])+' a '+pc(m.rrCI[1])+'), '+vs.length+' estrato(s)'})}}
   items.sort(mod==='anio'?(a,b)=>a.key-b.key:(a,b)=>b.m-a.m);
   let Q=null;if(mod!=='none'&&items.length>1){const th=items.map(i=>Math.log(i.m)),se=items.map(i=>(Math.log(i.hi)-Math.log(i.lo))/(2*1.959963984540054)),w=se.map(s=>1/(s*s)),tb=w.reduce((a,x,i)=>a+x*th[i],0)/w.reduce((a,x)=>a+x,0),q=w.reduce((a,x,i)=>a+x*(th[i]-tb)**2,0);Q={q,df:items.length-1,p:S.pChi(q,items.length-1),i2:Math.max(0,(q-(items.length-1))/q)}}
-  const shown=items.slice(0,40),pooled=mhAll&&mhAll.rr?{label:'Combinado (Mantel-Haenszel)',m:mhAll.rr,lo:mhAll.rrCI[0],hi:mhAll.rrCI[1],n:valid.length,tip:'Tasa relativa combinada '+pc(mhAll.rr)}:null;
+  const shown=items.slice(0,40),pooled=mhAll&&mhAll.rr?{pooled:true,label:'Combinado (Mantel-Haenszel)',m:mhAll.rr,lo:mhAll.rrCI[0],hi:mhAll.rrCI[1],n:valid.length,tip:'Tasa relativa combinada '+pc(mhAll.rr)}:null;
   if(!shown.length&&!pooled)return fail('Los estratos disponibles no permiten estimar una tasa relativa (sin presos de alguna ciudadanía).');
   const rows=pooled?[...shown,pooled]:shown;
-  plot(PenalCharts.dotCI(rows.map(r=>({...r,n:r.n})),{ref:1,refLabel:'sin diferencia (1)',aria:'Tasa relativa de reclusión, extranjeros frente a nacionales, con IC 95 %'}));
+  plot(PenalCharts.dotCI(rows.map(r=>({...r,n:r.n})),{ref:1,log:true,nLabel:mod==='none'?'presos = ':'estratos = ',refLabel:'sin diferencia (1)',aria:'Tasa relativa de reclusión, extranjeros frente a nacionales, con IC 95 %'}));
   $('chartTitle').textContent='Extranjeros frente a nacionales · tasa relativa de reclusión';$('resultTitle').textContent='Mantel-Haenszel y heterogeneidad';
   kpi([['Estratos país-año',valid.length],['Tasa relativa (MH)',mhAll?.rr],['p (CMH, etiquetado)',pv(mhAll?.cmh?.p)]]);
   const bd=mhAll?.breslowDay,ci=a=>a?pc(a[0])+' a '+pc(a[1]):'—';
@@ -191,7 +191,7 @@ function asistente(){
   if(years.size>1&&mod!=='anio')interp.push('Hay '+years.size+' años en el periodo: para el contraste combinado conviene un solo año.');
   if(omit)interp.push(omit+' nivel(es) o estrato(s) omitidos por no tener presos de alguna ciudadanía o no permitir un intervalo.');
   if(items.length>shown.length)interp.push('El gráfico muestra los 40 primeros de '+items.length+' niveles; la tabla de la derecha incluye todas las filas.');
-  $('interpretation').textContent=interp.join(' ');$('chartNote').textContent='Escala lineal. La línea discontinua marca 1 (igual tasa). n = '+(mod==='none'?'personas presas (extranjeras y nacionales) del estrato':'número de estratos país-año del nivel')+'. Combinado: Mantel-Haenszel con la varianza de Greenland y Robins.';
+  $('interpretation').textContent=interp.join(' ');$('chartNote').textContent='Escala logarítmica: las distancias reflejan razones, no diferencias. La línea discontinua marca 1 (igual tasa) y el rombo, el resultado combinado. n = '+(mod==='none'?'personas presas (extranjeras y nacionales) del estrato':'número de estratos país-año del nivel')+'. Combinado: Mantel-Haenszel con la varianza de Greenland y Robins.';
   const Q2=JSON.stringify;
   $('rcode').textContent='# Exporte la selección («Exportar selección») y use el CSV resultante (código sin ejecutar en este entorno).\n# install.packages(c("metafor","DescTools"))\nd <- read.csv("seleccion.csv", check.names=FALSE, fileEncoding="UTF-8-BOM")\nd <- d[complete.cases(d[, c("extranjeros","nacionales","residentes_nacionales","residentes_extranjeros_o_apatridas")]), ]\nd$a <- d$extranjeros; d$b <- d$residentes_extranjeros_o_apatridas - d$extranjeros\nd$c <- d$nacionales;  d$d <- d$residentes_nacionales - d$nacionales\nd <- d[d$b >= 0 & d$d >= 0, ]\ntabs <- array(as.vector(rbind(d$a, d$c, d$b, d$d)), dim=c(2, 2, nrow(d)))\nmantelhaen.test(tabs, correct=TRUE)            # CMH y razón de odds común (IC)\nDescTools::BreslowDayTest(tabs, correct=TRUE)  # homogeneidad (Breslow-Day con Tarone)\nmetafor::rma.mh(ai=d$a, bi=d$b, ci=d$c, di=d$d, measure="RR")  # tasa relativa de Mantel-Haenszel\n';
   tableRows=filtered;
