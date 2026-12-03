@@ -123,6 +123,11 @@ for r in read('francia_ecroues_tabla20.csv'):
 add('fr_ecroues','Francia · personas bajo écrou por ciudadanía','Tabla 20; 1 enero 2006, 2016, 2026.',FR+'#page=30',fr,['grupo'],{'total':'Personas bajo registro penitenciario','pct_extranjeros':'% del stock extranjero'},'Écroués incluye personas bajo registro penitenciario que no están físicamente detenidas. No equiparar con detenidos. Europa 2006 aparece como cero en la publicación y se omite por la anomalía de cobertura; no se interpreta como ausencia real. Por ello, el % de 2006 se calcula sobre 8.597, suma de los grupos publicados sin Europa: no es comparable con los porcentajes de 2016 y 2026.')
 from expanded_data import append_expanded
 append_expanded(RAW,sets,add,jsds,euro_table,hist,nat,country_codes,pct,rate)
+PRISON_NOTE=' Fecha de referencia (metadatos de Eurostat «Crime and criminal justice», certificados el 29 de abril de 2026): 31 de diciembre, salvo Dinamarca (1 de septiembre), Alemania (30 de noviembre y 31 de marzo), Eslovenia (31 de enero), Suecia (1 de octubre), Noruega (1 de enero) y Suiza (31 de enero del año siguiente). Son recuentos de un solo día, que pueden no representar la media anual (sobre todo con indultos o amnistías). Eurostat excluye de las personas recluidas a quienes están retenidos por motivos administrativos, por ejemplo de inmigración. Véase docs/eurostat_metadatos.md.'
+JUST_NOTE=' Periodo de referencia: año natural (metadatos de Eurostat «Crime and criminal justice», 29 de abril de 2026); algunas jurisdicciones usan otras fechas. Véase docs/eurostat_metadatos.md.'
+for _s in sets:
+    if _s['id']=='eu_panel' or _s['id'].startswith('crim_pris_'):_s['notes']=(_s.get('notes') or '')+PRISON_NOTE
+    elif _s['id'].startswith('crim_just_'):_s['notes']=(_s.get('notes') or '')+JUST_NOTE
 payload=json.dumps(sets,ensure_ascii=False,separators=(',',':'),allow_nan=False)
 (OUT/'catalog.json').write_text(payload,encoding='utf8')
 (OUT/'catalog.js').write_text('window.PENAL_DATA='+payload+';\n',encoding='utf8')
