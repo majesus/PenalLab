@@ -44,6 +44,35 @@ Motor χ²/V/p, cuantiles, desviación típica, Pearson/MCO y la regla de Cochra
 
 `node tests/stats.test.js` y `python tests/validate_data.py` superadas; reconstrucción con `build_data.py` y prueba de humo en Chromium (37 conjuntos × 5 módulos, además de los cruces de `uk_nac_situacion` e `ine_delitos_nacion` y el módulo Sexo × categoría de `es_nacionalidad`) sin errores de consola.
 
+## Tercera ronda: incorporación de ESS ronda 11 (2 de diciembre de 2026, noche)
+
+Se incorpora el conjunto `ess11_es` (1.844 personas) desde `majesus/mediaESS` y un módulo de inferencia, porque en una encuesta sí tiene sentido el p-valor (a diferencia de las poblaciones administrativas de los demás conjuntos). Detalle completo en `docs/ess11.md`.
+
+| # | Hallazgo o decisión | Evidencia |
+|---|---|---|
+| E0 | Motor de inferencia propio (t de Welch, ANOVA con Welch y pares de Bonferroni, χ² con p, r de Pearson con IC de Fisher). | 18 análisis sobre datos reales del ESS coinciden con SciPy 1.18 y statsmodels 0.15 con tolerancia relativa 10⁻⁸ (`tests/ess_crosscheck.py`); además, valores de referencia de SciPy en `tests/stats.test.js`. |
+| E0b | Corrección de un supuesto falso: SciPy no implementa la V de Cramér corregida de Bergsma (su `correction` es Yates). | La V corregida se contrasta con una reimplementación independiente de la fórmula original. |
+| E1 | El CSV coincide con su diccionario. | n válidos y perdidos de las 37 variables, rangos, niveles y coherencia de `edad_t` con `edad`: sin discrepancias (`validate_data.py`). |
+| E2 | **Duda:** `likrisk` declara 0–6 y 599 de 1.843 respuestas válidas (32,5 %) son 0. | No confirmado frente al original; se documenta, no se corrige. |
+| E3 | Sin pesos ni variables de diseño: los p asumen muestreo aleatorio simple. | Advertencia fija en la interfaz y en la documentación. |
+| E4 | Licencia CC BY-NC-SA 4.0 de los datos del ESS; el ESS ERIC recomienda no alojarlos externamente. | PenalLab no tiene licencia propia; decisión del autor. |
+
 ## Dudas que permanecen abiertas
 
-D3 (consulta de la metadata de Eurostat por jurisdicción) y D6 (cotejo manual de las transcripciones con los originales).
+D3 (consulta de la metadata de Eurostat por jurisdicción), D6 (cotejo manual de las transcripciones con los originales), E1 (cotejo del subconjunto ESS con el archivo oficial), E2 (escala de `likrisk`) y E4 (licencia y redistribución de los datos del ESS).
+
+## Cuarta ronda: interfaz, gráficos y análisis (3 de diciembre de 2026)
+
+| # | Cambio | Verificación |
+|---|---|---|
+| F1 | El desplegable único de 38 conjuntos se sustituye por dos niveles: **ámbito** (España, Europa, Francia, Inglaterra y Gales) y **tabla**, esta última agrupada por organismo (Instituciones Penitenciarias, INE, Eurostat, Fiscalía, Ministère de la Justice, Ministry of Justice, datos abiertos, microdatos de encuesta). | Prueba de navegador y fuzz de selectores: 4.409 comprobaciones, 0 incidencias, 0 errores de JavaScript. |
+| F2 | Se elimina la altura mínima del gráfico y del mensaje vacío; no se dibuja ningún gráfico de barras con una sola categoría (se explica el motivo). | Inspección visual. |
+| F3 | El módulo 04 pasa a llamarse **Composición por sexo**: describe la proporción de hombres y mujeres en cada categoría y su asociación (χ², V, V corregida); «Sexo × categoría» describía el procedimiento, no la pregunta. Sin p-valor, por tratarse de poblaciones administrativas. | — |
+| F4 | **Prueba binomial exacta** (bilateral por suma de probabilidades no mayores que la observada, como `binom.test` de R) con IC de Clopper–Pearson y Wilson, para variables binarias con p₀ elegible. | SciPy 1.18 (`binomtest`): coincidencia a 10⁻⁸ en 4 casos reales. |
+| F5 | **Diferencia de proporciones** en tablas 2×2 con IC de Newcombe (método 10) y z de dos proporciones. | statsmodels 0.15: coincidencia a 10⁻⁷. |
+| F6 | **Tukey–Kramer** (rango studentizado por cuadratura de Gauss–Legendre) junto a Bonferroni, con IC simultáneos y modal de pares. | `scipy.stats.studentized_range` a 10⁻⁶ y `pairwise_tukeyhsd` de statsmodels a 10⁻⁵ en 3 ANOVA reales. |
+| F7 | Las listas de variables de Inferencia solo incluyen variables que admiten contrastes (categóricas de 2 a 12 categorías, numéricas con al menos 3 valores distintos); el análisis se elige por tipo, y la binomial solo se ofrece con variables binarias. | Fuzz. |
+| F8 | Cita del ESS actualizada: ESS ERIC (2026), «ESS round 11 - 2023. Social inequalities in health, Gender in contemporary Europe», Sikt, DOI 10.21338/ess11-2023. | — |
+
+El código R de la diferencia de proporciones no se ha ejecutado (no hay R en el entorno). Las advertencias de muestra sin ponderar se mantienen.
+

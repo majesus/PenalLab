@@ -27,6 +27,8 @@ reg('expanded/madrid.csv','https://datos.comunidad.madrid/dataset/90622c45-3fde-
 reg('expanded/uk_population.ods','https://assets.publishing.service.gov.uk/media/6ae1403fee0b648ce360628c/prison-population-30-Sept-2026.ods',note='Inglaterra y Gales, no Reino Unido completo')
 months={'01022026':'2026-03','01052026':'2026-05','01072026':'2026-07','01082026':'2026-08','01102026':'2026-11','01112026':'2026-11'}
 for date,folder in months.items():reg('expanded/fr_month_'+date+'.xlsx',FR+folder+'/statistique_etablissements_personnes_ecrouees_'+date+'.xlsx')
+ESSR='https://raw.githubusercontent.com/majesus/mediaESS/1a2699034b6caeafc8c39cfd03dd6a35d51f9686/data/'
+for f in ['ess11_es.csv','ess11_es_diccionario.csv','ess11_es_diccionario.json']:reg('ess/'+f,ESSR+f,'Copia de subconjunto docente','ESS ronda 11, España (DOI 10.21338/ess11-2023), CC BY-NC-SA 4.0. Sin ponderar; recodificación no contrastada con el archivo oficial. Procede del repositorio majesus/mediaESS, no del portal del ESS.')
 actual={str(f.relative_to(R)) for f in R.rglob('*') if f.is_file()}
 assert actual==set(sources),(actual-set(sources),set(sources)-actual)
 with (ROOT/'docs/inventario_fuentes.csv').open('w',encoding='utf-8-sig',newline='') as f:

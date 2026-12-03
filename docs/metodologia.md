@@ -31,6 +31,10 @@
 - R² es r² para regresión simple con intercepto cuando hay varianza positiva.
 - χ² = suma de (observada−esperada)²/esperada; V = sqrt(χ²/[N × min(filas−1,columnas−1)]). V corregida por sesgo (Bergsma, 2013): φ̃² = max(0, χ²/N − (f−1)(c−1)/(N−1)), f̃ = f − (f−1)²/(N−1), c̃ = c − (c−1)²/(N−1), Ṽ = sqrt(φ̃² / min(f̃−1, c̃−1)). Se excluyen filas o columnas de marginal cero. **No se ofrece p-valor** en ningún módulo: los datos son poblaciones administrativas completas (sin modelo de muestreo) y, en infracciones del INE, además no independientes.
 
+## Inferencia en el conjunto de encuesta (ESS)
+
+Solo `ess11_es` (microdatos). Welch: t = (m₁ − m₂)/√(s₁²/n₁ + s₂²/n₂), gl de Satterthwaite; g de Hedges = d·(1 − 3/(4(n₁+n₂) − 9)) con d sobre la desviación conjunta, e IC de d de Hedges y Olkin (1985). ANOVA: F = (SCB/(k−1))/(SCW/(N−k)); η² = SCB/SCT; ω² = máx(0, (SCB − (k−1)·MCW)/(SCT + MCW)); F de Welch según `oneway.test`; pares con Bonferroni y varianza conjunta según `pairwise.t.test`. Pearson: t = r√((n−2)/(1−r²)); IC por transformación de Fisher (z = atanh r, EE = 1/√(n−3)). χ² y V como arriba. Supuestos y límites en [ess11.md](ess11.md).
+
 ## Uso analítico responsable
 
 Las observaciones son celdas, no encuestados. No deben sumarse stocks en distintos años, totales con sus componentes ni universos diferentes. Las tablas de delito y nacionalidad publicadas por separado no permiten inferir el cruce individual. Los cocientes de stock y residentes no miden la probabilidad individual de delinquir o ser encarcelado; diferencias de edad, composición demográfica, duración de las penas, aplicación legal y no residencia hacen que no sean comparaciones causales. La aplicación no produce predicciones individuales.
