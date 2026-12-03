@@ -38,7 +38,7 @@ Motor χ²/V/p, cuantiles, desviación típica, Pearson/MCO y la regla de Cochra
 | D5 | **V corregida de Bergsma (2013) añadida junto a V.** | `PenalStats.chiSquare` devuelve `vCorr`. Verificada de forma independiente (Python, implementación aparte) sobre una tabla 3×3: χ² = 25,7054, V = 0,34658, Ṽ = 0,32124 en ambas implementaciones. Pruebas unitarias: valor analítico en una tabla 2×2, diferencia despreciable con N grande y Ṽ = 0 bajo independencia exacta. Se muestra en los módulos Sexo × categoría y Cruce categórico, y el código R incluye la función `vcorr`. |
 | D2 | **Mantenido y documentado.** | El numerador `FOR` (extranjeros) frente al denominador `FOR_STLS` (extranjeros y apátridas) subestima ligeramente el cociente; el sesgo es conservador y de magnitud marginal. Queda indicado en la etiqueta y en las notas del conjunto. |
 | D3 | **Resuelta en lo esencial (3 de diciembre de 2026).** | La ficha de metadatos de Eurostat «Crime and criminal justice» (certificada el 29 de abril de 2026) fija el 31 de diciembre como fecha de referencia, con excepciones (DK 1 de septiembre, DE 30 de noviembre y 31 de marzo, SI 31 de enero, SE 1 de octubre, NO 1 de enero, CH 31 de enero siguiente), y define «personas recluidas» sin detenidos administrativos. Confirma además la fórmula del % de preventivos de la corrección C1. Detalle y límites en `docs/eurostat_metadatos.md`; avisos añadidos a las notas de los conjuntos. |
-| D6 | **No resuelta: requiere acceso de red.** | Ni el entorno de auditoría ni el equipo del autor (desconectado en el momento de la segunda ronda) permitieron cotejar las transcripciones con los PDF. Procedimiento recomendado: para cada transcripción de `data/raw/` (Interior 2020, 2022, 2023 y 2024; Francia tablas 19 y 20; Fiscalía 2014–2025; Censo INE 2025/2026; nota INE de condenados), comprobar celda a celda frente a la fuente de `docs/inventario_fuentes.csv` y registrar fecha y revisor. |
+| D6 | **Parcialmente resuelta (3 de diciembre de 2026): 3 de 7 transcripciones cotejadas, sin discrepancias.** | Coinciden con su documento fuente: Anuario del Interior 2022 y 2023 (tabla 4-1-14, 68 filas) y la nota del INE sobre condenados 2025 (5 filas). Siguen sin cotejar por falta del documento: Anuario 2020 y 2024, `series_statistiques_ppsmj.pdf` (Francia), Memoria de la Fiscalía 2026 y nota del INE «Censo 2026». Detalle en `docs/cotejo_transcripciones_D6.md`. |
 
 ### Verificación de la segunda ronda
 
@@ -59,7 +59,7 @@ Se incorpora el conjunto `ess11_es` (1.844 personas) desde `majesus/mediaESS` y 
 
 ## Dudas que permanecen abiertas
 
-D6 (cotejo manual de las transcripciones con los originales), E1 (solo los índices `v_*` y la identidad registro a registro), E2 (solo el cotejo de la distribución de `likrisk` con el archivo integrado; su escala 0–6 queda confirmada por el Data Protocol) y E4 (licencia y redistribución de los datos del ESS).
+D6 (cotejo de las transcripciones restantes: Anuario 2020 y 2024, Francia, Fiscalía y Censo 2026), E1 (solo los índices `v_*` y la identidad registro a registro), E2 (solo el cotejo de la distribución de `likrisk` con el archivo integrado; su escala 0–6 queda confirmada por el Data Protocol) y E4 (licencia y redistribución de los datos del ESS).
 
 ## Cuarta ronda: interfaz, gráficos y análisis (3 de diciembre de 2026)
 
