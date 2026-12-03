@@ -141,3 +141,18 @@ dialog h2{font:400 32px/1 'Bebas Neue',Impact,sans-serif;margin:0}
 
 .sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 @media(max-width:780px){.layout>.center{order:1}.layout>.controls{order:2}.layout>.results{order:3}}
+
+/* segunda ronda: escenario bajo la tarjeta, disponibilidad, columnas fijas, barras de desplazamiento */
+.stage{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px;align-items:start;margin:4px 0 12px;padding:12px 0 0;border-top:2px solid var(--accent)}
+.stage>div{display:grid;gap:14px;min-width:0}
+#lab.assist{grid-template-columns:262px minmax(0,1fr)}
+option.av-yes{background:#fbe1e6}option.av-no{background:#e2e2e2;color:#6d6d6d}
+#dataTable th:nth-child(2),#dataTable td:nth-child(2){position:sticky;left:var(--c1w,0);z-index:1;box-shadow:2px 0 0 rgba(26,26,26,.14);background:#fff}
+#dataTable th:nth-child(2){z-index:3;background:var(--dark)}
+tbody tr:nth-child(even) td:nth-child(2){background:#faf7f1}
+*{scrollbar-width:thin;scrollbar-color:var(--accent) #efe9dd}
+::-webkit-scrollbar{width:7px;height:7px}::-webkit-scrollbar-track{background:#efe9dd}::-webkit-scrollbar-thumb{background:var(--accent);border-radius:0}::-webkit-scrollbar-thumb:hover{background:var(--accent-dark)}
+@media(max-width:1180px){#lab.assist{grid-template-columns:240px minmax(0,1fr)}.stage{grid-template-columns:1fr}}
+@media(max-width:780px){#lab.assist{display:flex}.stage{grid-template-columns:1fr}}
+
+#kpis{display:none}

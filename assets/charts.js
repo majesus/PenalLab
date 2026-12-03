@@ -3,7 +3,7 @@
  * solo cuando no caben, y un título accesible por marca. El SVG exportado es autónomo (fuente y colores en atributos). */
 (function(root){
 const FONT='Inter,"Segoe UI",Helvetica,Arial,sans-serif',INK='#1A1A1A',MUTED='#5d5d5d',GRID='#e9e4d9',AXIS='#bdb6a6',BLUE='#3F4A5A',RED='#C8102E',PALE='#F5F0E8',BAND='#F5F0E8';
-const PALETTE=['#C8102E','#3F4A5A','#D69E2E','#1A1A1A','#8B0B1F','#7A8B99','#A8742A','#5C6B3A'];
+const PALETTE=['#3F4A5A','#D69E2E','#1A1A1A','#7A8B99','#A8742A','#5C6B3A','#6B4E7A','#2F7F86'],SPAIN='#C8102E';
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nf=new Intl.NumberFormat('es-ES',{maximumFractionDigits:2,useGrouping:'always'});
 const wrap=(s,px,size=11,max=2)=>{const m=Math.max(6,Math.floor(px/(size*.56))),ls=[''];for(const t of String(s).split(' ')){if((ls.at(-1)+' '+t).trim().length>m&&ls.at(-1))ls.push(t);else ls[ls.length-1]=(ls.at(-1)+' '+t).trim()}return ls.slice(0,max).map((x,i,a)=>i===a.length-1&&ls.length>max?clip(x+'…',px,size):clip(x,px,size))};
@@ -18,7 +18,7 @@ function barH(items,o={}){
   const L=lab(items.map(i=>i.label),12,270),R=70,T=30,B=14,w=720,rowH=28,h=T+items.length*rowH+B,pw=w-L-R;
   const vals=items.map(i=>i.value),sc=niceScale(Math.min(0,...vals),Math.max(0,...vals),5),fmt=o.tick||tickFmt(sc.step),x=v=>L+(v-sc.lo)/(sc.hi-sc.lo)*pw;
   let c=items.map((_,i)=>i%2===0?'<rect x="0" y="'+(T+i*rowH)+'" width="'+w+'" height="'+rowH+'" fill="'+BAND+'" fill-opacity=".7"/>':'').join('')+sc.ticks.map(t=>'<line x1="'+x(t)+'" x2="'+x(t)+'" y1="'+(T-6)+'" y2="'+(h-B)+'" stroke="'+(t===0?AXIS:GRID)+'"/>'+text(x(t),T-12,fmt(t),{anchor:'middle',size:10})).join('');
-  items.forEach((it,i)=>{const y=T+i*rowH+5,v=it.value,x0=x(0),xv=x(v),neg=v<0,col=it.hl?RED:BLUE;c+='<g><title>'+esc(it.tip||it.label+': '+nf.format(v))+'</title><text x="'+(L-10)+'" y="'+(y+13)+'" font-family=\''+FONT+'\' font-size="12" font-weight="'+(it.hl?800:600)+'" fill="'+(it.hl?RED:INK)+'" text-anchor="end">'+esc(clip(it.label,L-14,12))+'</text><rect x="'+Math.min(x0,xv)+'" y="'+y+'" width="'+Math.max(1.5,Math.abs(xv-x0))+'" height="18" fill="'+col+'" fill-opacity="'+(it.hl?1:.82)+'"/>'+text(neg?xv-6:xv+7,y+13.5,o.valueFmt?o.valueFmt(v):nf.format(v),{fill:col,anchor:neg?'end':'start',size:12.5,weight:800})+'</g>'});
+  items.forEach((it,i)=>{const y=T+i*rowH+5,v=it.value,x0=x(0),xv=x(v),neg=v<0,col=it.col||(it.hl?RED:BLUE);c+='<g><title>'+esc(it.tip||it.label+': '+nf.format(v))+'</title><text x="'+(L-10)+'" y="'+(y+13)+'" font-family=\''+FONT+'\' font-size="12" font-weight="'+((it.hl||it.col)?800:600)+'" fill="'+(it.col||(it.hl?RED:INK))+'" text-anchor="end">'+esc(clip(it.label,L-14,12))+'</text><rect x="'+Math.min(x0,xv)+'" y="'+y+'" width="'+Math.max(1.5,Math.abs(xv-x0))+'" height="18" fill="'+col+'" fill-opacity="'+((it.hl||it.col)?1:.82)+'"/>'+text(neg?xv-6:xv+7,y+13.5,o.valueFmt?o.valueFmt(v):nf.format(v),{fill:col,anchor:neg?'end':'start',size:12.5,weight:800})+'</g>'});
   return{content:c,w,h,label:o.aria||'Gráfico de barras'}}
 
 function lineChart(series,o={}){
@@ -39,8 +39,8 @@ function scatter(points,o={}){
   let c=sy.ticks.map(t=>'<line x1="'+L+'" x2="'+(w-R)+'" y1="'+y(t)+'" y2="'+y(t)+'" stroke="'+GRID+'"/>'+text(L-8,y(t)+3.5,fy(t),{anchor:'end',size:10})).join('')+sx.ticks.map(t=>'<line x1="'+x(t)+'" x2="'+x(t)+'" y1="'+T+'" y2="'+(T+ph)+'" stroke="'+GRID+'"/>'+text(x(t),T+ph+16,fx(t),{anchor:'middle',size:10})).join('');
   c+='<rect x="'+L+'" y="'+T+'" width="'+pw+'" height="'+ph+'" fill="none" stroke="'+AXIS+'"/>';
   const alpha=points.length>400?.28:points.length>120?.5:.8,r=points.length>400?3.4:4.2;
-  c+=points.map(p=>'<circle cx="'+x(p.x).toFixed(1)+'" cy="'+y(p.y).toFixed(1)+'" r="'+r+'" fill="'+BLUE+'" fill-opacity="'+alpha+'" stroke="#fff" stroke-opacity=".6" stroke-width=".6"><title>'+esc(p.tip||'')+'</title></circle>').join('');
-  if(o.fit&&o.fit.slope!==null){const x0=Math.min(...xs),x1=Math.max(...xs);c+='<line x1="'+x(x0)+'" y1="'+y(o.fit.intercept+o.fit.slope*x0)+'" x2="'+x(x1)+'" y2="'+y(o.fit.intercept+o.fit.slope*x1)+'" stroke="'+RED+'" stroke-width="2.2"/>'}
+  c+=points.filter(p=>!p.es).map(p=>'<circle cx="'+x(p.x).toFixed(1)+'" cy="'+y(p.y).toFixed(1)+'" r="'+r+'" fill="'+BLUE+'" fill-opacity="'+alpha+'" stroke="#fff" stroke-opacity=".6" stroke-width=".6"><title>'+esc(p.tip||'')+'</title></circle>').join('')+points.filter(p=>p.es).map(p=>'<circle cx="'+x(p.x).toFixed(1)+'" cy="'+y(p.y).toFixed(1)+'" r="7" fill="'+SPAIN+'" stroke="#fff" stroke-width="1.5"><title>'+esc(p.tip||'')+'</title></circle>'+text(x(p.x)+10,y(p.y)-9,'España',{fill:SPAIN,size:11.5,weight:800})).join('');
+  if(o.fit&&o.fit.slope!==null){const x0=Math.min(...xs),x1=Math.max(...xs);c+='<line x1="'+x(x0)+'" y1="'+y(o.fit.intercept+o.fit.slope*x0)+'" x2="'+x(x1)+'" y2="'+y(o.fit.intercept+o.fit.slope*x1)+'" stroke="'+INK+'" stroke-opacity=".7" stroke-width="1.6" stroke-dasharray="6 4"/>'}
   c+=text(L,T-14,o.ylabel||'',{size:10.5})+text(L+pw/2,h-10,o.xlabel||'',{anchor:'middle',size:10.5});
   if(o.stat)c+=text(w-R,T-14,o.stat,{anchor:'end',size:10.5,fill:INK,weight:600});
   return{content:c,w,h,label:o.aria||'Diagrama de dispersión'}}
@@ -49,10 +49,10 @@ function histogram(bins,o={}){
   const w=720,h=340,L=56,R=20,T=36,B=48,pw=w-L-R,ph=h-T-B,mx=Math.max(...bins.map(b=>b.n)),sy=niceScale(0,mx,5),fy=tickFmt(sy.step),bw=pw/bins.length,y=v=>T+ph-v/sy.hi*ph;
   let c=sy.ticks.map(t=>'<line x1="'+L+'" x2="'+(w-R)+'" y1="'+y(t)+'" y2="'+y(t)+'" stroke="'+(t===0?AXIS:GRID)+'"/>'+text(L-8,y(t)+3.5,fy(t),{anchor:'end',size:10})).join('');
   const every=Math.ceil(bins.length/(o.discrete?14:10));
-  bins.forEach((b,i)=>{const bx=L+i*bw,bh=T+ph-y(b.n);c+='<g><title>'+esc(b.tip)+'</title><rect x="'+(bx+1.5)+'" y="'+y(b.n)+'" width="'+Math.max(1,bw-3)+'" height="'+bh+'" rx="1.5" fill="'+BLUE+'"/>'+(o.discrete&&bins.length<=14?text(bx+bw/2,y(b.n)-5,String(b.n),{anchor:'middle',size:10,fill:INK}):'')+(i%every===0?text(bx+(o.discrete?bw/2:0),T+ph+16,b.axis,{anchor:o.discrete?'middle':'start',size:10}):'')+'</g>'});
+  bins.forEach((b,i)=>{const bx=L+i*bw,bh=T+ph-y(b.n);c+='<g><title>'+esc(b.tip)+'</title><rect x="'+(bx+1.5)+'" y="'+y(b.n)+'" width="'+Math.max(1,bw-3)+'" height="'+bh+'" rx="1.5" fill="'+(o.color||BLUE)+'"/>'+(o.discrete&&bins.length<=14?text(bx+bw/2,y(b.n)-5,String(b.n),{anchor:'middle',size:10,fill:INK}):'')+(i%every===0?text(bx+(o.discrete?bw/2:0),T+ph+16,b.axis,{anchor:o.discrete?'middle':'start',size:10}):'')+'</g>'});
   if(!o.discrete)c+=text(L+pw,T+ph+16,o.maxLabel||'',{anchor:'end',size:10});
   const m=o.mean,sc=v=>L+(v-o.lo)/(o.hi-o.lo)*pw;
-  if(m!==undefined&&o.hi>o.lo){const mx0=o.discrete?L+(m-o.lo+.5)/(o.hi-o.lo+1)*pw:sc(m);c+='<line x1="'+mx0+'" x2="'+mx0+'" y1="'+T+'" y2="'+(T+ph)+'" stroke="'+RED+'" stroke-width="1.6" stroke-dasharray="5 4"/>'+text(mx0+5,T+9,'media '+nf.format(m),{fill:RED,size:10.5,weight:700})}
+  if(m!==undefined&&o.hi>o.lo){const mx0=o.discrete?L+(m-o.lo+.5)/(o.hi-o.lo+1)*pw:sc(m);c+='<line x1="'+mx0+'" x2="'+mx0+'" y1="'+T+'" y2="'+(T+ph)+'" stroke="'+INK+'" stroke-width="1.6" stroke-dasharray="5 4"/>'+text(mx0+5,T+9,'media '+nf.format(m),{fill:INK,size:10.5,weight:700})}
   c+=text(L+pw/2,h-8,o.xlabel||'',{anchor:'middle',size:10.5})+text(L-4,14,'Personas',{size:10.5});
   return{content:c,w,h,label:o.aria||'Histograma'}}
 
@@ -69,14 +69,14 @@ function dotCI(rows,o={}){
   }else{
     sc=o.range?niceScale(o.range[0],o.range[1],5):niceScale(lo0,hi0,5);ticks=sc.ticks;const f0=tickFmt(sc.step);ft=f0;x=v=>L+(Math.min(sc.hi,Math.max(sc.lo,v))-sc.lo)/(sc.hi-sc.lo)*pw;
   }
-  const clipL=v=>v<sc.lo,clipR=v=>v>sc.hi,best=rows.reduce((b,r,i)=>!r.pooled&&r.m>(rows[b]?.m??-Infinity)?i:b,-1);
+  const clipL=v=>v<sc.lo,clipR=v=>v>sc.hi;
   let c='';
   rows.forEach((r,i)=>{if(i%2===0)c+='<rect x="0" y="'+(T+i*rowH-2)+'" width="'+w+'" height="'+rowH+'" fill="'+BAND+'" fill-opacity=".7"/>'});
   c+=ticks.map(t=>'<line x1="'+x(t).toFixed(1)+'" x2="'+x(t).toFixed(1)+'" y1="'+(T-8)+'" y2="'+(h-B)+'" stroke="'+INK+'" stroke-opacity=".09"/>'+text(x(t),T-14,ft(t),{anchor:'middle',size:10})).join('');
   if(o.ref!==undefined)c+='<line x1="'+x(o.ref)+'" x2="'+x(o.ref)+'" y1="'+(T-8)+'" y2="'+(h-B)+'" stroke="'+INK+'" stroke-opacity=".55" stroke-dasharray="4 4"/>'+text(x(o.ref),h-6,o.refLabel||'media global',{anchor:'middle',size:9.5,weight:700});
-  rows.forEach((r,i)=>{const y=T+i*rowH+rowH/2-2,col=r.pooled?INK:(i===best&&rows.length>2?RED:BLUE),xl=x(r.lo),xh=x(r.hi),xm=x(r.m);
+  rows.forEach((r,i)=>{const y=T+i*rowH+rowH/2-2,col=r.pooled?INK:(r.es?SPAIN:BLUE),xl=x(r.lo),xh=x(r.hi),xm=x(r.m);
     if(r.pooled&&i>0)c+='<line x1="0" x2="'+w+'" y1="'+(T+i*rowH-2)+'" y2="'+(T+i*rowH-2)+'" stroke="'+INK+'" stroke-width="1.5"/>';
-    c+='<g><title>'+esc(r.tip)+'</title>'+text(L-12,y+(r.n!==undefined&&r.sub?-1:4),clip(r.label,L-16,12),{anchor:'end',fill:INK,weight:r.pooled?800:700,size:12})+(r.sub?text(L-12,y+12,r.sub,{anchor:'end',size:9.5}):'')+'<line x1="'+xl+'" x2="'+xh+'" y1="'+y+'" y2="'+y+'" stroke="'+col+'" stroke-width="3" stroke-linecap="round" stroke-opacity="'+(r.pooled?1:.55)+'"/>'
+    c+='<g><title>'+esc(r.tip)+'</title>'+text(L-12,y+(r.n!==undefined&&r.sub?-1:4),clip(r.label,L-16,12),{anchor:'end',fill:r.es?SPAIN:INK,weight:r.pooled?800:700,size:12})+(r.sub?text(L-12,y+12,r.sub,{anchor:'end',size:9.5}):'')+'<line x1="'+xl+'" x2="'+xh+'" y1="'+y+'" y2="'+y+'" stroke="'+col+'" stroke-width="3" stroke-linecap="round" stroke-opacity="'+(r.pooled||r.es?1:.55)+'"/>'
       +(clipL(r.lo)?'<path d="M'+(xl+6)+' '+(y-5)+' L'+xl+' '+y+' L'+(xl+6)+' '+(y+5)+'" fill="none" stroke="'+col+'" stroke-width="1.8"/>':'')
       +(clipR(r.hi)?'<path d="M'+(xh-6)+' '+(y-5)+' L'+xh+' '+y+' L'+(xh-6)+' '+(y+5)+'" fill="none" stroke="'+col+'" stroke-width="1.8"/>':'')
       +(r.pooled?'<path d="M'+xm+' '+(y-8)+' L'+(xm+8)+' '+y+' L'+xm+' '+(y+8)+' L'+(xm-8)+' '+y+' Z" fill="'+INK+'" stroke="#fff" stroke-width="1.4"/>':'<circle cx="'+xm+'" cy="'+y+'" r="7" fill="'+col+'" stroke="#fff" stroke-width="1.4"/>')
@@ -87,8 +87,8 @@ const p1=new Intl.NumberFormat('es-ES',{minimumFractionDigits:1,maximumFractionD
 function stacked100(rows,o={}){
   const L=lab(rows.map(r=>r.label),11,270),R=24,T=34,B=10,w=720,rowH=26,h=T+rows.length*rowH+B,pw=w-L-R,x=p=>L+p/100*pw;
   let c=[0,25,50,75,100].map(t=>'<line x1="'+x(t)+'" x2="'+x(t)+'" y1="'+(T-6)+'" y2="'+(h-B)+'" stroke="'+GRID+'"/>'+text(x(t),T-12,t+' %',{anchor:'middle',size:10})).join('');
-  rows.forEach((r,i)=>{const y=T+i*rowH+3,a=100-r.pctB,t=r.tip;c+='<g><title>'+esc(t)+'</title>'+text(L-8,y+13,clip(r.label,L-12),{anchor:'end',fill:INK})+'<rect x="'+x(0)+'" y="'+y+'" width="'+(x(a)-x(0))+'" height="18" fill="'+BLUE+'"/><rect x="'+x(a)+'" y="'+y+'" width="'+(x(100)-x(a))+'" height="18" fill="'+RED+'"/>'+(a>12?text(x(a/2),y+13,p1.format(a)+' %',{anchor:'middle',fill:'#fff',size:10.5,weight:600}):'')+(r.pctB>12?text(x(a+r.pctB/2),y+13,p1.format(r.pctB)+' %',{anchor:'middle',fill:'#fff',size:10.5,weight:600}):'')+'</g>'});
-  return{content:c,w,h,label:o.aria||'Composición porcentual',legend:[[BLUE,o.a||'Hombres'],[RED,o.b||'Mujeres']]}}
+  rows.forEach((r,i)=>{const y=T+i*rowH+3,a=100-r.pctB,t=r.tip;c+='<g><title>'+esc(t)+'</title>'+text(L-8,y+13,clip(r.label,L-12),{anchor:'end',fill:/^Espa/.test(r.label)?SPAIN:INK,weight:/^Espa/.test(r.label)?800:400})+'<rect x="'+x(0)+'" y="'+y+'" width="'+(x(a)-x(0))+'" height="18" fill="'+BLUE+'"/><rect x="'+x(a)+'" y="'+y+'" width="'+(x(100)-x(a))+'" height="18" fill="#D69E2E"/>'+(a>12?text(x(a/2),y+13,p1.format(a)+' %',{anchor:'middle',fill:'#fff',size:10.5,weight:600}):'')+(r.pctB>12?text(x(a+r.pctB/2),y+13,p1.format(r.pctB)+' %',{anchor:'middle',fill:INK,size:10.5,weight:600}):'')+'</g>'});
+  return{content:c,w,h,label:o.aria||'Composición porcentual',legend:[[BLUE,o.a||'Hombres'],['#D69E2E',o.b||'Mujeres']]}}
 
 function heatmap(rows,cols,cell,o={}){
   const L=lab(rows,11,260),R=16,w=720,nC=cols.length,rotate=nC>7,cw=Math.max(rotate?44:78,Math.min(150,Math.floor((w-L-R)/nC))),pw=cw*nC,rowH=36,lines=cols.map(c=>{if(rotate)return[clip(c,120,10.5)];const m=Math.max(8,Math.floor(cw/6.2)),ws=String(c).split(' '),ls=[''];for(const t of ws){if((ls.at(-1)+' '+t).trim().length>m&&ls.at(-1))ls.push(t);else ls[ls.length-1]=(ls.at(-1)+' '+t).trim()}return ls.slice(0,3).map(s=>clip(s,cw-4,10.5))}),T=rotate?96:18+12*Math.max(...lines.map(l=>l.length))+8,h=T+rows.length*rowH+12,W=Math.max(w,L+pw+R);
@@ -98,5 +98,5 @@ function heatmap(rows,cols,cell,o={}){
   return{content:c,w:W,h,label:o.aria||'Mapa de calor'}}
 function mix(v){const a=[245,240,232],b=[139,11,31],k=Math.pow(v,.8);return'rgb('+a.map((x,i)=>Math.round(x+(b[i]-x)*k)).join(',')+')'}
 
-root.PenalCharts={niceScale,tickFmt,barH,lineChart,scatter,histogram,dotCI,stacked100,heatmap,PALETTE,esc};
+root.PenalCharts={SPAIN,niceScale,tickFmt,barH,lineChart,scatter,histogram,dotCI,stacked100,heatmap,PALETTE,esc};
 })(typeof window==='undefined'?globalThis:window);

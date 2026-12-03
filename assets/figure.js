@@ -20,7 +20,15 @@ function compose(ch,o={}){
   if(ch.legend&&ch.legend.length){let lx=M;for(const [c,t] of ch.legend){head+='<rect x="'+lx+'" y="'+(ly-9)+'" width="11" height="11" fill="'+c+'"/>'+T(lx+16,ly,t,{size:10.5,weight:700});lx+=34+String(t).length*6}ly+=14}
   const top=(ch.legend&&ch.legend.length?ly:y)+6,bodyH=ch.h;
   let foot='',fy=top+bodyH+10;
-  foot+='<line x1="'+M+'" x2="'+(W-M)+'" y1="'+fy+'" y2="'+fy+'" stroke="'+INK+'" stroke-width="1.5"/>';
+  const ks=(o.kpis||[]).filter(k=>k&&k[1]!==undefined&&k[1]!==null&&k[1]!=='—');
+  if(ks.length||o.reading){
+    foot+='<line x1="'+M+'" x2="'+(W-M)+'" y1="'+fy+'" y2="'+fy+'" stroke="'+INK+'" stroke-width="1.5"/>';
+    fy+=16;foot+=T(M,fy,'RESULTADOS CLAVE',{size:8.5,weight:800,fill:RED,ls:1.3});fy+=8;
+    if(ks.length){const n=Math.min(3,ks.length),gap=8,bw=(tw-gap*(n-1))/n;ks.slice(0,3).forEach((k,i)=>{const x=M+i*(bw+gap);foot+='<rect x="'+x.toFixed(1)+'" y="'+fy+'" width="'+bw.toFixed(1)+'" height="50" fill="'+CREAM+'"/><rect x="'+x.toFixed(1)+'" y="'+fy+'" width="'+bw.toFixed(1)+'" height="3" fill="'+(i===0?RED:'#3F4A5A')+'"/>'+T(x+10,fy+19,String(k[0]).toUpperCase().slice(0,Math.floor(bw/6.2)),{size:8,weight:800,op:.65,ls:.6})+T(x+10,fy+42,String(k[1]),{font:DISPLAY,size:26,ls:.3})});fy+=50}
+    if(o.reading){wrap(o.reading,tw,11.5,.5).slice(0,4).forEach(l=>{fy+=16;foot+=T(M,fy,l,{size:11.5})});fy+=6}
+    fy+=12;foot+='<line x1="'+M+'" x2="'+(W-M)+'" y1="'+fy+'" y2="'+fy+'" stroke="'+INK+'" stroke-opacity=".25"/>';fy-=0}
+  else fy+=0;
+  if(!(ks.length||o.reading))foot+='<line x1="'+M+'" x2="'+(W-M)+'" y1="'+fy+'" y2="'+fy+'" stroke="'+INK+'" stroke-width="1.5"/>';
   fy+=14;foot+=T(M,fy,'FICHA TÉCNICA',{size:8.5,weight:800,fill:RED,ls:1.3});
   for(const [k,v] of (o.ficha||[])){if(!v)continue;const lines=wrap(k+': '+v,tw,9.2,.5);lines.forEach((l,i)=>{fy+=12.4;if(i===0){const kk=k+': ';foot+='<text x="'+M+'" y="'+fy.toFixed(1)+'" font-family=\''+SANS+'\' font-size="9.2" fill="'+INK+'"><tspan font-weight="800">'+esc(kk)+'</tspan><tspan fill-opacity=".82">'+esc(l.slice(kk.length))+'</tspan></text>'}else foot+=T(M,fy,l,{size:9.2,op:.82})})}
   fy+=18;foot+='<line x1="'+M+'" x2="'+(W-M)+'" y1="'+(fy-11)+'" y2="'+(fy-11)+'" stroke="'+INK+'" stroke-opacity=".25"/>';

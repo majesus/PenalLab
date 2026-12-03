@@ -27,7 +27,7 @@
       <div class="panelhead"><span class="overline" style="color:var(--accent)">Configuración</span><button class="link" id="reset">Restablecer</button></div>
       <div id="assistControls" hidden>
         <div class="step"><span class="overline">Pregunta</span><label style="margin:0"><select id="asCase" aria-label="Pregunta del asistente"></select></label><p class="small" id="caseWhy"></p></div>
-        <div class="step"><span class="overline">Personalice el análisis</span><p class="small muted">Los controles siguientes ya vienen ajustados a la pregunta; cámbielos para curiosear.</p></div>
+        <div class="step"><span class="overline">Personalice el análisis</span><p class="small muted">Los controles siguientes ya vienen ajustados a la pregunta; modifíquelos para explorar otras combinaciones.</p></div>
       </div>
       <div id="yearControl"><label>Periodo</label><div class="yearpair"><select id="yearFrom" aria-label="Año inicial"></select><span>–</span><select id="yearTo" aria-label="Año final"></select></div></div>
       <div id="dimensions"></div>
@@ -45,7 +45,7 @@
       <button class="btn outline" id="showMethod">Guía de interpretación ↗</button>
     </aside>
     <section class="center">
-      <details class="panel d proposals" id="proposals" open><summary>Análisis propuestos · pulse uno para ejecutarlo</summary><p class="hint">Cada propuesta carga la tabla, el periodo y los filtros adecuados, aplica el contraste que corresponde y redacta el titular. Después puede modificar cualquier control.</p><div class="cases" id="cases"></div></details>
+      <details class="panel d proposals" id="proposals" open><summary>Análisis propuestos · pulse uno para ejecutarlo</summary><p class="hint">Cada propuesta carga la tabla, el periodo y los filtros adecuados, aplica el contraste que corresponde y redacta el titular. Después puede modificar cualquier control.</p><p class="hint" id="caseNone" hidden>Este ámbito no tiene análisis propuestos. Use los módulos del menú sobre la tabla elegida.</p><div class="cases" id="cases"></div></details>
       <div id="headline" class="headline" hidden></div>
       <div class="kpis" id="kpis"></div>
       <figure class="panel chartcard" id="chartCard">
