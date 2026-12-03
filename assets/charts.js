@@ -57,10 +57,29 @@ function histogram(bins,o={}){
   return{content:c,w,h,label:o.aria||'Histograma'}}
 
 function dotCI(rows,o={}){
-  const L=lab(rows.map(r=>r.label),11,250),R=104,T=34,B=14,w=720,rowH=34,h=T+rows.length*rowH+B,pw=w-L-R,sc=o.range?niceScale(o.range[0],o.range[1],5):niceScale(Math.min(...rows.map(r=>r.lo),...(o.ref!==undefined?[o.ref]:[])),Math.max(...rows.map(r=>r.hi),...(o.ref!==undefined?[o.ref]:[])),5),ft=tickFmt(sc.step),x=v=>L+(v-sc.lo)/(sc.hi-sc.lo)*pw;
-  let c=sc.ticks.map(t=>'<line x1="'+x(t)+'" x2="'+x(t)+'" y1="'+(T-8)+'" y2="'+(h-B)+'" stroke="'+GRID+'"/>'+text(x(t),T-14,ft(t),{anchor:'middle',size:10})).join('');
-  if(o.ref!==undefined)c+='<line x1="'+x(o.ref)+'" x2="'+x(o.ref)+'" y1="'+(T-8)+'" y2="'+(h-B)+'" stroke="'+MUTED+'" stroke-dasharray="4 4"/>'+text(x(o.ref),h-2,o.refLabel||'media global',{anchor:'middle',size:9.5});
-  rows.forEach((r,i)=>{const y=T+i*rowH+rowH/2-4;c+='<g><title>'+esc(r.tip)+'</title>'+text(L-8,y+4,clip(r.label,L-12),{anchor:'end',fill:INK})+'<line x1="'+x(r.lo)+'" x2="'+x(r.hi)+'" y1="'+y+'" y2="'+y+'" stroke="'+BLUE+'" stroke-width="2.4" stroke-linecap="round"/><line x1="'+x(r.lo)+'" x2="'+x(r.lo)+'" y1="'+(y-5)+'" y2="'+(y+5)+'" stroke="'+BLUE+'" stroke-width="1.6"/><line x1="'+x(r.hi)+'" x2="'+x(r.hi)+'" y1="'+(y-5)+'" y2="'+(y+5)+'" stroke="'+BLUE+'" stroke-width="1.6"/><circle cx="'+x(r.m)+'" cy="'+y+'" r="5.2" fill="'+RED+'" stroke="#fff" stroke-width="1.4"/>'+text(w-R+10,y+4,nf.format(r.m),{fill:INK,weight:700})+text(w-R+10+wtxt(nf.format(r.m),11)+8,y+4,'n = '+r.n,{size:10})+'</g>'});
+  const L=lab(rows.map(r=>r.label),11,250),R=118,T=34,B=18,w=720,rowH=34,h=T+rows.length*rowH+B,pw=w-L-R,log=!!o.log;
+  const lo0=Math.min(...rows.map(r=>r.lo),...(o.ref!==undefined?[o.ref]:[])),hi0=Math.max(...rows.map(r=>r.hi),...(o.ref!==undefined?[o.ref]:[]));
+  let sc,ticks,x,ft;
+  if(log){
+    const cand=[.1,.125,.2,.25,.5,1,2,4,5,8,10,16,20,32,50,64,100,200,500,1000],mn=o.range?o.range[0]:lo0,mx=o.range?o.range[1]:hi0;
+    let a=cand.filter(t=>t<=mn).pop()??cand[0],z=cand.find(t=>t>=mx)??cand.at(-1);
+    ticks=cand.filter(t=>t>=a&&t<=z);if(ticks.length>8)ticks=ticks.filter((t,i)=>i%2===0||t===1);
+    const la=Math.log(a),lz=Math.log(z);x=v=>L+(Math.log(Math.min(z,Math.max(a,v)))-la)/(lz-la)*pw;ft=t=>nf.format(t);sc={lo:a,hi:z};
+  }else{
+    sc=o.range?niceScale(o.range[0],o.range[1],5):niceScale(lo0,hi0,5);ticks=sc.ticks;const f0=tickFmt(sc.step);ft=f0;x=v=>L+(Math.min(sc.hi,Math.max(sc.lo,v))-sc.lo)/(sc.hi-sc.lo)*pw;
+  }
+  const clipL=v=>v<sc.lo,clipR=v=>v>sc.hi;
+  let c='';
+  rows.forEach((r,i)=>{if(i%2===0)c+='<rect x="'+(L-6).toFixed(1)+'" y="'+(T+i*rowH-4)+'" width="'+(w-L+6)+'" height="'+rowH+'" fill="#f1f4f4" opacity=".7"/>'});
+  c+=ticks.map(t=>'<line x1="'+x(t).toFixed(1)+'" x2="'+x(t).toFixed(1)+'" y1="'+(T-8)+'" y2="'+(h-B)+'" stroke="'+GRID+'"/>'+text(x(t),T-14,ft(t),{anchor:'middle',size:10})).join('');
+  if(o.ref!==undefined)c+='<line x1="'+x(o.ref)+'" x2="'+x(o.ref)+'" y1="'+(T-8)+'" y2="'+(h-B)+'" stroke="'+MUTED+'" stroke-dasharray="4 4"/>'+text(x(o.ref),h-4,o.refLabel||'media global',{anchor:'middle',size:9.5});
+  rows.forEach((r,i)=>{const y=T+i*rowH+rowH/2-4,col=r.pooled?INK:BLUE,xl=x(r.lo),xh=x(r.hi),xm=x(r.m);
+    if(r.pooled&&i>0)c+='<line x1="'+(L-6)+'" x2="'+w+'" y1="'+(T+i*rowH-4)+'" y2="'+(T+i*rowH-4)+'" stroke="'+INK+'" stroke-width="1"/>';
+    c+='<g><title>'+esc(r.tip)+'</title>'+text(L-12,y+4,clip(r.label,L-16),{anchor:'end',fill:INK,weight:r.pooled?700:400})+'<line x1="'+xl+'" x2="'+xh+'" y1="'+y+'" y2="'+y+'" stroke="'+col+'" stroke-width="2.4" stroke-linecap="round"/>'
+      +(clipL(r.lo)?'<path d="M'+(xl+6)+' '+(y-5)+' L'+xl+' '+y+' L'+(xl+6)+' '+(y+5)+'" fill="none" stroke="'+col+'" stroke-width="1.6"/>':'<line x1="'+xl+'" x2="'+xl+'" y1="'+(y-5)+'" y2="'+(y+5)+'" stroke="'+col+'" stroke-width="1.6"/>')
+      +(clipR(r.hi)?'<path d="M'+(xh-6)+' '+(y-5)+' L'+xh+' '+y+' L'+(xh-6)+' '+(y+5)+'" fill="none" stroke="'+col+'" stroke-width="1.6"/>':'<line x1="'+xh+'" x2="'+xh+'" y1="'+(y-5)+'" y2="'+(y+5)+'" stroke="'+col+'" stroke-width="1.6"/>')
+      +(r.pooled?'<path d="M'+xm+' '+(y-7)+' L'+(xm+7)+' '+y+' L'+xm+' '+(y+7)+' L'+(xm-7)+' '+y+' Z" fill="'+INK+'" stroke="#fff" stroke-width="1.4"/>':'<circle cx="'+xm+'" cy="'+y+'" r="5.2" fill="'+RED+'" stroke="#fff" stroke-width="1.4"/>')
+      +text(w-R+14,y+4,nf.format(r.m),{fill:INK,weight:700})+(r.n!==undefined?text(w-R+14+wtxt(nf.format(r.m),11)+8,y+4,(o.nLabel||'n = ')+r.n,{size:10}):'')+'</g>'});
   return{content:c,w,h,label:o.aria||'Medias con intervalo de confianza'}}
 
 const p1=new Intl.NumberFormat('es-ES',{minimumFractionDigits:1,maximumFractionDigits:1});
