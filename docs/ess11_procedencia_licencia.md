@@ -21,8 +21,20 @@ Los archivos de `data/raw/ess/`, `data/processed/ess11_es.csv` y las filas del c
 
 El ESS ERIC recomienda no alojar los conjuntos de datos en sitios externos y enlazar al portal de datos. Mantener o retirar esta copia es una decisión pendiente del autor.
 
+## Condiciones verificadas en la página de aviso legal del ESS (3 de diciembre de 2026)
+
+El autor facilitó el texto de https://europeansocialsurvey.org/contact/disclaimer (no accesible desde el entorno de auditoría). Contenido relevante:
+
+- Los **datos** del ESS están bajo CC BY-NC-SA 4.0 y la **documentación** bajo CC BY-SA 4.0. «Uso comercial» se define por la naturaleza de la actividad, no por el sector de quien la realiza.
+- Condiciones: citar correctamente al ESS ERIC, **dejar claro que los datos se descargan gratis del ESS Data Portal** (https://ess-search.nsd.no/, https://europeansocialsurvey.org/data) y no dar la impresión de vínculo o aval del ESS ERIC. El material transformado debe cumplir las mismas condiciones.
+- El ESS ERIC **recomienda no alojar los datos en sitios externos**; si se alojan, debe indicarse la **versión** y, si se modifican, citar «Adapted from ESS Round X, version number X».
+- Edición vigente del archivo integrado de la ronda 11: 4.1. El subconjunto de `mediaESS` coincide con la **edición 3.0** del archivo integrado (producida el 2 de junio de 2025), tal como se distribuye en ESS11 Multilevel Data, edición 1.2 (véase `docs/ess11_cotejo_archivo_oficial.md`). La fórmula queda: «Adapted from ESS Round 11, version 3.0».
+- El diccionario de variables puede incorporar etiquetas de la documentación del ESS (CC BY-SA 4.0): conviene tratarlo como obra derivada con esa licencia.
+
 ## Cita
 
-European Social Survey European Research Infrastructure (ESS ERIC) (2026). *ESS round 11 - 2023. Social inequalities in health, Gender in contemporary Europe*. Sikt - Norwegian Agency for Shared Services in Education and Research. https://doi.org/10.21338/ess11-2023.
+European Social Survey European Research Infrastructure (ESS ERIC) (2025). *ESS round 11 - 2023. Social inequalities in health, Gender in contemporary Europe*. Sikt - Norwegian Agency for Shared Services in Education and Research. https://doi.org/10.21338/ess11-2023.
 
-Datos adaptados: «Adapted from ESS Round 11». El ESS ERIC y Sikt no son responsables del análisis ni de la interpretación que se haga aquí.
+Cita de los datos (según la página del ESS): European Social Survey European Research Infrastructure (ESS ERIC) (2025). *ESS11 - integrated file, edition 4.1* [Data set]. Sikt - Norwegian Agency for Shared Services in Education and Research. https://doi.org/10.21338/ess11e04_1.
+
+Datos adaptados: «Adapted from ESS Round 11, version 3.0». El ESS ERIC y Sikt no son responsables del análisis ni de la interpretación que se haga aquí.

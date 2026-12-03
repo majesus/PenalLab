@@ -59,6 +59,8 @@ PenalLab2/
 
 El informe de la auditoría metodológica de diciembre de 2026 está en [AUDITORIA_2026-12.md](docs/AUDITORIA_2026-12.md).
 
+Las fichas de cada fuente (identificación, verificación, riesgos y procedimiento de actualización) están en [FICHAS_FUENTES.md](docs/FICHAS_FUENTES.md).
+
 Consulta primero [ampliacion_v2.md](docs/ampliacion_v2.md) y [inventario_fuentes.csv](docs/inventario_fuentes.csv). Se conserva la documentación de la edición 1 en `docs/README_v1.md`, `docs/metodologia.md` y `docs/fuentes.json`.
 
 Para reconstruir la edición desde los originales incluidos:
@@ -94,5 +96,5 @@ El repositorio combina tres regímenes, uno por componente:
 | Datos del European Social Survey, ronda 11 | CC BY-NC-SA 4.0 (uso no comercial, atribución y compartir igual), véase [data/AVISO_LICENCIAS_DATOS.md](data/AVISO_LICENCIAS_DATOS.md) y [docs/ess11_procedencia_licencia.md](docs/ess11_procedencia_licencia.md) |
 | Resto de datos | Condiciones de reutilización de cada organismo; véase `docs/inventario_fuentes.csv` |
 
-La licencia MIT del código no extiende sus permisos a los datos del ESS: quien reutilice el repositorio completo, o el catálogo `catalog.js` que los incrusta, debe respetar el uso no comercial. Los términos vigentes del ESS siguen pendientes de confirmación en su portal.
+La licencia MIT del código no extiende sus permisos a los datos del ESS: quien reutilice el repositorio completo, o el catálogo `catalog.js` que los incrusta, debe respetar el uso no comercial. Términos del ESS contrastados con su aviso legal (3 de diciembre de 2026); los datos se descargan gratis del [ESS Data Portal](https://ess-search.nsd.no/) y este proyecto no está vinculado al ESS ERIC.
 
