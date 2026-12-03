@@ -24,7 +24,7 @@ for filename,url in sources.items():
         try:
             with urllib.request.urlopen(url,timeout=60) as response,temp.open('wb') as f:shutil.copyfileobj(response,f)
             if filename.endswith('.json'):
-                data=json.loads(temp.read_text())
+                data=json.loads(temp.read_text(encoding='utf-8'))
                 if data.get('class')!='dataset' or not data.get('value'):raise ValueError('JSON-stat inválido o sin observaciones')
             elif not zipfile.is_zipfile(temp):raise ValueError('XLSX inválido')
             if path.exists():

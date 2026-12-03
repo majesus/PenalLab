@@ -16,7 +16,7 @@ FR='https://www.justice.gouv.fr/sites/default/files/2026-03/series_statistiques_
 def pct(n,d):return 100*n/d if n is not None and d not in (0,None) else None
 def rate(n,d):return 100000*n/d if n is not None and d not in (0,None) else None
 def jsds(name):
-    obj=json.loads((RAW/(name+'.json')).read_text())
+    obj=json.loads((RAW/(name+'.json')).read_text(encoding='utf-8'))
     dims=obj['id']; cats=[]
     for d in dims:
         idx=obj['dimension'][d]['category']['index']

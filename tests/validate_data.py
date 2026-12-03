@@ -1,6 +1,6 @@
 import json, csv, pathlib, math
 root=pathlib.Path(__file__).resolve().parents[1]
-sets=json.loads((root/'data/processed/catalog.json').read_text())
+sets=json.loads((root/'data/processed/catalog.json').read_text(encoding='utf-8'))
 byid={s['id']:s for s in sets}
 assert len(byid)==len(sets)==38
 assert len({r['pais'] for r in byid['eu_panel']['rows']})==41

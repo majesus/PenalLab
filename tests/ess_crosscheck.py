@@ -6,7 +6,7 @@ from scipy import stats
 from statsmodels.stats.oneway import anova_oneway
 root = pathlib.Path(__file__).resolve().parents[1]
 js = json.loads(subprocess.check_output(['node', str(root / 'tests/ess_dump.js')]))
-df = pd.read_csv(root / 'data/raw/ess/ess11_es.csv', na_values=['NA'])
+df = pd.read_csv(root / 'data/raw/ess/ess11_es.csv', na_values=['NA'], encoding='utf-8')
 worst = 0.0
 def chk(name, a, b, tol=1e-8):
     global worst

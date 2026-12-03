@@ -3,3 +3,8 @@
 [hidden]{display:none!important}
 @media(max-width:1150px){.layout{grid-template-columns:235px minmax(0,1fr)}.results{grid-column:2}.center{grid-column:2;grid-row:1}.controls{grid-row:1 / 3}.datasetbar{flex-wrap:wrap}.datasetlabel{max-width:none}.actions{margin-left:auto}}
 @media(max-width:740px){.wrap{padding:12px}.status{display:none}.layout{display:flex;flex-direction:column}.layout>*{width:100%}.datasetbar{display:block}.datasetlabel{min-width:0}.datainfo{margin:10px 0}.actions{margin:0}.intro{padding:17px 0}.tabs button{padding:8px}.kpi b{font-size:22px}footer{flex-direction:column;gap:5px}.controls label{margin-top:8px}.controls select[multiple]{max-height:100px}}
+#assistControls .step{border-top:1px solid #e4e9eb;padding-top:10px;margin-top:10px;display:grid;gap:6px}
+#assistControls .step:first-child{border-top:0;padding-top:0;margin-top:0}
+#assistControls .step p{margin:0}
+.empty p{margin:0 0 12px}
+.emptyacts{display:flex;gap:8px;flex-wrap:wrap}
