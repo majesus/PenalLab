@@ -52,14 +52,14 @@ Se incorpora el conjunto `ess11_es` (1.844 personas) desde `majesus/mediaESS` y 
 |---|---|---|
 | E0 | Motor de inferencia propio (t de Welch, ANOVA con Welch y pares de Bonferroni, χ² con p, r de Pearson con IC de Fisher). | 18 análisis sobre datos reales del ESS coinciden con SciPy 1.18 y statsmodels 0.15 con tolerancia relativa 10⁻⁸ (`tests/ess_crosscheck.py`); además, valores de referencia de SciPy en `tests/stats.test.js`. |
 | E0b | Corrección de un supuesto falso: SciPy no implementa la V de Cramér corregida de Bergsma (su `correction` es Yates). | La V corregida se contrasta con una reimplementación independiente de la fórmula original. |
-| E1 | El CSV coincide con su diccionario. | n válidos y perdidos de las 37 variables, rangos, niveles y coherencia de `edad_t` con `edad`: sin discrepancias (`validate_data.py`). |
+| E1 | **Resuelta en lo esencial (3 de diciembre de 2026):** el subconjunto coincide con el archivo oficial. | Distribuciones exactas de las 37 variables frente a ESS11 Multilevel Data, edición 1.2 (datos individuales en edición 3.0); 1.844 casos. Hallazgos: nombres de origen incorrectos en el diccionario (`impadv` no existe; es `ipadvnta`) y ausencia de pesos oficiales. Sin comprobar: índices `v_*`, identidad registro a registro, edición 4.1. Ver `docs/ess11_cotejo_archivo_oficial.md`. |
 | E2 | **Resuelta (3 de diciembre de 2026):** `likrisk` declara 0–6 y 599 de 1.843 respuestas válidas (32,5 %) son 0. | El ESS11 Data Protocol, edición 1.5 (octubre de 2023, sec. F, módulo «Gender in contemporary Europe», ítem E2) define `likrisk` como «I like to take risks, to what extent», de 0 («Not at all») a 6 («Completely»), con 7, 8 y 9 como valores perdidos. El rango del diccionario coincide y el 0 es una categoría sustantiva, no un artefacto. No es la variable `ipadvnt` de los valores de Schwartz: en el propio archivo `likrisk` correlaciona 0,57 con `i_adv`. Pendiente solo cotejar la distribución con el archivo integrado oficial. |
 | E3 | Sin pesos ni variables de diseño: los p asumen muestreo aleatorio simple. | Advertencia fija en la interfaz y en la documentación. |
 | E4 | Licencia CC BY-NC-SA 4.0 de los datos del ESS; el ESS ERIC recomienda no alojarlos externamente. | PenalLab no tiene licencia propia; decisión del autor. |
 
 ## Dudas que permanecen abiertas
 
-D6 (cotejo manual de las transcripciones con los originales), E1 (cotejo del subconjunto ESS con el archivo oficial), E2 (solo el cotejo de la distribución de `likrisk` con el archivo integrado; su escala 0–6 queda confirmada por el Data Protocol) y E4 (licencia y redistribución de los datos del ESS).
+D6 (cotejo manual de las transcripciones con los originales), E1 (solo los índices `v_*` y la identidad registro a registro), E2 (solo el cotejo de la distribución de `likrisk` con el archivo integrado; su escala 0–6 queda confirmada por el Data Protocol) y E4 (licencia y redistribución de los datos del ESS).
 
 ## Cuarta ronda: interfaz, gráficos y análisis (3 de diciembre de 2026)
 
