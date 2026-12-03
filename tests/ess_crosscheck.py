@@ -40,4 +40,20 @@ for r in js['chi']:
 for r in js['pearson']:
     g = df[[r['x'], r['y']]].dropna(); pr = stats.pearsonr(g[r['x']], g[r['y']]); ci = pr.confidence_interval(0.95)
     chk('r', r['r'], pr.statistic); chk('p', r['p'], pr.pvalue, 1e-7); chk('ci lo', r['ci'][0], ci.low, 1e-7); chk('ci hi', r['ci'][1], ci.high, 1e-7); assert r['n'] == len(g)
-print('Contraste con SciPy/statsmodels superado: %d welch, %d ANOVA, %d chi², %d Pearson.' % tuple(len(js[k]) for k in ('welch', 'anova', 'chi', 'pearson')))
+for r in js['binom']:
+    b = stats.binomtest(r['k'], r['n'], r['p0']); ci = b.proportion_ci(method='exact'); w = b.proportion_ci(method='wilson')
+    chk('binom p', r['p'], b.pvalue); chk('CP lo', r['ci'][0], ci.low); chk('CP hi', r['ci'][1], ci.high); chk('Wilson lo', r['wilson'][0], w.low, 1e-7); chk('Wilson hi', r['wilson'][1], w.high, 1e-7)
+from statsmodels.stats.proportion import confint_proportions_2indep, test_proportions_2indep
+for r in js['pdiff']:
+    lo, hi = confint_proportions_2indep(r['k1'], r['n1'], r['k2'], r['n2'], method='newcomb'); chk('Newcombe lo', r['ci'][0], lo, 1e-7); chk('Newcombe hi', r['ci'][1], hi, 1e-7)
+    t = test_proportions_2indep(r['k1'], r['n1'], r['k2'], r['n2'], method='wald', value=0, return_results=True)  # referencia de z con varianza conjunta
+    z = (r['p1'] - r['p2']) / math.sqrt(((r['k1'] + r['k2']) / (r['n1'] + r['n2'])) * (1 - (r['k1'] + r['k2']) / (r['n1'] + r['n2'])) * (1 / r['n1'] + 1 / r['n2'])); chk('z dos proporciones', r['z'], z); chk('p z', r['p'], 2 * stats.norm.sf(abs(z)))
+from statsmodels.stats.multicomp import pairwise_tukeyhsd
+for r in js['tukey']:
+    g = df[[r['x'], r['y']]].dropna(); t = pairwise_tukeyhsd(g[r['y']].values, g[r['x']].values, alpha=0.05)
+    res = {(a, b): (p, lo, hi) for a, b, p, lo, hi in zip(t.groupsunique[[int(i) for i in t._multicomp.pairindices[0]]], t.groupsunique[[int(i) for i in t._multicomp.pairindices[1]]], t.pvalues, t.confint[:, 0], t.confint[:, 1])}
+    for q in r['pairs']:
+        p_, lo, hi = res[(q['a'], q['b'])]
+        # statsmodels da la diferencia segundo-primero: se invierte el signo del IC
+        chk('Tukey p', q['pTukey'], p_, 1e-5); chk('Tukey ci lo', q['ciTukey'][0], -hi, 1e-5); chk('Tukey ci hi', q['ciTukey'][1], -lo, 1e-5)
+print('Contraste con SciPy/statsmodels superado: %d welch, %d ANOVA, %d chi², %d Pearson, %d binomial, %d Tukey, %d diferencia de proporciones.' % tuple(len(js[k]) for k in ('welch', 'anova', 'chi', 'pearson', 'binom', 'tukey', 'pdiff')))

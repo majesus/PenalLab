@@ -22,5 +22,26 @@ function pairwiseBonferroni(groups,labels){const a=anova1(groups);if(!a)return n
 function pearsonTest(pairs){const f=regress(pairs),n=f.n;if(n<3||f.r===null)return{...f,t:null,df:n-2,p:null,ci:null};const r=f.r,t=r*Math.sqrt((n-2)/(1-r*r)),z=Math.atanh(r),se=1/Math.sqrt(n-3);return{...f,t,df:n-2,p:Math.abs(r)===1?0:ptTwo(t,n-2),ci:[Math.tanh(z-1.959963984540054*se),Math.tanh(z+1.959963984540054*se)]}}
 /* CSV numbers. 'es' (separador ';', convención es-ES/INE/write.csv2): punto de millares y coma decimal. 'en': punto decimal. */
 function parseNumber(v,locale){let t=String(v??'').trim().replace(/\u00a0| /g,'');if(locale==='es'){if(/^[-+]?\d{1,3}(\.\d{3})+(,\d+)?$/.test(t))t=t.replace(/\./g,'');t=t.replace(',','.');}return t===''?NaN:Number(t)}
-root.PenalStats={finite,mean,quantile,describe,regress,chiSquare,parseNumber,ibeta,ptTwo,pfUpper,tCritical,welch,anova1,pairwiseBonferroni,pearsonTest};
+
+/* ---- Proporciones y comparaciones múltiples ---- */
+function erfc(x){const z=Math.abs(x);let r;if(z<3){let t=z,sum=z;const z2=z*z;for(let i=1;i<200;i++){t*=-z2/i;const d=t/(2*i+1);sum+=d;if(Math.abs(d)<1e-17*Math.abs(sum))break}r=1-2/Math.sqrt(Math.PI)*sum}else{let f=0;for(let k=60;k>=1;k--)f=k/2/(z+f);r=Math.exp(-z*z)/Math.sqrt(Math.PI)/(z+f)}return x>=0?r:2-r}
+const pnorm=x=>.5*erfc(-x/Math.SQRT2);
+function betaInv(p,a,b){let lo=0,hi=1;for(let i=0;i<200;i++){const m=(lo+hi)/2;if(ibeta(m,a,b)<p)lo=m;else hi=m}return(lo+hi)/2}
+function logChoose(n,k){return logGamma(n+1)-logGamma(k+1)-logGamma(n-k+1)}
+function dbinom(k,n,p){if(p<=0)return k===0?1:0;if(p>=1)return k===n?1:0;return Math.exp(logChoose(n,k)+k*Math.log(p)+(n-k)*Math.log(1-p))}
+function normQuantile(p){let lo=-10,hi=10;for(let i=0;i<200;i++){const m=(lo+hi)/2;if(pnorm(m)<p)lo=m;else hi=m}return(lo+hi)/2}
+function clopperPearson(k,n,conf=.95){const a=1-conf;return[k===0?0:betaInv(a/2,k,n-k+1),k===n?1:betaInv(1-a/2,k+1,n-k)]}
+function wilson(k,n,conf=.95){const z=normQuantile(1-(1-conf)/2),ph=k/n,d=1+z*z/n,c=ph+z*z/(2*n),h=z*Math.sqrt(ph*(1-ph)/n+z*z/(4*n*n));return[(c-h)/d,(c+h)/d]}
+/* Prueba binomial exacta bilateral (método de R: suma de probabilidades <= la observada, tolerancia relativa 1e-7) con IC de Clopper-Pearson. */
+function binomTest(k,n,p0=.5){if(!(n>0)||k<0||k>n||!(p0>0&&p0<1))return null;const d=dbinom(k,n,p0),tol=d*(1+1e-7);let p=0;for(let i=0;i<=n;i++){const x=dbinom(i,n,p0);if(x<=tol)p+=x}return{k,n,est:k/n,p0,p:Math.min(1,p),ci:clopperPearson(k,n),wilson:wilson(k,n)}}
+/* Diferencia de dos proporciones independientes: IC de Newcombe (1998, método 10, Wilson), z de dos proporciones con varianza conjunta. */
+function propDiff(k1,n1,k2,n2,conf=.95){if(!(n1>0&&n2>0))return null;const p1=k1/n1,p2=k2/n2,[l1,u1]=wilson(k1,n1,conf),[l2,u2]=wilson(k2,n2,conf),pp=(k1+k2)/(n1+n2),se=Math.sqrt(pp*(1-pp)*(1/n1+1/n2)),zs=se>0?(p1-p2)/se:null;return{p1,p2,diff:p1-p2,ci:[p1-p2-Math.sqrt((p1-l1)**2+(u2-p2)**2),p1-p2+Math.sqrt((u1-p1)**2+(p2-l2)**2)],z:zs,p:zs===null?null:erfc(Math.abs(zs)/Math.SQRT2)}}
+/* Rango studentizado: CDF por cuadratura de Gauss-Legendre doble (verificada frente a SciPy en tests). */
+const GL=(()=>{const n=48,x=[],w=[];for(let i=0;i<n;i++){let z=Math.cos(Math.PI*(i+.75)/(n+.5)),pp;for(let it=0;it<100;it++){let p1=1,p2=0;for(let j=1;j<=n;j++){const p3=p2;p2=p1;p1=((2*j-1)*z*p2-(j-1)*p3)/j}pp=n*(z*p1-p2)/(z*z-1);const z1=z;z=z1-p1/pp;if(Math.abs(z-z1)<1e-15)break}x.push(z);w.push(2/((1-z*z)*pp*pp))}return{x,w}})();
+function gl(f,a,b,parts){let s=0;const h=(b-a)/parts;for(let q=0;q<parts;q++){const c=a+h*(q+.5);for(let i=0;i<GL.x.length;i++)s+=GL.w[i]*f(c+h/2*GL.x[i])*h/2}return s}
+function ptukey(q,k,df){if(!(q>0))return 0;const W=w=>k*gl(z=>Math.exp(-z*z/2)/Math.sqrt(2*Math.PI)*Math.pow(Math.max(0,pnorm(z)-pnorm(z-w)),k-1),-9,9,6),lc=df/2*Math.log(df/2)-logGamma(df/2)+Math.log(2),top=Math.min(1+12/Math.sqrt(2*df)+(df<10?4:0),8);return Math.min(1,gl(s=>Math.exp(lc+(df-1)*Math.log(s)-df*s*s/2)*W(q*s),1e-12,top,10))}
+function qtukey(p,k,df){let lo=0,hi=1;while(ptukey(hi,k,df)<p&&hi<1e3)hi*=2;for(let i=0;i<50;i++){const m=(lo+hi)/2;if(ptukey(m,k,df)<p)lo=m;else hi=m}return(lo+hi)/2}
+/* Comparaciones por pares con varianza conjunta: Tukey HSD (Tukey-Kramer) y Bonferroni, ambas con IC 95 % simultáneo. */
+function pairwiseAll(groups,labels){const a=anova1(groups);if(!a)return null;const m=a.k*(a.k-1)/2,qc=qtukey(.95,a.k,a.df2),tb=tCritical(a.df2,1-.05/m),out=[];for(let i=0;i<a.k;i++)for(let j=i+1;j<a.k;j++){const se=Math.sqrt(a.msw*(1/a.n[i]+1/a.n[j])),diff=a.means[i]-a.means[j],t=diff/se;out.push({a:labels[i],b:labels[j],na:a.n[i],nb:a.n[j],diff,se,t,pBonf:Math.min(1,ptTwo(t,a.df2)*m),ciBonf:[diff-tb*se,diff+tb*se],pTukey:Math.min(1,Math.max(0,1-ptukey(Math.abs(t)*Math.SQRT2,a.k,a.df2))),ciTukey:[diff-qc/Math.SQRT2*se,diff+qc/Math.SQRT2*se]})}return out}
+root.PenalStats={binomTest,clopperPearson,wilson,propDiff,pnorm,ptukey,qtukey,pairwiseAll,finite,mean,quantile,describe,regress,chiSquare,parseNumber,ibeta,ptTwo,pfUpper,tCritical,welch,anova1,pairwiseBonferroni,pearsonTest};
 })(typeof window==='undefined'?globalThis:window);

@@ -23,6 +23,6 @@ El ESS ERIC recomienda no alojar los conjuntos de datos en sitios externos y enl
 
 ## Cita
 
-European Social Survey European Research Infrastructure (ESS ERIC) (2025). *ESS round 11 – 2023* [Data set]. Sikt – Norwegian Agency for Shared Services in Education and Research. https://doi.org/10.21338/ess11-2023 (edición del archivo integrado por confirmar).
+European Social Survey European Research Infrastructure (ESS ERIC) (2026). *ESS round 11 - 2023. Social inequalities in health, Gender in contemporary Europe*. Sikt - Norwegian Agency for Shared Services in Education and Research. https://doi.org/10.21338/ess11-2023.
 
 Datos adaptados: «Adapted from ESS Round 11». El ESS ERIC y Sikt no son responsables del análisis ni de la interpretación que se haga aquí.

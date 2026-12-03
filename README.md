@@ -30,16 +30,16 @@ No se necesita instalar servidor, R, Python ni bibliotecas para usar la aplicaci
 - **Descriptivo**: media, mediana, cuartiles, desviación típica y rangos de las celdas seleccionadas.
 - **Evolución**: pendientes y R² en una única serie, variaciones y comparación visual de hasta ocho grupos. En series mensuales, la pendiente es por mes.
 - **Correlación / regresión**: Pearson, R², pendiente e intercepto con casos completos.
-- **Sexo × categoría**: χ², V de Cramér, V corregida (Bergsma, 2013) y frecuencias esperadas pequeñas. No se ofrece p-valor: son poblaciones administrativas completas, sin modelo de muestreo.
+- **Composición por sexo** (antes «Sexo × categoría»): χ², V de Cramér, V corregida (Bergsma, 2013) y frecuencias esperadas pequeñas. No se ofrece p-valor: son poblaciones administrativas completas, sin modelo de muestreo.
 - **Cruce categórico**: tablas conjuntas certificadas, transposición, recuentos, porcentajes por fila y columna, χ², V y V corregida. Exige un corte temporal y celdas disjuntas completas. No rellena ausentes como cero.
 
-- **Inferencia (encuesta)**: solo para el conjunto ESS. t de Welch, ANOVA (con F de Welch y pares de Bonferroni), χ² y r de Pearson, con p, tamaño del efecto e intervalos. Supone muestreo aleatorio simple, sin pesos ni diseño; véase [docs/ess11.md](docs/ess11.md).
+- **Inferencia (encuesta)**: solo para el conjunto ESS. prueba binomial exacta (IC de Clopper–Pearson), diferencia de proporciones (IC de Newcombe), t de Welch, ANOVA (con F de Welch y pares de Tukey–Kramer y Bonferroni en un modal), χ² y r de Pearson; solo se ofrecen variables que admiten cada contraste, con p, tamaño del efecto e intervalos. Supone muestreo aleatorio simple, sin pesos ni diseño; véase [docs/ess11.md](docs/ess11.md).
 
 ## Ejemplos académicos
 
 1. **Delitos × nacionalidad (INE):** selecciona el conjunto de 13 categorías principales, 2025 y Cruce categórico. Transpone variables y compara composiciones por fila o columna. La unidad son infracciones, no condenados ni presos.
 2. **Nacionalidad × situación procesal:** elige Inglaterra y Gales, corte 2026–09, Cruce categórico.
-3. **Nacionalidad concreta × sexo:** elige España histórico ampliado, 2025, Sexo × categoría. Selecciona solo nacionalidades de interés.
+3. **Nacionalidad concreta × sexo:** elige España histórico ampliado, 2025, Composición por sexo. Selecciona solo nacionalidades de interés.
 4. **Tendencia mensual:** elige Francia serie mensual, Evolución, detenidos.
 5. **Auditoría de fuente:** en Fiscalía vs Anuario grafica diferencia total o diferencia extranjeros. No mezcles las dos fuentes como observaciones independientes.
 

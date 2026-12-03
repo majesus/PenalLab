@@ -11,10 +11,10 @@
   <header class="mast"><div class="brand">PL.</div><div><div class="brandtext">ESTADÍSTICA SOCIAL / INVESTIGACIÓN</div><div class="muted small">PenalLab · laboratorio de datos penitenciarios</div></div><div class="status"><i></i> EDICIÓN 2026 · DATOS OFICIALES</div></header>
   <div class="intro"><div class="eyebrow">01 / LABORATORIO ESTADÍSTICO</div><h1>Población penitenciaria<span>.</span></h1><p>Explora las diferencias y la evolución de la población privada de libertad. Selecciona fuentes, variables y periodos; compara cifras, calcula asociaciones y reproduce los resultados en R.</p></div>
   <nav class="tabs" aria-label="Módulo de análisis">
-    <button class="active" data-mode="descriptivo">01 · Descriptivo</button><button data-mode="temporal">02 · Evolución</button><button data-mode="asociacion">03 · Correlación / regresión</button><button data-mode="contraste">04 · Sexo × categoría</button><button data-mode="cruce">05 · Cruce categórico</button><button data-mode="inferencia">06 · Inferencia (encuesta)</button><button data-mode="fuentes">07 · Fuentes y método</button>
+    <button class="active" data-mode="descriptivo">01 · Descriptivo</button><button data-mode="temporal">02 · Evolución</button><button data-mode="asociacion">03 · Correlación / regresión</button><button data-mode="contraste">04 · Composición por sexo</button><button data-mode="cruce">05 · Cruce categórico</button><button data-mode="inferencia">06 · Inferencia (encuesta)</button><button data-mode="fuentes">07 · Fuentes y método</button>
   </nav>
   <section class="datasetbar">
-    <label class="datasetlabel"><span class="overline">CONJUNTO DE DATOS</span><select id="dataset"></select></label>
+    <label class="datasetlabel terr"><span class="overline">ÁMBITO</span><select id="territory"></select></label><label class="datasetlabel"><span class="overline">TABLA</span><select id="dataset"></select></label>
     <div class="datainfo"><span id="datasetDesc"></span><a id="sourceLink" target="_blank" rel="noopener">Fuente oficial ↗</a></div>
     <div class="actions"><label class="btn" for="importFile">Importar CSV</label><input id="importFile" type="file" accept=".csv,.tsv,.txt" hidden><button class="btn primary" id="export">Exportar selección ↓</button></div>
   </section>
@@ -27,7 +27,7 @@
       <label id="xLabel">Variable explicativa (X)<select id="xmetric"></select></label>
       <label id="groupLabel">Desglosar por<select id="group"></select></label>
       <label id="sortLabel">Orden visual<select id="sort"><option value="desc">Mayor a menor</option><option value="asc">Menor a mayor</option><option value="original">Orden original</option></select></label>
-      <div id="inferControls" hidden><label>Variable X<select id="infX"></select></label><label>Variable Y<select id="infY"></select></label></div>
+      <div id="inferControls" hidden><label>Variable X<select id="infX"></select></label><label>Variable Y<select id="infY"></select></label><div id="binomControls" hidden><label>Categoría de interés<select id="binomLevel"></select></label><label>Proporción de referencia p₀<input id="binomP0" type="number" min="0.01" max="0.99" step="0.01" value="0.5"></label></div><p class="small muted">Solo se ofrecen variables que admiten contrastes: categóricas con 2–12 categorías y numéricas con al menos 3 valores distintos. El análisis se elige según el tipo de variables.</p></div>
       <div id="crossControls" hidden><label>Filas de la tabla<select id="crossRows"></select></label><label>Mostrar en gráfico<select id="crossScale"><option value="count">Frecuencias absolutas</option><option value="row">Porcentaje por fila</option><option value="col">Porcentaje por columna</option></select></label></div>
       <div class="note" id="filterNote"></div>
       <button class="btn outline" id="showMethod">Guía de interpretación ↗</button>
@@ -52,7 +52,8 @@
   <section id="sources" class="panel sources" hidden></section>
   <footer><span>PenalLab / v2.0</span><span>Cálculos en el navegador · sin envío de datos · apto para GitHub Pages</span><span>Datos agregados, no microdatos.</span></footer>
 </div>
+<dialog id="pairs"><div class="panelhead"><h2>Comparaciones por pares</h2><button class="btn" id="closePairs">Cerrar ×</button></div><div id="pairsBody"></div></dialog>
 <dialog id="method"><div class="panelhead"><h2>Cómo interpretar los resultados</h2><button class="btn" id="closeMethod">Cerrar ×</button></div><div id="methodText"></div></dialog>
-<script src="data/processed/catalog.js"></script><script src="assets/stats.js"></script><script src="assets/app.js"></script>
+<script src="data/processed/catalog.js"></script><script src="assets/stats.js"></script><script src="assets/charts.js"></script><script src="assets/app.js"></script>
 </body>
 </html>

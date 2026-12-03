@@ -33,11 +33,11 @@ Si X es numérica e Y categórica, se intercambian los papeles (el resultado es 
 
 | # | Cuestión |
 |---|---|
-| E1 | **Recodificación sin contrastar.** Hay que cotejar el subconjunto con el archivo oficial (DOI 10.21338/ess11-2023, edición por confirmar) antes de publicar resultados. |
+| E1 | **Recodificación sin contrastar.** Entre otros, la etiqueta de `ingresos` dice «deciles» pero la variable tiene tres niveles (Bajos, Medios, Altos), lo que sugiere una agrupación cuyo criterio no consta. Hay que cotejar el subconjunto con el archivo oficial (DOI 10.21338/ess11-2023, edición por confirmar) antes de publicar resultados. |
 | E2 | **`likrisk`.** El diccionario declara el rango 0–6 y el 32,5 % de las respuestas válidas (599 de 1.843) es 0. No he podido confirmar la escala original ni si el cero procede de una recodificación; conviene revisarla antes de analizar esta variable. |
 | E3 | **Diseño.** Sin pesos ni estratos, ningún resultado debe presentarse como estimación poblacional. |
 | E4 | **Licencia y redistribución** (detalle en `docs/ess11_procedencia_licencia.md`). **Decisión del autor, no tomada por la auditoría:** elegir la licencia del repositorio y decidir si se aloja o no la copia de los datos. Los datos del ESS se distribuyen bajo CC BY-NC-SA 4.0 y el ESS ERIC recomienda no alojarlos en sitios externos y enlazar al portal. Los archivos `data/raw/ess/*`, `data/processed/ess11_es.csv` y su inclusión en `catalog.json` y `catalog.js` están sujetos a esa licencia (uso no comercial, atribución y misma licencia). PenalLab no declara licencia propia: conviene decidir una y separar los datos del ESS. |
 
 ## Cita
 
-European Social Survey European Research Infrastructure (ESS ERIC) (2025). *ESS round 11 – 2023* [Data set]. Sikt – Norwegian Agency for Shared Services in Education and Research. https://doi.org/10.21338/ess11-2023. Datos adaptados: «Adapted from ESS Round 11». El ESS ERIC y Sikt no son responsables del análisis ni de la interpretación que se haga aquí.
+European Social Survey European Research Infrastructure (ESS ERIC) (2026). *ESS round 11 - 2023. Social inequalities in health, Gender in contemporary Europe*. Sikt - Norwegian Agency for Shared Services in Education and Research. https://doi.org/10.21338/ess11-2023. Datos adaptados: «Adapted from ESS Round 11». El ESS ERIC y Sikt no son responsables del análisis ni de la interpretación que se haga aquí.
