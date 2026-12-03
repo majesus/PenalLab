@@ -82,3 +82,17 @@ No es posible deducir una tabla conjunta de nacionalidad concreta × delito peni
 Los datos del ESS (`data/raw/ess/`, `data/processed/ess11_es.csv` y su copia en el catálogo) se distribuyen bajo CC BY-NC-SA 4.0; véanse `docs/ess11.md` y `docs/ess11_procedencia_licencia.md`.
 
 Para artículos científicos, verifica la definición y la revisión vigente de cada fuente, especialmente INE y cambios de cobertura histórica.
+
+## Licencias
+
+El repositorio combina tres regímenes, uno por componente:
+
+| Componente | Licencia |
+|---|---|
+| Código (`index.html`, `assets/`, `scripts/`, `tests/`) | MIT, véase [LICENSE](LICENSE) |
+| Documentación y textos originales (`README.md`, `docs/`) | CC BY 4.0, véase [docs/LICENCIA_DOCUMENTACION.md](docs/LICENCIA_DOCUMENTACION.md) |
+| Datos del European Social Survey, ronda 11 | CC BY-NC-SA 4.0 (uso no comercial, atribución y compartir igual), véase [data/AVISO_LICENCIAS_DATOS.md](data/AVISO_LICENCIAS_DATOS.md) y [docs/ess11_procedencia_licencia.md](docs/ess11_procedencia_licencia.md) |
+| Resto de datos | Condiciones de reutilización de cada organismo; véase `docs/inventario_fuentes.csv` |
+
+La licencia MIT del código no extiende sus permisos a los datos del ESS: quien reutilice el repositorio completo, o el catálogo `catalog.js` que los incrusta, debe respetar el uso no comercial. Los términos vigentes del ESS siguen pendientes de confirmación en su portal.
+
