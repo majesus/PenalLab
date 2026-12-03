@@ -39,3 +39,13 @@ El código R que genera la aplicación (`mantelhaen.test`, `DescTools::BreslowDa
 ## Pendiente (siguientes fases)
 
 Pruebas con tercera variable para el ESS (ANOVA de dos factores, ANCOVA, correlación parcial y CMH sobre variables categóricas) y para el panel país-año (correlación y regresión con moderador); más preguntas en el paso 1 (por sexo, por situación procesal).
+
+
+## Rediseño de diciembre de 2026 (asistente como puerta de entrada)
+
+- El asistente es la primera pestaña y ofrece 18 análisis propuestos (Mantel-Haenszel, rankings, correlaciones, evolución, χ², t, ANOVA y correlación con la ESS). Cada propuesta fija tabla, periodo y filtros y puede modificarse después.
+- Cada resultado muestra un titular con su contexto (puesto entre jurisdicciones, mediana, cambio entre extremos, tamaño del efecto con descriptor de Cohen) en lugar de un gráfico vacío; si no hay dato, explica por qué y ofrece la acción que lo resuelve.
+- Los gráficos incorporan en el propio SVG la cabecera y una ficha técnica (fuente, cobertura, método, lectura y cautela) para que las capturas y las exportaciones SVG/PNG sean autosuficientes.
+- El código equivalente está plegado y se ofrece en R y en Python (pandas, SciPy, statsmodels); el de Python no se ha ejecutado en este entorno salvo la verificación de Mantel-Haenszel con statsmodels.
+- Nueva comparación con control: condenados por sospechoso, extranjeros frente a nacionales (Eurostat `crim_just_ctz`), con cautelas propias (no es una cohorte).
+- El estilo visual sigue el de mediaESS (crema, tinta, rojo, Bebas Neue e Inter).
