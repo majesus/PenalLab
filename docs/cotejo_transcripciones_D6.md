@@ -21,6 +21,8 @@ Documentos aportados por el autor en su equipo (carpeta `PenalLab` de OneDrive) 
 
 ## Observaciones
 
+- El PDF del censo del INE utilizado fue guardado de nuevo tras su descarga (no es el original byte a byte); el cotejo de sus 20 filas debe repetirse con el original descargado de nuevo. El Anuario 2024 y `series_statistiques_ppsmj.pdf` conservan su tamaño y número de páginas originales.
+
 - La tabla 4-1-14 del Anuario recoge solo la población reclusa **extranjera** (sin fila de España). El total general por sexo está en la tabla 4-1-15 (2022: 51.780 hombres, 3.971 mujeres y 55.751 en total). Es coherente con el uso de PenalLab, que trata esta tabla como extranjeros por nacionalidad.
 - La nota del INE de 2025 también incluye la serie de menores condenados y los delitos contra la libertad sexual; PenalLab no usa esas cifras.
 - Se cotejaron 148 filas de 7 transcripciones, sin ninguna discrepancia.
