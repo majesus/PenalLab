@@ -43,5 +43,30 @@ function ptukey(q,k,df){if(!(q>0))return 0;const W=w=>k*gl(z=>Math.exp(-z*z/2)/M
 function qtukey(p,k,df){let lo=0,hi=1;while(ptukey(hi,k,df)<p&&hi<1e3)hi*=2;for(let i=0;i<50;i++){const m=(lo+hi)/2;if(ptukey(m,k,df)<p)lo=m;else hi=m}return(lo+hi)/2}
 /* Comparaciones por pares con varianza conjunta: Tukey HSD (Tukey-Kramer) y Bonferroni, ambas con IC 95 % simultáneo. */
 function pairwiseAll(groups,labels){const a=anova1(groups);if(!a)return null;const m=a.k*(a.k-1)/2,qc=qtukey(.95,a.k,a.df2),tb=tCritical(a.df2,1-.05/m),out=[];for(let i=0;i<a.k;i++)for(let j=i+1;j<a.k;j++){const se=Math.sqrt(a.msw*(1/a.n[i]+1/a.n[j])),diff=a.means[i]-a.means[j],t=diff/se;out.push({a:labels[i],b:labels[j],na:a.n[i],nb:a.n[j],diff,se,t,pBonf:Math.min(1,ptTwo(t,a.df2)*m),ciBonf:[diff-tb*se,diff+tb*se],pTukey:Math.min(1,Math.max(0,1-ptukey(Math.abs(t)*Math.SQRT2,a.k,a.df2))),ciTukey:[diff-qc/Math.SQRT2*se,diff+qc/Math.SQRT2*se]})}return out}
-root.PenalStats={binomTest,clopperPearson,wilson,propDiff,pnorm,ptukey,qtukey,pairwiseAll,finite,mean,quantile,describe,regress,chiSquare,parseNumber,ibeta,ptTwo,pfUpper,tCritical,welch,anova1,pairwiseBonferroni,pearsonTest};
+
+/* ---- Tablas 2x2xK: Mantel-Haenszel, Breslow-Day (Tarone) y razon de tasas ----
+   Cada estrato es [a,b,c,d]: a = expuestos con suceso, b = expuestos sin suceso,
+   c = no expuestos con suceso, d = no expuestos sin suceso. */
+const pChi=(x,df)=>x>=0&&df>0?gammaQ(df/2,x/2):null;
+function stratify(tabs){return tabs.filter(t=>t.length===4&&t.every(v=>finite(v)&&v>=0)).map(t=>({a:t[0],b:t[1],c:t[2],d:t[3],n1:t[0]+t[1],n0:t[2]+t[3],m1:t[0]+t[2],m0:t[1]+t[3],N:t[0]+t[1]+t[2]+t[3]})).filter(t=>t.N>1)}
+function oddsStratum(t){const z=(t.a===0||t.b===0||t.c===0||t.d===0)?0.5:0,a=t.a+z,b=t.b+z,c=t.c+z,d=t.d+z,or=a*d/(b*c),se=Math.sqrt(1/a+1/b+1/c+1/d);return{or,lo:Math.exp(Math.log(or)-1.959963984540054*se),hi:Math.exp(Math.log(or)+1.959963984540054*se),corrected:z>0}}
+function riskStratum(t){const z=(t.a===0||t.c===0)?0.5:0,a=t.a+z,c=t.c+z,r1=a/(t.n1+z),r0=c/(t.n0+z),rr=r1/r0,se=Math.sqrt(1/a-1/(t.n1+z)+1/c-1/(t.n0+z));return{rr,lo:Math.exp(Math.log(rr)-1.959963984540054*se),hi:Math.exp(Math.log(rr)+1.959963984540054*se),corrected:z>0}}
+function mantelHaenszel(tabs){const T=stratify(tabs),K=T.length;if(K<1)return null;
+ let R=0,Sx=0,PR=0,PS=0,QR=0,QS=0,dA=0,vA=0,rrN=0,rrD=0,rrV=0;
+ for(const t of T){const P=(t.a+t.d)/t.N,Q=(t.b+t.c)/t.N,r=t.a*t.d/t.N,s=t.b*t.c/t.N;R+=r;Sx+=s;PR+=P*r;PS+=P*s;QR+=Q*r;QS+=Q*s;
+  const e=t.n1*t.m1/t.N;dA+=t.a-e;vA+=t.n1*t.n0*t.m1*t.m0/(t.N*t.N*(t.N-1));
+  rrN+=t.a*t.n0/t.N;rrD+=t.c*t.n1/t.N}
+ for(const t of T)rrV+=(t.n1*t.n0*t.m1-t.a*t.c*t.N)/(t.N*t.N);
+ const z=1.959963984540054,out={K,strata:T.map(t=>({...oddsStratum(t),...riskStratum(t),a:t.a,b:t.b,c:t.c,d:t.d}))};
+ if(R>0&&Sx>0){const or=R/Sx,se=Math.sqrt(PR/(2*R*R)+(PS+QR)/(2*R*Sx)+QS/(2*Sx*Sx));out.or=or;out.orCI=[Math.exp(Math.log(or)-z*se),Math.exp(Math.log(or)+z*se)]}
+ if(rrN>0&&rrD>0){const rr=rrN/rrD,se=Math.sqrt(rrV/(rrN*rrD));out.rr=rr;out.rrCI=[Math.exp(Math.log(rr)-z*se),Math.exp(Math.log(rr)+z*se)]}
+ const yc=Math.abs(dA)>=.5?.5:0,cm=Math.pow(Math.abs(dA)-yc,2)/vA;out.cmh={stat:cm,df:1,p:pChi(cm,1),statSinCorreccion:dA*dA/vA,pSinCorreccion:pChi(dA*dA/vA,1)};
+ if(out.or!==undefined&&K>1){let bd=0,sv=0,sa=0,used=0;
+  for(const t of T){const lo=Math.max(0,t.n1-t.m0),hi=Math.min(t.n1,t.m1);if(lo===hi){continue}
+   const qa=1-out.or,qb=t.N-t.n1-t.m1+out.or*(t.n1+t.m1),qc=-out.or*t.n1*t.m1;let e;
+   if(Math.abs(qa)<1e-12)e=-qc/qb;else{const disc=Math.sqrt(qb*qb-4*qa*qc),x1=(-qb+disc)/(2*qa),x2=(-qb-disc)/(2*qa);e=(x1>=lo-1e-9&&x1<=hi+1e-9)?x1:x2}
+   const v=1/(1/e+1/(t.n1-e)+1/(t.m1-e)+1/(t.N-t.n1-t.m1+e));bd+=Math.pow(t.a-e,2)/v;sa+=t.a-e;sv+=v;used++}
+  if(used>1){const tar=bd-sa*sa/sv;out.breslowDay={stat:bd,df:used-1,p:pChi(bd,used-1),tarone:tar,pTarone:pChi(tar,used-1)}}}
+ return out}
+root.PenalStats={mantelHaenszel,oddsStratum,riskStratum,pChi,binomTest,clopperPearson,wilson,propDiff,pnorm,ptukey,qtukey,pairwiseAll,finite,mean,quantile,describe,regress,chiSquare,parseNumber,ibeta,ptTwo,pfUpper,tCritical,welch,anova1,pairwiseBonferroni,pearsonTest};
 })(typeof window==='undefined'?globalThis:window);

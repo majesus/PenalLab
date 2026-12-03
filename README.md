@@ -57,6 +57,8 @@ PenalLab2/
   tests/                  verificaciones estadísticas y de integridad
 ```
 
+El módulo 07 (asistente de análisis con tercera variable) está documentado en [asistente_analisis.md](docs/asistente_analisis.md).
+
 El informe de la auditoría metodológica de diciembre de 2026 está en [AUDITORIA_2026-12.md](docs/AUDITORIA_2026-12.md).
 
 Consulta primero [ampliacion_v2.md](docs/ampliacion_v2.md) y [inventario_fuentes.csv](docs/inventario_fuentes.csv). Se conserva la documentación de la edición 1 en `docs/README_v1.md`, `docs/metodologia.md` y `docs/fuentes.json`.
@@ -70,6 +72,7 @@ python tests/validate_data.py
 node tests/stats.test.js
 pip install numpy scipy pandas statsmodels   # solo para la verificación cruzada
 python tests/ess_crosscheck.py
+python tests/strat_crosscheck.py
 python scripts/source_inventory.py
 ```
 

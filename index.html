@@ -11,7 +11,7 @@
   <header class="mast"><div class="brand">PL.</div><div><div class="brandtext">ESTADÍSTICA SOCIAL / INVESTIGACIÓN</div><div class="muted small">PenalLab · laboratorio de datos penitenciarios</div></div><div class="status"><i></i> EDICIÓN 2026 · DATOS OFICIALES</div></header>
   <div class="intro"><div class="eyebrow">01 / LABORATORIO ESTADÍSTICO</div><h1>Población penitenciaria<span>.</span></h1><p>Explora las diferencias y la evolución de la población privada de libertad. Selecciona fuentes, variables y periodos; compara cifras, calcula asociaciones y reproduce los resultados en R.</p></div>
   <nav class="tabs" aria-label="Módulo de análisis">
-    <button class="active" data-mode="descriptivo">01 · Descriptivo</button><button data-mode="temporal">02 · Evolución</button><button data-mode="asociacion">03 · Correlación / regresión</button><button data-mode="contraste">04 · Composición por sexo</button><button data-mode="cruce">05 · Cruce categórico</button><button data-mode="inferencia">06 · Inferencia (encuesta)</button><button data-mode="fuentes">07 · Fuentes y método</button>
+    <button class="active" data-mode="descriptivo">01 · Descriptivo</button><button data-mode="temporal">02 · Evolución</button><button data-mode="asociacion">03 · Correlación / regresión</button><button data-mode="contraste">04 · Composición por sexo</button><button data-mode="cruce">05 · Cruce categórico</button><button data-mode="inferencia">06 · Inferencia (encuesta)</button><button data-mode="asistente">07 · Asistente de análisis</button><button data-mode="fuentes">07 · Fuentes y método</button>
   </nav>
   <section class="datasetbar">
     <label class="datasetlabel terr"><span class="overline">ÁMBITO</span><select id="territory"></select></label><label class="datasetlabel"><span class="overline">TABLA</span><select id="dataset"></select></label>
@@ -28,6 +28,12 @@
       <label id="groupLabel">Desglosar por<select id="group"></select></label>
       <label id="sortLabel">Orden visual<select id="sort"><option value="desc">Mayor a menor</option><option value="asc">Menor a mayor</option><option value="original">Orden original</option></select></label>
       <div id="inferControls" hidden><label>Variable X<select id="infX"></select></label><label>Variable Y<select id="infY"></select></label><div id="binomControls" hidden><label>Categoría de interés<select id="binomLevel"></select></label><label>Proporción de referencia p₀<input id="binomP0" type="number" min="0.01" max="0.99" step="0.01" value="0.5"></label></div><p class="small muted">Solo se ofrecen variables que admiten contrastes: categóricas con 2–12 categorías y numéricas con al menos 3 valores distintos. El análisis se elige según el tipo de variables.</p></div>
+      <div id="assistControls" hidden>
+        <div class="step"><span class="overline">PASO 1 · QUÉ COMPARAR</span><label>Pregunta<select id="asCase"><option value="foreign">Extranjeros frente a nacionales: reclusión en relación con la población residente</option></select></label></div>
+        <div class="step"><span class="overline">PASO 2 · PRUEBA SUGERIDA</span><p class="small" id="asSuggest"></p></div>
+        <div class="step"><span class="overline">PASO 3 · TERCERA VARIABLE</span><label>Resultados por niveles de (moderador)<select id="asModerator"><option value="none">Ninguno: un solo resultado combinado</option><option value="pais">País</option><option value="anio">Año</option></select></label><p class="small muted">Los estratos (control) son todas las combinaciones país-año del filtro. Con «País» o «Año» se obtiene un resultado por nivel y la prueba de heterogeneidad entre niveles (interacción).</p></div>
+        <div class="step"><span class="overline">PASO 4 · RESULTADO</span><p class="small muted">Gráfico, tamaño del efecto, supuestos y código R a la derecha. Elija país y periodo en el filtro superior.</p></div>
+      </div>
       <div id="crossControls" hidden><label>Filas de la tabla<select id="crossRows"></select></label><label>Mostrar en gráfico<select id="crossScale"><option value="count">Frecuencias absolutas</option><option value="row">Porcentaje por fila</option><option value="col">Porcentaje por columna</option></select></label></div>
       <div class="note" id="filterNote"></div>
       <button class="btn outline" id="showMethod">Guía de interpretación ↗</button>
