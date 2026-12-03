@@ -13,15 +13,17 @@
   <header class="masthead"><div class="brand-mark">PL.</div><div class="masthead-stack"><div class="masthead-text">Estadística social · Investigación · Periodismo de datos</div><div class="masthead-text">PenalLab · laboratorio de datos penitenciarios</div></div></header>
   <div class="eyebrow">Laboratorio / Población penitenciaria</div>
   <h1>Que el dato mate al relato</h1>
-  <p class="sub">Cifras oficiales de <strong>Eurostat, Instituciones Penitenciarias, INE, Fiscalía y ministerios de Francia y Reino Unido</strong>, con su contexto. Elija un análisis propuesto o construya el suyo: el laboratorio <strong>calcula en su navegador</strong>, redacta el titular, dibuja un gráfico con ficha técnica listo para citar y entrega el código en <strong>R y Python</strong> para reproducirlo.</p>
+  <p class="sub">Cifras oficiales de <strong>Eurostat, Instituciones Penitenciarias, INE, Fiscalía y ministerios de Francia y Reino Unido</strong>, y microdatos de la <strong>Encuesta Social Europea (ESS)</strong>. Elija un ámbito y un análisis propuesto, o construya el suyo: el laboratorio <strong>calcula en su navegador</strong>, redacta el titular, dibuja un gráfico con ficha técnica listo para citar y entrega el código en <strong>R y Python</strong> para reproducirlo.</p>
   <nav class="tabs" id="tabs" aria-label="Módulo de análisis">
-    <button class="active" data-mode="asistente"><em>01</em>Asistente</button><button data-mode="descriptivo"><em>02</em>Descriptivo</button><button data-mode="temporal"><em>03</em>Evolución</button><button data-mode="asociacion"><em>04</em>Correlación</button><button data-mode="contraste"><em>05</em>Composición por sexo</button><button data-mode="cruce"><em>06</em>Cruce categórico</button><button data-mode="inferencia"><em>07</em>Inferencia (encuesta)</button><button data-mode="mh"><em>08</em>Control por 3.ª variable</button><button data-mode="fuentes"><em>09</em>Fuentes y método</button>
+    <button class="active" data-mode="asistente"><em>01</em>Asistente</button><button data-mode="descriptivo"><em>02</em>Descriptivo</button><button data-mode="temporal"><em>03</em>Evolución</button><button data-mode="asociacion"><em>04</em>Correlación</button><button data-mode="contraste"><em>05</em>Composición por sexo</button><button data-mode="cruce"><em>06</em>Cruce categórico</button><button data-mode="inferencia"><em>07</em>Inferencia (ESS)</button><button data-mode="mh"><em>08</em>Control por 3.ª variable</button><button data-mode="fuentes"><em>09</em>Fuentes y método</button>
   </nav>
   <section class="toolbar">
     <label class="ctl terr"><span>Ámbito</span><select id="territory"></select></label><label class="ctl" style="flex:1.4"><span>Tabla</span><select id="dataset"></select></label>
     <div class="datainfo"><span id="datasetDesc"></span><a id="sourceLink" target="_blank" rel="noopener">Fuente oficial ↗</a></div>
     <div class="actions"><label class="btn" for="importFile">Importar CSV</label><input id="importFile" type="file" accept=".csv,.tsv,.txt" hidden><button class="btn primary" id="export">Exportar selección ↓</button></div>
   </section>
+  <details class="proposals" id="proposals" open><summary>Análisis propuestos <span id="propCount" class="muted"></span></summary><p class="hint">Pulse una propuesta: el análisis se abre justo debajo, con la tabla, el periodo y los filtros adecuados, el titular del dato, el gráfico con sus resultados clave y la ficha técnica. Después puede modificar cualquier control. Cambie el <strong>ámbito</strong> para ver las propuestas de España, Europa, Francia, Inglaterra y Gales o la Encuesta Social Europea.</p><div class="cases" id="cases"></div></details>
+  <div id="labHome"></div>
   <main id="lab" class="layout">
     <aside class="panel controls">
       <div class="panelhead"><span class="overline" style="color:var(--accent)">Configuración</span><button class="link" id="reset">Restablecer</button></div>
@@ -38,26 +40,26 @@
       <div id="inferControls" hidden><label>Variable X<select id="infX"></select></label><label>Variable Y<select id="infY"></select></label><div id="binomControls" hidden><label>Categoría de interés<select id="binomLevel"></select></label><label>Proporción de referencia p₀<input id="binomP0" type="number" min="0.01" max="0.99" step="0.01" value="0.5"></label></div><p class="small muted">Solo se ofrecen variables que admiten contrastes: categóricas con 2–12 categorías y numéricas con al menos 3 valores distintos. El análisis se elige según el tipo de variables.</p></div>
       <div id="mhControls" hidden>
         <div class="step"><span class="overline">Comparación</span><label style="margin:0"><select id="mhCase" aria-label="Comparación con control"></select></label><p class="small" id="asSuggest"></p></div>
-        <div class="step"><span class="overline">Tercera variable</span><label style="margin:0">Resultados por niveles de (moderador)<select id="asModerator"><option value="none">Ninguno: un solo resultado combinado</option><option value="pais">País</option><option value="anio">Año</option></select></label><p class="small muted">Los estratos (control) son todas las combinaciones país-año del filtro. Con «País» o «Año» se obtiene un resultado por nivel y la prueba de heterogeneidad entre niveles (interacción).</p></div>
+        <div class="step"><span class="overline">Tercera variable</span><label style="margin:0">Resultados por niveles de (moderador)<select id="asModerator"><option value="none">Ninguno: un solo resultado combinado</option><option value="pais">País</option><option value="anio">Año</option></select></label><p class="small muted"><strong>Se incluyen siempre todos los países con datos completos</strong>: el control por tercera variable estratifica por país y año, de modo que no tiene sentido filtrar países. Los estratos (control) son todas las combinaciones país-año del periodo. Con «País» o «Año» se obtiene un resultado por nivel y la prueba de heterogeneidad entre niveles (interacción).</p></div>
       </div>
       <div id="crossControls" hidden><label>Filas de la tabla<select id="crossRows"></select></label><label>Mostrar en gráfico<select id="crossScale"><option value="count">Frecuencias absolutas</option><option value="row">Porcentaje por fila</option><option value="col">Porcentaje por columna</option></select></label></div>
       <div class="note" id="filterNote"></div>
       <button class="btn outline" id="showMethod">Guía de interpretación ↗</button>
     </aside>
     <section class="center">
-      <details class="panel d proposals" id="proposals" open><summary>Análisis propuestos · pulse uno para ejecutarlo</summary><p class="hint">Cada propuesta carga la tabla, el periodo y los filtros adecuados, aplica el contraste que corresponde y redacta el titular. Después puede modificar cualquier control.</p><div class="cases" id="cases"></div></details>
       <div id="headline" class="headline" hidden></div>
-      <div class="kpis" id="kpis"></div>
       <figure class="panel chartcard" id="chartCard">
         <div class="panelhead"><div><div class="overline" style="color:var(--accent)">Visualización</div><h2 id="chartTitle" class="sr">Distribución</h2></div><div><button class="link" id="svgExport">SVG ↓</button> <button class="link" id="pngExport">PNG ↓</button></div></div>
         <div id="plot" role="img" aria-label="Gráfico estadístico"></div>
         <div class="small muted" id="chartNote" hidden></div>
       </figure>
+      <div class="kpis" id="kpis"></div>
       <details class="panel rpanel"><summary>Código equivalente · R y Python</summary><div class="codetabs" role="tablist"><button class="on" data-lang="r" role="tab">R</button><button data-lang="py" role="tab">Python</button></div><p class="muted small" id="codeHint">Descargue el CSV de selección («Exportar selección») y conserve el nombre <code>seleccion.csv</code>.</p><div class="row"><button id="copyR" class="btn">Copiar código</button><span id="copyResult" class="muted small"></span></div><pre id="rcode"></pre><pre id="pycode" hidden></pre></details>
       <section class="panel d tablepanel"><div class="panelhead"><span class="overline">Datos de la selección</span><span id="tableCount" class="muted small"></span></div><input id="search" type="search" placeholder="Buscar en la tabla…" aria-label="Buscar en la tabla"><div class="tablewrap"><table id="dataTable"></table></div><div class="pagination"><button class="btn" id="prev">←</button><span id="pages"></span><button class="btn" id="next">→</button></div></section>
     </section>
     <aside class="panel d results" aria-live="polite">
       <div class="overline" style="color:var(--accent)">Resultados</div><h2 id="resultTitle">Análisis descriptivo</h2>
+      <p id="modeInfo" class="modeinfo"></p>
       <div id="results"></div>
       <div class="interpretation"><h3>Lectura metodológica</h3><div id="interpretation"></div></div>
       <details><summary>Advertencias de comparabilidad</summary><p id="notes" class="small"></p></details>

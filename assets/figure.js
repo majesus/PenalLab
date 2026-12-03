@@ -20,6 +20,20 @@ function compose(ch,o={}){
   if(ch.legend&&ch.legend.length){let lx=M;for(const [c,t] of ch.legend){head+='<rect x="'+lx+'" y="'+(ly-9)+'" width="11" height="11" fill="'+c+'"/>'+T(lx+16,ly,t,{size:10.5,weight:700});lx+=34+String(t).length*6}ly+=14}
   const top=(ch.legend&&ch.legend.length?ly:y)+6,bodyH=ch.h;
   let foot='',fy=top+bodyH+10;
+  const res=o.res;
+  if(res&&(res.verdict||res.text||(res.facts&&res.facts.length))){
+    foot+='<line x1="'+M+'" x2="'+(W-M)+'" y1="'+fy+'" y2="'+fy+'" stroke="'+INK+'" stroke-width="1.5"/>';
+    fy+=16;foot+=T(M,fy,'RESULTADOS CLAVE',{size:8.5,weight:800,fill:RED,ls:1.3});
+    if(res.verdict){wrap(res.verdict,tw,15,.55).slice(0,2).forEach(l=>{fy+=20;foot+=T(M,fy,l,{size:15,weight:800})})}
+    if(res.text){fy+=2;wrap(res.text,tw,11.5,.5).slice(0,6).forEach(l=>{fy+=15.5;foot+=T(M,fy,l,{size:11.5,op:.86})})}
+    const fs=(res.facts||[]).filter(f=>f&&f[1]!==undefined&&f[1]!==null&&f[1]!=='').slice(0,5);
+    if(fs.length){fy+=12;const g=8,bw=(tw-g*(fs.length-1))/fs.length;
+      fs.forEach(([k,v],i)=>{const bx=M+i*(bw+g),kl=wrap(String(k).toUpperCase(),bw-14,8,.62).slice(0,2),vs=String(v),vsz=vs.length*13>bw-16?Math.max(14,Math.floor((bw-16)/vs.length*1.9)):24;
+        foot+='<rect x="'+bx.toFixed(1)+'" y="'+fy+'" width="'+bw.toFixed(1)+'" height="52" fill="'+CREAM+'"/><rect x="'+bx.toFixed(1)+'" y="'+fy+'" width="'+bw.toFixed(1)+'" height="3" fill="'+(i===0?RED:INK)+'"/>';
+        kl.forEach((l,j)=>{foot+=T(bx+7,fy+14+j*9.5,l,{size:8,weight:800,ls:.6,op:.7})});
+        foot+=T(bx+7,fy+46,vs,{font:DISPLAY,size:vsz,ls:.3})});
+      fy+=52}
+    fy+=14}
   foot+='<line x1="'+M+'" x2="'+(W-M)+'" y1="'+fy+'" y2="'+fy+'" stroke="'+INK+'" stroke-width="1.5"/>';
   fy+=14;foot+=T(M,fy,'FICHA TÉCNICA',{size:8.5,weight:800,fill:RED,ls:1.3});
   for(const [k,v] of (o.ficha||[])){if(!v)continue;const lines=wrap(k+': '+v,tw,9.2,.5);lines.forEach((l,i)=>{fy+=12.4;if(i===0){const kk=k+': ';foot+='<text x="'+M+'" y="'+fy.toFixed(1)+'" font-family=\''+SANS+'\' font-size="9.2" fill="'+INK+'"><tspan font-weight="800">'+esc(kk)+'</tspan><tspan fill-opacity=".82">'+esc(l.slice(kk.length))+'</tspan></text>'}else foot+=T(M,fy,l,{size:9.2,op:.82})})}
