@@ -59,7 +59,7 @@ Se incorpora el conjunto `ess11_es` (1.844 personas) desde `majesus/mediaESS` y 
 
 ## Dudas que permanecen abiertas
 
-D6 (cotejo de las transcripciones restantes: Anuario 2020 y Memoria de la Fiscalía 2026), E1 (solo los índices `v_*` y la identidad registro a registro), E2 (solo el cotejo de la distribución de `likrisk` con el archivo integrado; su escala 0–6 queda confirmada por el Data Protocol) y E4 (licencia y redistribución de los datos del ESS).
+D6 (cotejo de las transcripciones restantes: Anuario 2020 y Memoria de la Fiscalía 2026), E1 (solo la identidad registro a registro; los índices `v_*` reproducen sus medias con la agrupación de Schwartz, hedonismo en apertura y media bruta 1–6), E2 (solo el cotejo de la distribución de `likrisk` con el archivo integrado; su escala 0–6 queda confirmada por el Data Protocol) y E4 (licencia y redistribución de los datos del ESS).
 
 ## Cuarta ronda: interfaz, gráficos y análisis (3 de diciembre de 2026)
 

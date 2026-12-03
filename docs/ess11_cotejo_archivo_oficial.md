@@ -30,8 +30,22 @@ Se leyó el CSV por trozos, sin descomprimirlo, y se compararon las distribucion
 2. **Pesos.** El archivo oficial trae `dweight`, `pspwght`, `pweight` (constante) y `anweight`, sin vacíos. El subconjunto no los incluye. Por eso los p de PenalLab asumen muestreo aleatorio simple. Incorporar `pspwght` sería una mejora posible; requeriría decidir cómo ponderar cada prueba.
 3. **Edición.** Los datos corresponden a la edición 3.0 (producida el 2 de junio de 2025), no a la 4.1 vigente. Para citar la fuente exacta: ESS11 Multilevel Data, edición 1.2 (DOI 10.21338/ess11md_e01_2), cuya parte individual es la edición 3.0 del archivo integrado.
 
+## Construcción de los índices `v_*` (3 de diciembre de 2026)
+
+Con los 21 ítems PVQ del archivo oficial (nombres con sufijo «a», p. ej. `ipudrsta`, `ipgdtima`), excluyendo los códigos 66, 77, 88 y 99, invirtiendo con `7 − x` y promediando los ítems válidos de cada dimensión (agrupación de Schwartz, 2003), se calcularon las cuatro dimensiones para España (n = 1.844; 1.836 con algún ítem válido). Las medias coinciden con las del subconjunto:
+
+| Índice | Subconjunto (media; n) | Archivo oficial, media bruta 1–6 |
+|---|---|---|
+| `v_ape` | 4,100 (1.836) | 4,100 con el hedonismo dentro de apertura al cambio (4,110 si no lo está) |
+| `v_pro` | 3,136 (1.834) | 3,135 con el hedonismo fuera de autopromoción (3,451 si está) |
+| `v_con` | 4,497 (1.836) | 4,497 |
+| `v_tra` | 5,168 (1.836) | 5,168 |
+
+Conclusión: `v_*` son medias brutas (no centradas, MRAT) en escala 1–6 (6 = se parece mucho a la persona), con el hedonismo en **apertura al cambio**. Es una coincidencia de medias; la diferencia de una milésima y de dos casos en `v_pro` queda sin explicar y se resolverá con el cruce registro a registro, pendiente.
+
 ## Qué no se ha comprobado
 
-- La construcción de los índices de orden superior `v_ape`, `v_pro`, `v_con` y `v_tra` (media de ítems PVQ); se desconoce qué ítems agrupó `mediaESS`.
-- La identidad registro a registro y las combinaciones entre variables.
+
+- La identidad registro a registro y las combinaciones entre variables (la columna `id` del subconjunto va de 1 a 1.844 y no equivale a `idno`).
+
 - La correspondencia con la edición 4.1.
