@@ -41,11 +41,22 @@ Con los 21 ítems PVQ del archivo oficial (nombres con sufijo «a», p. ej. `ipu
 | `v_con` | 4,497 (1.836) | 4,497 |
 | `v_tra` | 5,168 (1.836) | 5,168 |
 
-Conclusión: `v_*` son medias brutas (no centradas, MRAT) en escala 1–6 (6 = se parece mucho a la persona), con el hedonismo en **apertura al cambio**. Es una coincidencia de medias; la diferencia de una milésima y de dos casos en `v_pro` queda sin explicar y se resolverá con el cruce registro a registro, pendiente.
+Conclusión: `v_*` son medias brutas (no centradas, MRAT) en escala 1–6 (6 = se parece mucho a la persona), con el hedonismo en **apertura al cambio**. El cotejo registro a registro lo confirma (apartado siguiente).
+
+## Cotejo registro a registro (3 de diciembre de 2026)
+
+Se compararon las 1.844 filas del subconjunto con las 1.844 de España (`cntry = ES`) de `ESS11MD_e01_2.csv` (archivo oficial, idéntico byte a byte al contenido del ZIP original).
+
+- **`id` no es `idno`.** `id` es la posición (1–1.844) de la fila dentro de España, ordenada por `idno` (50017–86478).
+- **Recodificaciones del subconjunto:** `polintr` = 5 − oficial (4 = mucho interés), `health` = 6 − oficial (5 = muy buena), y los códigos de no respuesta del oficial pasan a vacío (ppltrst, lrscale, rlgdgr, stflife y happy: 77 y 88; polintr y health: 7; likrisk: 8; nwspol: 7777; netustm: 6666, 7777 y 8888; agea: 999; wrclmch: 6 y 8; ccrdprs: 66, 77 y 88; imwbcnt y dosprt: 77 y 88). Lo declara el diccionario («invertida»).
+- **Emparejamiento.** Tras aplicar esas recodificaciones, las 12 claves (`edad`, ppltrst, polintr, lrscale, rlgdgr, stflife, happy, likrisk, sclmeet, health, nwspol, netustm) coinciden en **1.844 de 1.844 filas en el mismo orden**: 1.844 parejas únicas, 0 ambiguas y 0 sin pareja.
+- **Índices.** Reconstruidos con los 21 ítems PVQ (códigos 66, 77, 88 y 99 excluidos, inversión 7 − x, media de ítems válidos). La variante (a), hedonismo en apertura al cambio, media bruta 1–6, reproduce los cuatro índices: coinciden todas las filas con valor al redondear a dos decimales (diferencia máxima 0,0033, debida al redondeo del subconjunto; r ≥ 0,999994). Las variantes con hedonismo en autopromoción o excluido no reproducen `v_ape` (diferencia media 0,26) y la (b) tampoco `v_pro`. Con centrado MRAT no coincide ninguna (diferencia media de 3,97 a 4,29).
+- **Valores vacíos.** `v_ape`, `v_con` y `v_tra` tienen 8 vacíos en ambos (personas sin ningún ítem válido). `v_pro` tiene 10 vacíos en el subconjunto y 9 en el cálculo: la diferencia es una sola fila (`id` 524, `idno` 59976), con 1 ítem válido de 4, para la que el subconjunto deja vacío un índice que aquí daría 1,0. Se desconoce el criterio de mínimo de ítems de `mediaESS` (en el subconjunto hay valores con 2 de 4 ítems válidos en `v_pro`).
 
 ## Qué no se ha comprobado
 
 
-- La identidad registro a registro y las combinaciones entre variables (la columna `id` del subconjunto va de 1 a 1.844 y no equivale a `idno`).
+- El criterio de mínimo de ítems válidos con el que `mediaESS` calculó los índices (una fila difiere).
+- Las combinaciones entre variables más allá de las 12 claves y los índices (el resto de columnas se cotejó solo por distribución).
 
 - La correspondencia con la edición 4.1.

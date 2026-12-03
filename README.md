@@ -59,6 +59,8 @@ PenalLab2/
 
 El informe de la auditoría metodológica de diciembre de 2026 está en [AUDITORIA_2026-12.md](docs/AUDITORIA_2026-12.md).
 
+Las fichas de cada fuente (identificación, verificación, riesgos y procedimiento de actualización) están en [FICHAS_FUENTES.md](docs/FICHAS_FUENTES.md).
+
 Consulta primero [ampliacion_v2.md](docs/ampliacion_v2.md) y [inventario_fuentes.csv](docs/inventario_fuentes.csv). Se conserva la documentación de la edición 1 en `docs/README_v1.md`, `docs/metodologia.md` y `docs/fuentes.json`.
 
 Para reconstruir la edición desde los originales incluidos:
