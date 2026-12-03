@@ -73,7 +73,7 @@ def append_expanded(raw,sets,add,jsds,euro_table,hist,nat,country_codes,pct,rate
     # INE judicial offences, not persons; 13 disjoint main groups verified against total.
     def series(name):
         d={}
-        for s in json.loads((p/name).read_text()):
+        for s in json.loads((p/name).read_text(encoding='utf-8')):
             a=s['Nombre'].split('. '); assert a[0]=='Total Nacional' and a[1]=='Dato base'
             for r in s['Data']:
                 if r.get('Secreto') or r['Valor'] is None:continue
