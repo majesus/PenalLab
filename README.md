@@ -1,6 +1,6 @@
 # PenalLab 2.0 — consola académica
 
-Edición de datos del 2 de diciembre de 2026. **38 conjuntos y 40.997 filas**, incluidas las 17 tablas de la primera edición. Salvo el conjunto de encuesta ESS (1.844 personas), las filas son celdas agregadas, no personas ni observaciones independientes; algunos conjuntos son distintas explotaciones de una misma fuente.
+Edición de datos del 2 de diciembre de 2026. **37 conjuntos y 39.153 filas**, incluidas las 17 tablas de la primera edición, más el conjunto de encuesta ESS de 30 países (50.116 personas). Salvo la ESS, las filas son celdas agregadas, no personas ni observaciones independientes; algunos conjuntos son distintas explotaciones de una misma fuente.
 
 ## Inicio rápido
 
@@ -22,7 +22,7 @@ No se necesita instalar servidor, R, Python ni bibliotecas para usar la aplicaci
 | Madrid | Stock por centro y ciudadanía española/extranjera, sexo de población extranjera 2007–2025 |
 | Inglaterra y Gales | Nacionalidad concreta × sexo a 30/09/2026; ciudadanía × situación procesal trimestral 2025–2026; edad, sexo y situación o delito por separado |
 | Francia | Detenidos 2015–2026; écroués por agrupación de ciudadanía 2006, 2016, 2026; serie mensual 02/2024–11/2026 |
-| European Social Survey | Ronda 11, España: 1.844 personas (microdatos, subconjunto docente sin ponderar); único conjunto con p-valores |
+| European Social Survey | Ronda 11, edición 4.2: 50.116 personas de 30 países (microdatos con `anweight`, `psu` y `stratum`); estimaciones ponderadas con IC de diseño y único conjunto con p-valores (muestreo aleatorio simple) |
 | Eurostat | Panel penitenciario y tablas de personas investigadas, procesadas y condenadas por ciudadanía, sexo y edad |
 
 ## Módulos estadísticos
@@ -51,7 +51,8 @@ PenalLab2/
   assets/                 aplicación estática y motor estadístico
   data/raw/               fuentes originales y transcripciones
   data/raw/expanded/      fuentes añadidas en 2.0
-  data/processed/         38 CSV, catálogo JSON y JS offline
+  data/processed/         37 CSV, catálogo JSON y JS offline, más la ESS en formato columnar (ess11_europa.js)
+  data/ess_europa/        ESS ronda 11 (30 países): CSV, diccionario y vacíos por país
   docs/                   método, procedencia, inventario y pendientes
   scripts/                preparación reproducible
   tests/                  verificaciones estadísticas y de integridad
@@ -84,7 +85,7 @@ El script `download_sources.py` corresponde a la base Eurostat/Anuario de la ver
 
 No es posible deducir una tabla conjunta de nacionalidad concreta × delito penitenciario a partir de marginales. Las tasas oficiales Eurostat y los cocientes propios stock/residentes se mantienen separados; estos últimos **no son riesgos individuales ni tasas de delincuencia**. No se imputan los datos ausentes. No sumar observaciones de distintos cortes ni categorías con sus subtipos. No se presentan conclusiones causales ni predicciones de personas.
 
-Los datos del ESS (`data/raw/ess/`, `data/processed/ess11_es.csv` y su copia en el catálogo) se distribuyen bajo CC BY-NC-SA 4.0; véanse `docs/ess11.md` y `docs/ess11_procedencia_licencia.md`.
+Los datos del ESS (`data/ess_europa/`, `data/processed/ess11_europa.js` y, por razones históricas, `data/raw/ess/`) se distribuyen bajo CC BY-NC-SA 4.0; véanse `docs/ess11_europa.md`, `docs/ess11.md` y `docs/ess11_procedencia_licencia.md`.
 
 Para artículos científicos, verifica la definición y la revisión vigente de cada fuente, especialmente INE y cambios de cobertura histórica.
 
