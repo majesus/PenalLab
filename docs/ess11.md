@@ -1,5 +1,7 @@
 # European Social Survey, ronda 11 (España) en PenalLab
 
+> **Documento histórico.** Desde el 4 de diciembre de 2026 la aplicación usa el conjunto de 30 países `ess11_europa` (edición 4.2, con pesos y diseño muestral); véase [ess11_europa.md](ess11_europa.md). Lo que sigue describe el subconjunto docente de España que sustituyó, conservado en `data/raw/ess/`.
+
 Conjunto `ess11_es` y módulo **06 · Inferencia (encuesta)**. Incorporado el 2 de diciembre de 2026 desde el repositorio `majesus/mediaESS`.
 
 ## Qué es y qué no es

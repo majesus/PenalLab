@@ -1,12 +1,14 @@
 """Contrasta el motor estadístico de PenalLab (JS) con SciPy y statsmodels sobre ESS11. Uso: python tests/ess_crosscheck.py
-Requiere numpy, scipy, pandas y statsmodels (solo para esta verificación; la aplicación no los necesita)."""
+Requiere numpy, scipy, pandas y statsmodels (solo para esta verificación; la aplicación no los necesita).
+Incluye el estimador de diseño (media ponderada con IC de Taylor), contrastado con una implementación independiente en pandas."""
 import json, subprocess, pathlib, math
 import numpy as np, pandas as pd
 from scipy import stats
 from statsmodels.stats.oneway import anova_oneway
 root = pathlib.Path(__file__).resolve().parents[1]
 js = json.loads(subprocess.check_output(['node', str(root / 'tests/ess_dump.js')]))
-df = pd.read_csv(root / 'data/raw/ess/ess11_es.csv', na_values=['NA'], encoding='utf-8')
+full = pd.read_csv(root / 'data/ess_europa/ess11_europa.csv', encoding='utf-8-sig')
+df = full[full['cntry'] == 'ES'].copy()  # los contrastes de muestreo aleatorio simple se contrastan sobre España
 worst = 0.0
 def chk(name, a, b, tol=1e-8):
     global worst
@@ -56,4 +58,22 @@ for r in js['tukey']:
         p_, lo, hi = res[(q['a'], q['b'])]
         # statsmodels da la diferencia segundo-primero: se invierte el signo del IC
         chk('Tukey p', q['pTukey'], p_, 1e-5); chk('Tukey ci lo', q['ciTukey'][0], -hi, 1e-5); chk('Tukey ci hi', q['ciTukey'][1], -lo, 1e-5)
+def diseno(g, v):
+    """Media ponderada y error típico de linealización de Taylor (último conglomerado, estratos con ≥ 2 conglomerados);
+    las filas con valor perdido siguen definiendo conglomerados (como survey::svymean(na.rm = TRUE))."""
+    w = g['anweight']; ok = g[v].notna() & (w > 0)
+    m = np.average(g.loc[ok, v], weights=w[ok])
+    z = (w * (g[v] - m)).where(ok, 0.0).groupby([g['stratum'], g['psu']]).sum()
+    var = 0.0; n_psu = n_est = 0
+    for _, zh in z.groupby(level=0):
+        k = len(zh)
+        if k > 1: var += k / (k - 1) * ((zh - zh.mean()) ** 2).sum(); n_psu += k; n_est += 1
+    se = math.sqrt(var) / w[ok].sum(); gl = n_psu - n_est; t = stats.t.ppf(.975, gl)
+    return m, se, gl, (m - t * se, m + t * se), int(ok.sum())
+for r in js['design']:
+    g = full if r['pais'] is None else full[full['cntry'] == r['pais']]
+    m, se, gl, ci, n = diseno(g, r['y'])
+    chk('diseño media ' + r['y'], r['mean'], m, 1e-10); chk('diseño EE', r['se'], se, 1e-9); assert r['df'] == gl and r['n'] == n, (r['y'], r['pais'])
+    chk('diseño IC lo', r['ci'][0], ci[0], 1e-9); chk('diseño IC hi', r['ci'][1], ci[1], 1e-9)
+print('Estimador de diseño contrastado en %d combinaciones variable × país.' % len(js['design']))
 print('Contraste con SciPy/statsmodels superado: %d welch, %d ANOVA, %d chi², %d Pearson, %d binomial, %d Tukey, %d diferencia de proporciones.' % tuple(len(js[k]) for k in ('welch', 'anova', 'chi', 'pearson', 'binom', 'tukey', 'pdiff')))

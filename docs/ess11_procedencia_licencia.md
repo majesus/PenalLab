@@ -1,5 +1,7 @@
 # Datos del European Social Survey (ronda 11, España): procedencia y licencia
 
+> **Nota (4 de diciembre de 2026).** Este documento describe el subconjunto docente de España, sustituido en la aplicación por el integrado 4.2 de 30 países; procedencia, edición y licencia del nuevo conjunto en [ess11_europa.md](ess11_europa.md) y en `data/AVISO_LICENCIAS_DATOS.md`.
+
 ## Qué hay aquí
 
 | Archivo | Contenido |

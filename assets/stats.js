@@ -68,5 +68,27 @@ function mantelHaenszel(tabs){const T=stratify(tabs),K=T.length;if(K<1)return nu
    const v=1/(1/e+1/(t.n1-e)+1/(t.m1-e)+1/(t.N-t.n1-t.m1+e));bd+=Math.pow(t.a-e,2)/v;sa+=t.a-e;sv+=v;used++}
   if(used>1){const tar=bd-sa*sa/sv;out.breslowDay={stat:bd,df:used-1,p:pChi(bd,used-1),tarone:tar,pTarone:pChi(tar,used-1)}}}
  return out}
-root.PenalStats={mantelHaenszel,oddsStratum,riskStratum,pChi,binomTest,clopperPearson,wilson,propDiff,pnorm,ptukey,qtukey,pairwiseAll,finite,mean,quantile,describe,regress,chiSquare,parseNumber,ibeta,ptTwo,pfUpper,tCritical,welch,anova1,pairwiseBonferroni,pearsonTest};
+
+/* Estimación con diseño muestral complejo (media ponderada o proporción).
+ * rows: objetos con y (numérica, finita), w (peso > 0), h (estrato), c (conglomerado).
+ * Varianza del total linealizado «with replacement» entre conglomerados dentro de cada estrato (estimador de Taylor
+ * de último conglomerado, el de survey::svydesign(ids=~psu, strata=~stratum, weights=~anweight, nest=TRUE)).
+ * Las filas sin y (valor perdido) con peso válido siguen definiendo conglomerados y estratos (como survey::svymean(na.rm = TRUE), que
+ * conserva la estructura del diseño), pero no entran en la media. Estratos con un solo conglomerado: aportan 0 (equivale a survey.lonely.psu = "remove"); se informa su número.
+ * gl de diseño = conglomerados − estratos (de los estratos con ≥ 2 conglomerados). deff: varianza de diseño
+ * frente a la de la media muestral sin ponderar s²/n. */
+function designEstimate(rows){
+  const all=rows.filter(r=>finite(r.w)&&r.w>0),a=all.filter(r=>finite(r.y)),n=a.length;if(n<2)return null;
+  let sw=0,swy=0;for(const r of a){sw+=r.w;swy+=r.w*r.y}
+  const m=swy/sw,strata=new Map;
+  for(const r of all){let st=strata.get(r.h);if(!st){st=new Map;strata.set(r.h,st)}if(!st.has(r.c))st.set(r.c,0)}
+  for(const r of a){const st=strata.get(r.h);st.set(r.c,st.get(r.c)+r.w*(r.y-m))}
+  let v=0,nPsu=0,nStr=0,lonely=0,nPsuAll=0;
+  for(const st of strata.values()){const z=[...st.values()],k=z.length;nPsuAll+=k;if(k<2){lonely++;continue}
+    const zb=z.reduce((x,y)=>x+y,0)/k;v+=k/(k-1)*z.reduce((s,x)=>s+(x-zb)*(x-zb),0);nPsu+=k;nStr++}
+  const var_=v/(sw*sw),se=Math.sqrt(var_),df=nPsu-nStr;
+  const y=a.map(r=>r.y),my=y.reduce((s,x)=>s+x,0)/n,s2=y.reduce((s,x)=>s+(x-my)*(x-my),0)/(n-1),varSrs=s2/n;
+  const t=df>=1?tCritical(df):1.959964,ci=[m-t*se,m+t*se],deff=varSrs>0?var_/varSrs:null;
+  return{n,mean:m,se,df:df>=1?df:null,ci,deff,neff:deff>0?n/deff:null,sumW:sw,nPsu:nPsuAll,nStrata:strata.size,lonely,t}}
+root.PenalStats={designEstimate,mantelHaenszel,oddsStratum,riskStratum,pChi,binomTest,clopperPearson,wilson,propDiff,pnorm,ptukey,qtukey,pairwiseAll,finite,mean,quantile,describe,regress,chiSquare,parseNumber,ibeta,ptTwo,pfUpper,tCritical,welch,anova1,pairwiseBonferroni,pearsonTest};
 })(typeof window==='undefined'?globalThis:window);
