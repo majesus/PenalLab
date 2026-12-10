@@ -35,7 +35,7 @@
       <label id="xLabel">Variable explicativa (X)<select id="xmetric"></select></label>
       <label id="groupLabel">Desglosar por<select id="group"></select></label>
       <label id="sortLabel">Orden visual<select id="sort"><option value="desc">Mayor a menor</option><option value="asc">Menor a mayor</option><option value="original">Orden original</option></select></label>
-      <div id="inferControls" hidden><label>Variable X<select id="infX"></select></label><label>Variable Y<select id="infY"></select></label><div id="binomControls" hidden><label>Categoría de interés<select id="binomLevel"></select></label><label>Proporción de referencia p₀<input id="binomP0" type="number" min="0.01" max="0.99" step="0.01" value="0.5"></label></div><p class="small muted">Solo se ofrecen variables que admiten contrastes: categóricas con 2–12 categorías y numéricas con al menos 3 valores distintos. El análisis se elige según el tipo de variables.</p></div>
+      <div id="inferControls" hidden><label>Variable X<select id="infX"></select></label><label>Variable Y<select id="infY"></select></label><p class="small muted">Seleccione dos variables categóricas. F de Rao–Scott con diseño ESS cuando hay soporte suficiente.</p></div>
       <div id="crossControls" hidden><label>Filas de la tabla<select id="crossRows"></select></label><label>Mostrar en gráfico<select id="crossScale"><option value="count">Frecuencias absolutas</option><option value="row">Porcentaje por fila</option><option value="col">Porcentaje por columna</option></select></label></div>
       <div class="note" id="filterNote"></div>
       <button class="btn outline" id="showMethod">Guía de interpretación ↗</button>
@@ -49,7 +49,7 @@
         <div id="plot" role="img" aria-label="Gráfico estadístico"></div>
         <div class="small muted" id="chartNote" hidden></div>
       </figure>
-      <details class="panel rpanel"><summary>Código equivalente · R y Python</summary><div class="codetabs" role="tablist"><button class="on" data-lang="r" role="tab">R</button><button data-lang="py" role="tab">Python</button></div><p class="muted small" id="codeHint">Descargue el CSV de selección («Exportar selección») y conserve el nombre <code>seleccion.csv</code>.</p><div class="row"><button id="copyR" class="btn">Copiar código</button><span id="copyResult" class="muted small"></span></div><pre id="rcode"></pre><pre id="pycode" hidden></pre></details>
+      <details class="panel rpanel"><summary id="codeTitle">Código equivalente · R y Python</summary><div class="codetabs" role="tablist"><button class="on" data-lang="r" role="tab">R</button><button data-lang="py" role="tab">Python</button></div><p class="muted small" id="codeHint">Descargue el CSV de selección («Exportar selección») y conserve el nombre <code>seleccion.csv</code>.</p><div class="row"><button id="essExport" class="btn" hidden>CSV de diseño ESS ↓</button><button id="copyR" class="btn">Copiar código</button><span id="copyResult" class="muted small"></span></div><pre id="rcode"></pre><pre id="pycode" hidden></pre></details>
       <section class="panel d tablepanel"><div class="panelhead"><span class="overline">Datos de la selección</span><span id="tableCount" class="muted small"></span></div><input id="search" type="search" placeholder="Buscar en la tabla…" aria-label="Buscar en la tabla"><div class="tablewrap"><table id="dataTable"></table></div><div class="pagination"><button class="btn" id="prev">←</button><span id="pages"></span><button class="btn" id="next">→</button></div></section>
     </section>
     <aside class="panel d results" aria-live="polite">
@@ -62,8 +62,7 @@
   <section id="sources" class="panel d sources" hidden></section>
   <footer class="pie"><span>PenalLab · github.com/majesus/penallab</span><span>Datos agregados oficiales, no microdatos (salvo ESS)</span><span>Cálculos locales · ningún dato sale de su equipo</span></footer>
 </div>
-<dialog id="pairs"><div class="panelhead"><h2>Comparaciones por pares</h2><button class="btn" id="closePairs">Cerrar ×</button></div><div id="pairsBody"></div></dialog>
 <dialog id="method"><div class="panelhead"><h2>Cómo interpretar los resultados</h2><button class="btn" id="closeMethod">Cerrar ×</button></div><div id="methodText"></div></dialog>
-<script src="data/processed/catalog.js"></script><script src="data/processed/ess11_europa.js"></script><script src="assets/stats.js"></script><script src="assets/charts.js"></script><script src="assets/figure.js"></script><script src="assets/judicial.js"></script><script src="assets/app.js"></script>
+<script src="data/processed/catalog.js"></script><script src="data/processed/ess11_europa.js"></script><script src="assets/stats.js"></script><script src="assets/charts.js"></script><script src="assets/figure.js"></script><script src="assets/judicial.js"></script><script src="assets/ess-design.js"></script><script src="assets/ess-code.js"></script><script src="assets/app.js"></script>
 </body>
 </html>

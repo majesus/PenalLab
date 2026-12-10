@@ -22,7 +22,7 @@ No se necesita instalar servidor, R, Python ni bibliotecas para usar la aplicaci
 | Madrid | Stock por centro y ciudadanía española/extranjera, sexo de población extranjera 2007–2025 |
 | Inglaterra y Gales | Nacionalidad concreta × sexo a 30/09/2026; ciudadanía × situación procesal trimestral 2025–2026; edad, sexo y situación o delito por separado |
 | Francia | Detenidos 2015–2026; écroués por agrupación de ciudadanía 2006, 2016, 2026; serie mensual 02/2024–11/2026 |
-| European Social Survey | Ronda 11, edición 4.2: 50.116 personas de 30 países (microdatos con `anweight`, `psu` y `stratum`); estimaciones ponderadas con IC de diseño y único conjunto con p-valores (muestreo aleatorio simple) |
+| European Social Survey | Ronda 11, edición 4.2: 50.116 personas de 30 países (microdatos con `anweight`, `psu` y `stratum`); estimaciones ponderadas con IC de diseño y contraste categórico de Rao–Scott |
 | Eurostat | Panel penitenciario y tablas de personas investigadas, procesadas y condenadas por ciudadanía, sexo y edad |
 
 ## Módulos estadísticos
@@ -33,7 +33,7 @@ No se necesita instalar servidor, R, Python ni bibliotecas para usar la aplicaci
 - **Composición por sexo** (antes «Sexo × categoría»): χ², V de Cramér, V corregida (Bergsma, 2013) y frecuencias esperadas pequeñas. No se ofrece p-valor: son poblaciones administrativas completas, sin modelo de muestreo.
 - **Cruce categórico**: tablas conjuntas certificadas, transposición, recuentos, porcentajes por fila y columna, χ², V y V corregida. Exige un corte temporal y celdas disjuntas completas. No rellena ausentes como cero.
 
-- **Inferencia (encuesta)**: solo para el conjunto ESS. prueba binomial exacta (IC de Clopper–Pearson), diferencia de proporciones (IC de Newcombe), t de Welch, ANOVA (con F de Welch y pares de Tukey–Kramer y Bonferroni en un modal), χ² y r de Pearson; solo se ofrecen variables que admiten cada contraste, con p, tamaño del efecto e intervalos. Supone muestreo aleatorio simple, sin pesos ni diseño; véase [docs/ess11.md](docs/ess11.md).
+- **Inferencia (encuesta)**: solo ESS. F de Rao–Scott de segundo orden para dos variables categóricas cuando hay soporte suficiente, con porcentajes ponderados y n sin ponderar. Las medias ponderadas e intervalos de dominio están en Descriptivo. Véase [guía del diseño ESS](docs/ess11_europa.md).
 
 - **Fases judiciales**: recuentos de sospechosos y condenados por país, año y ciudadanía (Eurostat). No enlaza personas ni calcula probabilidades de condena; mantiene los datos parciales y distingue un cero publicado de una celda sin dato.
 
@@ -78,6 +78,8 @@ python scripts/build_data.py
 python tests/validate_data.py
 node tests/stats.test.js
 node tests/judicial.test.js
+node tests/ess_survey_fixture.js /tmp/ess-survey-reference
+Rscript tests/ess_survey_reference.R /tmp/ess-survey-reference  # requiere el paquete survey
 pip install numpy scipy pandas statsmodels   # solo para la verificación cruzada
 python tests/ess_crosscheck.py
 python tests/strat_crosscheck.py

@@ -19,10 +19,15 @@ Conjunto `ess11_europa`, que sustituye desde el 4 de diciembre de 2026 al subcon
 
 ## Ponderación y diseño muestral
 
-- **`anweight`** (= `pspwght` × `pweight`) es el peso de análisis, también para comparaciones entre países; el conjunto pondera a cada país por su población de 15 o más años. `dweight` solo corrige el diseño y `pweight` no se usa solo.
-- **`psu` y `stratum`** son únicos entre países y no tienen vacíos (24.788 conglomerados, 1.474 estratos). En Alemania la edición 4.2 tiene 25 estratos, frente a 94 en el multinivel.
-- **Módulo Descriptivo.** Media ponderada con error típico de linealización de Taylor entre conglomerados dentro de estratos, IC 95 % con t de Student (gl = conglomerados − estratos) y efecto de diseño aproximado. Con varios países se ofrece una clasificación con España señalada y el conjunto ponderado por población. Las filas con valor perdido siguen definiendo conglomerados y estratos (como `survey::svymean(na.rm = TRUE)`); los estratos con un solo conglomerado aportan cero (`survey.lonely.psu = "remove"`). Código equivalente: `svydesign(ids = ~psu, strata = ~stratum, weights = ~anweight, nest = TRUE)` en R y una implementación con pandas en Python.
-- **Módulo Inferencia.** Los contrastes (binomial, t de Welch, ANOVA, χ², correlación) siguen siendo de muestreo aleatorio simple, sin ponderar. Con los datos de diseño disponibles son optimistas, y la aplicación lo advierte. La versión con diseño de esos contrastes queda como tarea pendiente.
+- **Marco y dominio.** El marco conserva todas las filas de los países seleccionados; los demás filtros definen el dominio dentro del marco. Las personas fuera del dominio o sin respuesta válida aportan cero a la varianza linealizada, no se usan en la estimación puntual y no se borran del diseño. Estratos identificados por país y su identificador; PSU anidadas en cada estrato.
+- **Peso.** Se usa `anweight` (= `pspwght × pweight`) sin recalibrar después de filtrar. Al agrupar países, corresponde a la media de la población representada con respuesta válida, con el componente de tamaño poblacional. No significa «un voto por país», ni representa todos los países de Europa. El contraste conjunto no ajusta por país. Véase la [guía de pesos y diseño del ESS](https://www.europeansocialsurvey.org/sites/default/files/2023-06/ESS_weighting_data_1_1.pdf).
+- **Descriptivo.** Media ponderada de la puntuación numérica; n de respuestas válidas sin ponderar. Error de Taylor de último conglomerado, con reemplazo; IC 95 % t de Student y grados de libertad del diseño de los países seleccionados (PSU menos estratos, o del país correspondiente para cada media nacional). El gráfico no prueba diferencias entre países. No se muestra incertidumbre si el diseño original contiene estratos con una sola PSU, el dominio no tiene al menos un grado de libertad de soporte, o la varianza no es positiva. En esos casos se conserva la media ponderada si existe. Grados de soporte = PSU con observaciones válidas menos estratos con esas PSU.
+- **Inferencia.** F de Rao–Scott de segundo orden para dos variables categóricas, como [`survey::svychisq(statistic="F")`](https://r-survey.r-forge.r-project.org/pkgdown/docs/reference/svychisq.html). Se muestran porcentajes por fila ponderados y n de pares completos sin ponderar. Para publicar p se exige una tabla de hasta 64 celdas, al menos 30 pares, cinco observaciones y dos PSU por celda, grados de diseño y soporte al menos (filas − 1) × (columnas − 1), y ajuste calculable. Son guardas operativas, no una garantía de cobertura. El resultado incluye una sensibilidad con los gl de soporte; se señala si cambia la lectura al 5 %. Los p no se ajustan por la exploración de múltiples tablas.
+- **No disponibles.** Binomial exacto, t de Welch, ANOVA y correlación con muestreo aleatorio simple se retiraron de la interfaz ESS. No se sustituyen por resultados de diseño sin validarlos.
+
+### Exportaciones
+
+`seleccion.csv` contiene las filas seleccionadas y no basta para reconstruir la incertidumbre. Desde «Reproducir con R survey», descargue `diseno_ess.csv` con los países completos, los pesos y claves de diseño, la marca de dominio (1/0) y solo las variables del cálculo, sin identificadores individuales. El código generado usa `survey`; no se presenta una receta Python no equivalente. Véase [Estimación en subpoblaciones, Thomas Lumley](https://r-survey.r-forge.r-project.org/survey/doc/domain.pdf).
 
 ## Cautelas
 
@@ -33,8 +38,8 @@ Conjunto `ess11_europa`, que sustituye desde el 4 de diciembre de 2026 al subcon
 ## Verificación
 
 - `tests/validate_data.py`: recuentos de válidos y vacíos por variable frente al diccionario, rangos, niveles, 30 países, 1.844 filas de España, `anweight` > 0 y reproducción exacta del CSV por el formato columnar.
-- `tests/ess_crosscheck.py`: los contrastes de muestreo aleatorio simple (sobre España) frente a SciPy y statsmodels y el estimador de diseño frente a una implementación independiente en pandas, en 42 combinaciones variable × país (error relativo ≤ 1e-9).
-- No se ha podido ejecutar el paquete R `survey` en este entorno; el código R equivalente se ofrece sin ejecutar.
+- `node tests/ess_survey_fixture.js /tmp/ess-survey-reference` genera pruebas sobre el mismo archivo que usa el navegador, además de guardas sintéticas. `Rscript tests/ess_survey_reference.R /tmp/ess-survey-reference` contrasta con `svymean`, `confint`, `svychisq` y `svytable` (R 4.6.0, survey 4.5 en la verificación). Incluye Alemania sexo × fumar: F(1;475) = 3,16469, p = 0,075886.
+- La validación abarca el diseño codificado en los archivos y los escenarios registrados. No certifica la equivalencia de escalas, la cobertura de todas las selecciones posibles ni una nueva edición de datos.
 
 ## Licencia y cita
 
