@@ -64,6 +64,8 @@ El informe de la auditoría metodológica de diciembre de 2026 está en [AUDITOR
 
 Las fichas de cada fuente (identificación, verificación, riesgos y procedimiento de actualización) están en [FICHAS_FUENTES.md](docs/FICHAS_FUENTES.md).
 
+Para preparar un nuevo corte, sigue el [protocolo de actualización](docs/PROTOCOLO_ACTUALIZACION.md). Los casos reproducidos y las correcciones pendientes se recogen en la [auditoría metodológica comparada con mediaESS](docs/AUDITORIA_METODOLOGICA_2026-12-10.md).
+
 Consulta primero [ampliacion_v2.md](docs/ampliacion_v2.md) y [inventario_fuentes.csv](docs/inventario_fuentes.csv). Se conserva la documentación de la edición 1 en `docs/README_v1.md`, `docs/metodologia.md` y `docs/fuentes.json`.
 
 Para reconstruir la edición desde los originales incluidos:
