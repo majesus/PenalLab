@@ -12,24 +12,12 @@ for k, scale in [(2, 50), (5, 200), (12, 1000), (30, 3000), (8, 40)]:
         p1 = rng.uniform(.02, .4); p0 = rng.uniform(.02, .4)
         a = rng.binomial(n1, p1); c = rng.binomial(n0, p0)
         cases.append([[int(a[i]), int(n1[i] - a[i]), int(c[i]), int(n0[i] - c[i])] for i in range(k)])
-# casos extremos tipo prision: sucesos raros, denominadores grandes
+# Casos sintéticos: sucesos raros y denominadores grandes.
 for _ in range(10):
     k = int(rng.integers(3, 25)); n1 = rng.integers(10**5, 10**7, k); n0 = rng.integers(10**6, 5 * 10**7, k)
     a = rng.binomial(n1, rng.uniform(1e-4, 4e-3)); c = rng.binomial(n0, rng.uniform(5e-5, 1e-3))
     cases.append([[int(a[i]), int(n1[i] - a[i]), int(c[i]), int(n0[i] - c[i])] for i in range(k)])
-# datos reales: tablas pais-anio de eu_panel (presos extranjeros/nacionales frente a residentes)
-cat = json.load(open(root / 'data/processed/catalog.json', encoding='utf-8'))
-panel = next(x for x in cat if x['id'] == 'eu_panel')['rows']
-for yr in (2019, 2022, 2024):
-    t = []
-    for r in panel:
-        if r['anio'] != yr: continue
-        v = [r['extranjeros'], r['residentes_extranjeros_o_apatridas'], r['nacionales'], r['residentes_nacionales']]
-        if any(x is None for x in v): continue
-        b, d = v[1] - v[0], v[3] - v[2]
-        if b < 0 or d < 0 or v[0] == 0 or v[2] == 0: continue
-        t.append([int(v[0]), int(b), int(v[2]), int(d)])
-    if len(t) > 3: cases.append(t)
+# No construir tablas 2×2 a partir de stocks penitenciarios ni de fases judiciales.
 open('/tmp/strat_cases.json', 'w').write(json.dumps(cases))
 js = json.loads(subprocess.check_output(['node', '-e', """
 const S=require('./assets/stats.js');const P=(globalThis.PenalStats);

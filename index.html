@@ -15,7 +15,7 @@
   <h1>Que el dato mate al relato</h1>
   <p class="sub">Cifras oficiales de <strong>Eurostat, Instituciones Penitenciarias, INE, Fiscalía y ministerios de Francia y Reino Unido</strong>, con su contexto. Elija un análisis propuesto o construya el suyo: el laboratorio <strong>calcula en su navegador</strong>, redacta el titular, dibuja un gráfico con ficha técnica listo para citar y entrega el código en <strong>R y Python</strong> para reproducirlo.</p>
   <nav class="tabs" id="tabs" aria-label="Módulo de análisis">
-    <button class="active" data-mode="asistente"><em>01</em>Asistente</button><button data-mode="descriptivo"><em>02</em>Descriptivo</button><button data-mode="temporal"><em>03</em>Evolución</button><button data-mode="asociacion"><em>04</em>Correlación</button><button data-mode="contraste"><em>05</em>Composición por sexo</button><button data-mode="cruce"><em>06</em>Cruce categórico</button><button data-mode="inferencia"><em>07</em>Inferencia (encuesta)</button><button data-mode="mh"><em>08</em>Control por 3.ª variable</button><button data-mode="fuentes"><em>09</em>Fuentes y método</button>
+    <button class="active" data-mode="asistente"><em>01</em>Asistente</button><button data-mode="descriptivo"><em>02</em>Descriptivo</button><button data-mode="temporal"><em>03</em>Evolución</button><button data-mode="asociacion"><em>04</em>Correlación</button><button data-mode="contraste"><em>05</em>Composición por sexo</button><button data-mode="cruce"><em>06</em>Cruce categórico</button><button data-mode="inferencia"><em>07</em>Inferencia (encuesta)</button><button data-mode="judicial"><em>08</em>Fases judiciales</button><button data-mode="fuentes"><em>09</em>Fuentes y método</button>
   </nav>
   <section class="toolbar">
     <label class="ctl terr"><span>Ámbito</span><select id="territory"></select></label><label class="ctl" style="flex:1.4"><span>Tabla</span><select id="dataset"></select></label>
@@ -36,10 +36,6 @@
       <label id="groupLabel">Desglosar por<select id="group"></select></label>
       <label id="sortLabel">Orden visual<select id="sort"><option value="desc">Mayor a menor</option><option value="asc">Menor a mayor</option><option value="original">Orden original</option></select></label>
       <div id="inferControls" hidden><label>Variable X<select id="infX"></select></label><label>Variable Y<select id="infY"></select></label><div id="binomControls" hidden><label>Categoría de interés<select id="binomLevel"></select></label><label>Proporción de referencia p₀<input id="binomP0" type="number" min="0.01" max="0.99" step="0.01" value="0.5"></label></div><p class="small muted">Solo se ofrecen variables que admiten contrastes: categóricas con 2–12 categorías y numéricas con al menos 3 valores distintos. El análisis se elige según el tipo de variables.</p></div>
-      <div id="mhControls" hidden>
-        <div class="step"><span class="overline">Comparación</span><label style="margin:0"><select id="mhCase" aria-label="Comparación con control"></select></label><p class="small" id="asSuggest"></p></div>
-        <div class="step"><span class="overline">Tercera variable</span><label style="margin:0">Resultados por niveles de (moderador)<select id="asModerator"><option value="none">Ninguno: un solo resultado combinado</option><option value="pais">País</option><option value="anio">Año</option></select></label><p class="small muted">Los estratos (control) son todas las combinaciones país-año del filtro. Con «País» o «Año» se obtiene un resultado por nivel y la prueba de heterogeneidad entre niveles (interacción).</p></div>
-      </div>
       <div id="crossControls" hidden><label>Filas de la tabla<select id="crossRows"></select></label><label>Mostrar en gráfico<select id="crossScale"><option value="count">Frecuencias absolutas</option><option value="row">Porcentaje por fila</option><option value="col">Porcentaje por columna</option></select></label></div>
       <div class="note" id="filterNote"></div>
       <button class="btn outline" id="showMethod">Guía de interpretación ↗</button>
@@ -68,6 +64,6 @@
 </div>
 <dialog id="pairs"><div class="panelhead"><h2>Comparaciones por pares</h2><button class="btn" id="closePairs">Cerrar ×</button></div><div id="pairsBody"></div></dialog>
 <dialog id="method"><div class="panelhead"><h2>Cómo interpretar los resultados</h2><button class="btn" id="closeMethod">Cerrar ×</button></div><div id="methodText"></div></dialog>
-<script src="data/processed/catalog.js"></script><script src="data/processed/ess11_europa.js"></script><script src="assets/stats.js"></script><script src="assets/charts.js"></script><script src="assets/figure.js"></script><script src="assets/app.js"></script>
+<script src="data/processed/catalog.js"></script><script src="data/processed/ess11_europa.js"></script><script src="assets/stats.js"></script><script src="assets/charts.js"></script><script src="assets/figure.js"></script><script src="assets/judicial.js"></script><script src="assets/app.js"></script>
 </body>
 </html>

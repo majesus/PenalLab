@@ -1,51 +1,17 @@
-# Asistente de análisis (módulo 07)
+# Asistente y fases judiciales
 
-Guía de cuatro pasos para contrastes con **tercera variable** sobre conteos administrativos. Primer caso implementado: **extranjeros frente a nacionales en prisión, en relación con la población residente**, sobre la tabla «Europa · panel país-año».
+El **Asistente (01)** ofrece preguntas preconfiguradas. Cada pregunta fija tabla, periodo y filtros; se pueden modificar después. Los gráficos incorporan fuente, cobertura, método, lectura y cautela en el SVG y el PNG. La tabla y «Exportar selección» contienen las filas seleccionadas, no solo las visibles en el gráfico.
 
-## Datos y construcción de la tabla 2 × 2 × K
+## Fases judiciales (08)
 
-Cada país-año con datos de ambas ciudadanías es un estrato con la tabla:
+La pregunta «¿Cuántas personas sospechosas y condenadas registra cada país?» y la pestaña **Fases judiciales** muestran los mismos recuentos de [Eurostat, `crim_just_ctz`](https://ec.europa.eu/eurostat/databrowser/view/crim_just_ctz/default/table?lang=en). Las cuatro columnas cruzan fase (sospechosos o condenados) y ciudadanía (del país declarante o extranjera). Se seleccionan países y años; no se suman fases, países, años ni ciudadanías. Los totales y otras fases de la fuente no entran en este módulo: se conservan en el conjunto original.
 
-| | En prisión | No en prisión |
-|---|---|---|
-| Extranjeros (`extranjeros`; denominador `residentes_extranjeros_o_apatridas`) | a | b = residentes − presos |
-| Nacionales (`nacionales`; denominador `residentes_nacionales`) | c | d = residentes − presos |
+- La clave de cada recuento es país × año × fase × ciudadanía. Un dato disponible se conserva aunque falte otra columna o haya más condenados que sospechosos. «—» significa que no hay un recuento disponible; un cero publicado se muestra como 0. No se imputan ceros ni se promedian celdas duplicadas.
+- El gráfico muestra hasta 32 combinaciones país–año, con los años más recientes primero y códigos de país en orden dentro de cada año. Si hay más, la nota indica el límite; la tabla de datos y el CSV mantienen toda la selección en formato largo, con las marcas de Eurostat. El código R y Python lista esos mismos datos sin transformarlos en probabilidades.
+- **No es una cohorte.** [Eurostat, metadatos de criminalidad y justicia penal, §18.4](https://ec.europa.eu/eurostat/cache/metadata/en/crim_sims.htm#s.18.4), advierte que no se puede seguir a las personas entre las fases con los totales del año. Además, las definiciones, la cobertura y las reglas de recuento pueden variar entre países. No se calculan cocientes entre fases, restas de supuestos «no condenados», intervalos ni contrastes. No se altera ningún dato de origen.
 
-Se excluyen (y se informa de su número) los país-año sin población residente de alguna ciudadanía y los que tienen más presos que residentes.
+## Comprobaciones
 
-## Estadísticos
+`node tests/judicial.test.js` contrasta el corte archivado de 2024, incluido Dinamarca (condenados por encima de sospechosos) y Bélgica (solo sospechosos). Incluye ceros, marcas y datos no válidos sintéticos.
 
-- **Tasa relativa** (riesgo relativo) de Mantel-Haenszel, con IC de Greenland y Robins (1985): cociente de la proporción de residentes extranjeros presos y la de nacionales. Es la cifra principal.
-- **Razón de odds** de Mantel-Haenszel con IC de Robins, Breslow y Greenland (1986). Con sucesos raros coincide prácticamente con la tasa relativa.
-- **χ² de Cochran-Mantel-Haenszel** (1 gl, con corrección de continuidad), contraste de que la razón común vale 1.
-- **Breslow-Day con corrección de Tarone**: homogeneidad de la razón de odds entre estratos. Es la prueba de **interacción** (moderación por el estrato).
-- **Moderador** (país o año): se calcula la tasa relativa combinada de cada nivel y la **Q de heterogeneidad** entre niveles (ponderación por inversa de la varianza del logaritmo; I² = (Q − gl)/Q).
-- Sin moderador y con un solo estrato, χ² simple, tasa relativa y razón de odds en la tabla 2 × 2.
-
-## Verificación
-
-`python tests/strat_crosscheck.py` compara el motor JS con `statsmodels` (`StratifiedTable`) en 43 conjuntos (30 aleatorios, 10 con sucesos raros y 3 reales de `eu_panel` de 2019, 2022 y 2024): razón de odds agrupada y su IC, razón de riesgos agrupada, CMH con y sin corrección, Breslow-Day con y sin Tarone. Máxima diferencia relativa: 2,2 × 10⁻¹¹. `statsmodels` no ofrece IC de la razón de riesgos agrupada: se contrasta con una implementación independiente de la misma fórmula (Greenland y Robins), no con otra biblioteca.
-
-El código R que genera la aplicación (`mantelhaen.test`, `DescTools::BreslowDayTest`, `metafor::rma.mh`) **no se ha ejecutado** en este entorno.
-
-## Supuestos y cautelas (decisión del autor: contrastes etiquetados)
-
-1. **Población, no muestra.** Los conteos cubren a toda la población reclusa y residente. El valor p mide la compatibilidad con un modelo de azar, no un error de muestreo; se rotula «etiquetado» y el tamaño del efecto va primero.
-2. **Universos distintos.** La población presa extranjera incluye a no residentes, que no están en el denominador; la tasa relativa puede estar sobreestimada. Los residentes extranjeros incluyen apátridas (FOR_STLS de Eurostat).
-3. **No independencia temporal.** Los estratos de años consecutivos de un mismo país comparten personas: con varios años el p y los IC combinados son optimistas. Se recomienda un solo año para el contraste combinado.
-4. **Análisis ecológico.** Describe poblaciones agregadas, no personas; las definiciones de ciudadanía y las fechas de referencia difieren entre países (`docs/eurostat_metadatos.md`).
-5. **Ceros.** Los estratos sin presos de alguna ciudadanía no permiten estimar la tasa relativa individual y se omiten del gráfico (se informa); el estimador combinado sí los incorpora.
-
-## Pendiente (siguientes fases)
-
-Pruebas con tercera variable para el ESS (ANOVA de dos factores, ANCOVA, correlación parcial y CMH sobre variables categóricas) y para el panel país-año (correlación y regresión con moderador); más preguntas en el paso 1 (por sexo, por situación procesal).
-
-
-## Rediseño de diciembre de 2026 (asistente como puerta de entrada)
-
-- El asistente es la primera pestaña y ofrece 18 análisis propuestos (Mantel-Haenszel, rankings, correlaciones, evolución, χ², t, ANOVA y correlación con la ESS). Cada propuesta fija tabla, periodo y filtros y puede modificarse después.
-- Cada resultado muestra un titular con su contexto (puesto entre jurisdicciones, mediana, cambio entre extremos, tamaño del efecto con descriptor de Cohen) en lugar de un gráfico vacío; si no hay dato, explica por qué y ofrece la acción que lo resuelve.
-- Los gráficos incorporan en el propio SVG la cabecera y una ficha técnica (fuente, cobertura, método, lectura y cautela) para que las capturas y las exportaciones SVG/PNG sean autosuficientes.
-- El código equivalente está plegado y se ofrece en R y en Python (pandas, SciPy, statsmodels); el de Python no se ha ejecutado en este entorno salvo la verificación de Mantel-Haenszel con statsmodels.
-- Nueva comparación con control: condenados por sospechoso, extranjeros frente a nacionales (Eurostat `crim_just_ctz`), con cautelas propias (no es una cohorte).
-- El estilo visual sigue el de mediaESS (crema, tinta, rojo, Bebas Neue e Inter).
+El historial de Git conserva el antiguo módulo con Mantel–Haenszel, retirado para este análisis y para los cocientes de stock penitenciario frente a población residente. El contraste interno del motor estadístico con statsmodels (`python tests/strat_crosscheck.py`) conserva solo tablas 2×2 con datos sintéticos; no valida un estimando en los agregados oficiales. Los cruces cuya tabla conjunta publica la fuente siguen en su módulo propio.
