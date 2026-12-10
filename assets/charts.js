@@ -76,9 +76,9 @@ function dotCI(rows,o={}){
   if(o.ref!==undefined)c+='<line x1="'+x(o.ref)+'" x2="'+x(o.ref)+'" y1="'+(T-8)+'" y2="'+(h-B)+'" stroke="'+INK+'" stroke-opacity=".55" stroke-dasharray="4 4"/>'+text(x(o.ref),h-6,o.refLabel||'media global',{anchor:'middle',size:9.5,weight:700});
   rows.forEach((r,i)=>{const y=T+i*rowH+rowH/2-2,col=r.pooled?INK:(r.es?SPAIN:BLUE),xl=x(r.lo),xh=x(r.hi),xm=x(r.m);
     if(r.pooled&&i>0)c+='<line x1="0" x2="'+w+'" y1="'+(T+i*rowH-2)+'" y2="'+(T+i*rowH-2)+'" stroke="'+INK+'" stroke-width="1.5"/>';
-    c+='<g><title>'+esc(r.tip)+'</title>'+text(L-12,y+(r.n!==undefined&&r.sub?-1:4),clip(r.label,L-16,12),{anchor:'end',fill:r.es?SPAIN:INK,weight:r.pooled?800:700,size:12})+(r.sub?text(L-12,y+12,r.sub,{anchor:'end',size:9.5}):'')+'<line x1="'+xl+'" x2="'+xh+'" y1="'+y+'" y2="'+y+'" stroke="'+col+'" stroke-width="3" stroke-linecap="round" stroke-opacity="'+(r.pooled||r.es?1:.55)+'"/>'
-      +(clipL(r.lo)?'<path d="M'+(xl+6)+' '+(y-5)+' L'+xl+' '+y+' L'+(xl+6)+' '+(y+5)+'" fill="none" stroke="'+col+'" stroke-width="1.8"/>':'')
-      +(clipR(r.hi)?'<path d="M'+(xh-6)+' '+(y-5)+' L'+xh+' '+y+' L'+(xh-6)+' '+(y+5)+'" fill="none" stroke="'+col+'" stroke-width="1.8"/>':'')
+    c+='<g><title>'+esc(r.tip)+'</title>'+text(L-12,y+(r.n!==undefined&&r.sub?-1:4),clip(r.label,L-16,12),{anchor:'end',fill:r.es?SPAIN:INK,weight:r.pooled?800:700,size:12})+(r.sub?text(L-12,y+12,r.sub,{anchor:'end',size:9.5}):'')+(r.noInterval?'':'<line x1="'+xl+'" x2="'+xh+'" y1="'+y+'" y2="'+y+'" stroke="'+col+'" stroke-width="3" stroke-linecap="round" stroke-opacity="'+(r.pooled||r.es?1:.55)+'"/>')
+      +(!r.noInterval&&clipL(r.lo)?'<path d="M'+(xl+6)+' '+(y-5)+' L'+xl+' '+y+' L'+(xl+6)+' '+(y+5)+'" fill="none" stroke="'+col+'" stroke-width="1.8"/>':'')
+      +(!r.noInterval&&clipR(r.hi)?'<path d="M'+(xh-6)+' '+(y-5)+' L'+xh+' '+y+' L'+(xh-6)+' '+(y+5)+'" fill="none" stroke="'+col+'" stroke-width="1.8"/>':'')
       +(r.pooled?'<path d="M'+xm+' '+(y-8)+' L'+(xm+8)+' '+y+' L'+xm+' '+(y+8)+' L'+(xm-8)+' '+y+' Z" fill="'+INK+'" stroke="#fff" stroke-width="1.4"/>':'<circle cx="'+xm+'" cy="'+y+'" r="7" fill="'+col+'" stroke="#fff" stroke-width="1.4"/>')
       +text(w-R+14,y+4.5,nf.format(r.m),{fill:col,weight:800,size:13})+(r.n!==undefined?text(w-R+14+wtxt(nf.format(r.m),13)+8,y+4.5,(r.nLabel||o.nLabel||'n = ')+r.n,{size:10}):'')+'</g>'});
   return{content:c,w,h,label:o.aria||'Medias con intervalo de confianza'}}
