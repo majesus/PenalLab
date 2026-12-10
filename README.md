@@ -35,6 +35,8 @@ No se necesita instalar servidor, R, Python ni bibliotecas para usar la aplicaci
 
 - **Inferencia (encuesta)**: solo para el conjunto ESS. prueba binomial exacta (IC de Clopper–Pearson), diferencia de proporciones (IC de Newcombe), t de Welch, ANOVA (con F de Welch y pares de Tukey–Kramer y Bonferroni en un modal), χ² y r de Pearson; solo se ofrecen variables que admiten cada contraste, con p, tamaño del efecto e intervalos. Supone muestreo aleatorio simple, sin pesos ni diseño; véase [docs/ess11.md](docs/ess11.md).
 
+- **Fases judiciales**: recuentos de sospechosos y condenados por país, año y ciudadanía (Eurostat). No enlaza personas ni calcula probabilidades de condena; mantiene los datos parciales y distingue un cero publicado de una celda sin dato.
+
 ## Ejemplos académicos
 
 1. **Delitos × nacionalidad (INE):** selecciona el conjunto de 13 categorías principales, 2025 y Cruce categórico. Transpone variables y compara composiciones por fila o columna. La unidad son infracciones, no condenados ni presos.
@@ -58,7 +60,7 @@ PenalLab2/
   tests/                  verificaciones estadísticas y de integridad
 ```
 
-El módulo 07 (asistente de análisis con tercera variable) está documentado en [asistente_analisis.md](docs/asistente_analisis.md).
+La guía del asistente y del módulo 08 (fases judiciales) está documentada en [asistente_analisis.md](docs/asistente_analisis.md).
 
 El informe de la auditoría metodológica de diciembre de 2026 está en [AUDITORIA_2026-12.md](docs/AUDITORIA_2026-12.md).
 
@@ -73,6 +75,7 @@ pip install -r scripts/requirements.txt
 python scripts/build_data.py
 python tests/validate_data.py
 node tests/stats.test.js
+node tests/judicial.test.js
 pip install numpy scipy pandas statsmodels   # solo para la verificación cruzada
 python tests/ess_crosscheck.py
 python tests/strat_crosscheck.py
